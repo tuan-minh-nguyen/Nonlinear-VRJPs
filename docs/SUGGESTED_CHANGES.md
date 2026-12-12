@@ -1,0 +1,37 @@
+# Suggested changes
+
+Updated 12 December 2026. We distinguish changes to the Lean statements from suggestions for the manuscript. We retain the [pinned manuscript](../paper/README.md) unchanged.
+
+## Approved and applied
+
+### Theorem 1.2(b) · Real scaling exponent
+
+In [version 1](https://github.com/tuan-minh-nguyen/Nonlinear-VRJPs/blob/7b9ef244211d224fb7cf7a10682b7feacf681bd3/NonlinearVRJP/Frozen/Thm12b.lean), Lean inferred a natural number for the exponent. In [version 2](../NonlinearVRJP/Frozen/Thm12bV2.lean#L51), approved on 12 December 2026, we explicitly quantify over real $\beta>1$ as in [the manuscript](../paper/main.tex#L140).
+
+For example, take $w(t)=t^{3/2}$. We may choose $\beta=3/2$ and $C=1$. For every integer $\beta\ge2$, the ratio $\lambda^{3/2-\beta}$ is unbounded as $\lambda$ decreases to zero. We can take $t=\ell_*/\lambda$ throughout. Thus the previous statement excluded this reinforcement.
+
+We checked the type independently. Reversing the exponent edit in the approved draft reproduced the previous declaration's SHA-256 digest. We then replaced the proof body, retaining the approved statement. We record both versions in the [manifest](../frozen/manifest.json).
+
+| Check | Scope |
+| --- | --- |
+| Source | We retain the reinforcement hypotheses and all three conclusions in [lines 136–148](../paper/main.tex#L136). |
+| Standing assumptions | We retain the connected infinite graph of bounded degree, initial local times, starting vertex and [Assumption 1.1](../paper/main.tex#L125). |
+| Lean types | We specify the graph, locally finite neighbourhoods, probability space and real exponent. |
+| Approved conventions | We retain the clock array, definition of visits, lower bound and uniqueness conventions in [D1, D2 and D4–D6](DEVIATIONS.md). |
+| Additional hypotheses | None. We prove the pathwise jump bounds and the bounds on compact time intervals [for both pairs](../NonlinearVRJP/Poisson/PairConditions.lean#L85). |
+
+## For review
+
+We have applied none of the following suggestions to the manuscript. We record the original wording in [the findings](FINDINGS.md) and the proof convention in [D8](DEVIATIONS.md).
+
+| Reference | Suggested change | Reason |
+| --- | --- | --- |
+| [F1 · Covariance in Theorem 1.3](../paper/main.tex#L160) | Write $a$ for the integration variable throughout, with $y(a)$ in all three resistances and in the denominator, and integrate with respect to $a$ from $0$ to $s\wedge t$. | We reserve $s,t$ for the two observation times. Compare the [bracket limit](../paper/main.tex#L2286). |
+| [F2 · Abstract](../paper/main.tex#L72) | Write “the initial local times are proportional to $n$”. | We remove the repeated words and correct the adjective. |
+| [F3 · Introduction](../paper/main.tex#L86) | Write “whose covariance matrix depends on the geometry of the graph”. | Theorem 1.3 covers every finite connected graph. |
+| [F4 · Lemma B.4](../paper/main.tex#L2431) | Specify that the series of remainders converges to a finite real number if this is the intended assumption. Alternatively, state that its partial sums are bounded above. | We use convergence in [the Lean proof](../NonlinearVRJP/Appendix/RecursiveDecay.lean#L68). We need only an upper bound for the partial sums in the logarithmic estimate. |
+| [D8 · Proposition 4.2](../paper/main.tex#L682) | Retain the explicit Poisson solution for the localisation proof. Treat its identification with the semigroup integral separately. | We prove the [Poisson identities](../NonlinearVRJP/Poisson/Identities.lean) by finite-dimensional linear algebra. The integral representation and Lemma B.1 remain open. |
+
+## Scope of the proof
+
+For [Proposition 4.1](../paper/main.tex#L612), which cites Raimond and Tarrès, Theorem 2.1.1, we prove the [zero-drift case used here](../NonlinearVRJP/Nonconvergence/Exclusion.lean#L31) under the additional bounds verified for this walk. We make no change to the general proposition. We prove [Propositions 5.5 and 5.7 and Theorem 5.8](../NonlinearVRJP/Localisation/Nonconvergence.lean#L89), and then [Theorem 1.2(b)](../NonlinearVRJP/Provider/Localisation.lean#L42). See the [verification status](STATUS.md) for the remaining results.

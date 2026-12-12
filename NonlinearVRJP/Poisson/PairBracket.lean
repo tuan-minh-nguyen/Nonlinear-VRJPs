@@ -14,7 +14,9 @@ public import NonlinearVRJP.Poisson.BracketLimit
 In Propositions 5.5 and 5.7 (`paper/main.tex`, lines 1121–1177 and
 1435–1510), we verify conditions (ii) and (iii) of Proposition 4.1 for the
 predictable process in Proposition 5.1(a). We choose the time change once
-for all pairs, independently of the clocks.
+for all pairs, independently of the clocks. On each compact time interval
+we also bound the martingale and its predictable bracket by a deterministic
+constant, using the bounds for the martingale and its compensated square.
 -/
 
 public section
@@ -87,6 +89,7 @@ theorem exists_timeChange_ae_pair_bracket (hpos : ∀ v, 0 < ℓ v)
         ∃ B : ℝ≥0 → Ω → ℝ, IsStronglyPredictable ℱ B ∧
           (∀ ω, B 0 ω = 0 ∧ Continuous (fun t ↦ B t ω) ∧ Monotone (fun t ↦ B t ω)) ∧
           Martingale (fun t ω ↦ M t ω ^ 2 - B t ω) ℱ P ∧
+          (∀ T : ℝ≥0, ∃ K ≥ 0, ∀ᵐ ω ∂P, ∀ t : ℝ≥0, t ≤ T → |M t ω| ≤ K ∧ |B t ω| ≤ K) ∧
           ∀ᵐ ω ∂P,
             let T := localTime g w ℓ ρ (Y ω)
             let I := {v | totalLocalTime g w ℓ ρ (Y ω) v = ⊤}
@@ -114,7 +117,23 @@ theorem exists_timeChange_ae_pair_bracket (hpos : ∀ v, 0 < ℓ v)
   intro i j M
   obtain ⟨-, -, -, -, B, hpB, heB, hcB, hMB⟩ :=
     martingale_compensatedPhi_bracket hconn hw hm hc hC ρ χ hind hlaw i j
-  refine ⟨B, hpB, hcB, hMB, ?_⟩
+  refine ⟨B, hpB, hcB, hMB, ?_, ?_⟩
+  · intro T
+    obtain ⟨C₁, h₁, hM⟩ := exists_bound_pairProcess hconn hw hc hC ρ χ hind hlaw i j false T.2
+    obtain ⟨C₂, h₂, hQ⟩ := exists_bound_pairProcess hconn hw hc hC ρ χ hind hlaw i j true T.2
+    refine ⟨C₁ + C₁ ^ 2 + C₂, add_nonneg (add_nonneg h₁ (sq_nonneg _)) h₂, ?_⟩
+    filter_upwards [heB, hM, hQ] with ω hB hmω hqω
+    intro t ht
+    have hm' : |M t ω| ≤ C₁ := hmω t ⟨t.2, ht⟩
+    have hq' : |M t ω ^ 2 - B t ω| ≤ C₂ := by
+      rw [hB.1 t]
+      exact hqω t ⟨t.2, ht⟩
+    refine ⟨(hm'.trans (le_add_of_nonneg_right (sq_nonneg _))).trans
+      (le_add_of_nonneg_right h₂), ?_⟩
+    rw [← sub_sub_cancel (M t ω ^ 2) (B t ω)]
+    refine (abs_sub _ _).trans (add_le_add ?_ hq')
+    rw [abs_pow]
+    exact (pow_le_pow_left₀ (abs_nonneg _) hm' _).trans (le_add_of_nonneg_left h₁)
   filter_upwards [heB, hest, ae_pair_bracket_tails hconn hw hm hc hpos hC hint hlower
     ρ P χ hind hlaw, ae_clock_regular hconn P χ hind hlaw,
     ae_tendsto_skeleton_time_of_finite hconn hw hm hc ρ P χ hind hlaw] with ω hB hE hT hω hd

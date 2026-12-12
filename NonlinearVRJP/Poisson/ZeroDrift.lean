@@ -16,6 +16,10 @@ Here M and R start at zero, so we have the decomposition in line 616
 with Ψ identically zero. Condition (i) holds at every time. We require
 continuous paths for R and the jump bound, and square integrability at
 each time for M, as proved for the pairs of vertices in Section 5.
+In this special case we have two stronger bounds. On each compact
+time interval we bound M and B by a deterministic constant almost
+surely. We also bound each squared jump by σ at every earlier time
+on the same path, in addition to the conditional estimate.
 The probability-zero conclusion of Proposition 4.1 is separate.
 -/
 
@@ -67,6 +71,8 @@ structure ZeroDriftConditions {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measu
     let d := fun ω ↦ jumpAt (fun u ↦ M u.toNNReal ω) ((T ω).untopD 0 : ℝ≥0)
     ∀ᵐ ω ∂P, P[A.indicator (fun x ↦ d x ^ 2) | ℱ t] ω ≤
       σ t ω * P[A.indicator (fun _ ↦ (1 : ℝ)) | ℱ t] ω
+  compact : ∀ T : ℝ≥0, ∃ K ≥ 0, ∀ᵐ ω ∂P, ∀ t : ℝ≥0, t ≤ T → |M t ω| ≤ K ∧ |B t ω| ≤ K
+  jumpBound : ∀ᵐ ω ∂P, ∀ s t : ℝ≥0, s ≤ t → |jumpAt (fun u ↦ M u.toNNReal ω) t| ^ 2 ≤ σ s ω
 
 /-- The centred process is adapted and càdlàg. Its increments from
 zero equal the sum of M and R. -/

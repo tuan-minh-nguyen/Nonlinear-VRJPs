@@ -1,11 +1,11 @@
 # Verification status, 12 December 2026
 
-We proved Theorem 1.2(a) and the law of large numbers in Theorem 1.3, lines 136–139 and 164 of `paper/main.tex`, with the approved exponential clock construction. We retain every binder of the approved statement. The clock arrays may have arbitrary dependence across different scales. See [the proof outline](PLAN.md), [the finite range proof](../NonlinearVRJP/Provider/FiniteRange.lean) and [the law of large numbers](../NonlinearVRJP/Provider/LocalTimeLLN.lean).
+We proved both parts of Theorem 1.2 and the law of large numbers in Theorem 1.3, lines 136–148 and 164 of `paper/main.tex`, with the approved exponential clock construction. We retain every binder of the approved statement. The clock arrays may have arbitrary dependence across different scales. See [the proof outline](PLAN.md), [the finite range proof](../NonlinearVRJP/Provider/FiniteRange.lean) and [the law of large numbers](../NonlinearVRJP/Provider/LocalTimeLLN.lean).
 
 | Result | Lean declaration | Status |
 | --- | --- | --- |
 | Theorem 1.2(a) | `NonlinearVRJP.finite_range_ae` | Proved |
-| Theorem 1.2(b) | `NonlinearVRJP.exists_unique_vertex_totalLocalTime_eq_top_ae` | Reduced to Proposition 4.1 with $\Psi=0$, uniqueness open |
+| Theorem 1.2(b) | `NonlinearVRJP.exists_unique_vertex_totalLocalTime_eq_top_ae` | [Proved for real $\beta>1$](../NonlinearVRJP/Frozen/Thm12bV2.lean#L44) |
 | ODE in Theorem 1.3 | `NonlinearVRJP.ode_wellPosed` | Proved |
 | Theorem 1.3, law of large numbers | `NonlinearVRJP.tendsto_rescaled_localTime` | Proved |
 | Theorem 1.3, Gaussian fluctuations | No approved declaration | Open |
@@ -13,13 +13,13 @@ We proved Theorem 1.2(a) and the law of large numbers in Theorem 1.3, lines 136�
 
 The [README](../README.md#verification-status) lists every numbered result in the manuscript, including both appendices.
 
-We checked all 192 non-draft project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 1814 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked the finite range and law of large numbers statements against independently written types.
+We checked all 202 project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 1862 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked the finite range, localisation and law of large numbers statements against independently written types.
 
 ## Scaling exponent in Theorem 1.2(b)
 
-In [the frozen draft](../NonlinearVRJP/Frozen/Thm12b.lean#L51) Lean infers a natural number for the untyped exponent $\beta$. In [lines 140–144 of the manuscript](../paper/main.tex#L140) we allow any real $\beta>1$. The distinction matters for $w(t)=t^{3/2}$. We may take $\beta=3/2$ and $C=1$. For integer $\beta\ge2$ the ratio $\lambda^{3/2-\beta}$ is unbounded as $\lambda$ decreases to zero.
+On 12 December 2026 we applied the approved correction to the exponent in [version 2](../NonlinearVRJP/Frozen/Thm12bV2.lean#L51). We checked that the statement agrees with the approved draft and that the only change from version 1 is the real exponent. We record the justification and outstanding recommendations in [Suggested changes](SUGGESTED_CHANGES.md).
 
-We proved [the reduction](../NonlinearVRJP/Localisation/Nonconvergence.lean#L121) for real exponents. We checked it separately against both the frozen draft and the version with a real exponent, retaining the alternative of a positive-probability convergence event in each check. The frozen declaration is unchanged. A versioned correction requires author approval.
+The independent type check and the axiom checks on the theorem and its proof reported only `propext`, `Classical.choice` and `Quot.sound`. We also checked the axiom dependencies of 120 declarations across the project.
 
 ## Conditional jump law
 
@@ -88,16 +88,18 @@ For Proposition 5.9 we proved an eventual lower bound on the ratio of the local 
 | Lemma 5.10(d) | `exists_cluster_rate_bounds` |
 | Proposition 5.11 | `exists_localTime_ratio_of_finite_range`, `ae_cluster_comparison_and_linear_growth` |
 | Theorem 1.2(b), restriction to finite balls | `skeleton_induce`, `totalLocalTime_induce`, `ae_star_or_ball_pair` |
-| Theorem 5.8, reduction to Proposition 4.1 | `ae_unique_or_pair`, `ae_no_pair_or_convergence`, `ae_unique_or_convergence` |
-| Theorem 1.2(b), reduction to Proposition 4.1 | `clock_law_completion`, `ae_star_or_convergence` |
+| Proposition 4.1, special case | `integral_stopped_moments`, `ZeroDriftConditions.exists_observation_error`, `ZeroDriftConditions.ae_not_mem` |
+| Propositions 5.5 and 5.7 | `ae_liminf_min_weight_div_sum_eq_zero`, `measure_separated_pair_eq_zero` |
+| Theorem 5.8 | `ae_unique_or_pair`, `ae_no_pair`, `ae_unique_on_finite_graph` |
+| Theorem 1.2(b) | `clock_law_completion`, `ae_star_of_reinforcement`, `exists_unique_vertex_totalLocalTime_eq_top_ae` |
 
 For Lemma 5.10(b)–(d), we take a deterministic upper bound on the number of vertices in a cluster. The number of vertices in the finite graph suffices. In part (c) we count arrivals strictly before the specified real time.
 
 In Propositions 5.1 and 5.2 we work with the explicit Poisson solution. The semigroup integral in Proposition 4.2 and the author ruling on [D8](DEVIATIONS.md) remain outstanding. In [Proposition 5.1(a)](../NonlinearVRJP/Poisson/Martingale.lean#L96) we prove the two martingale identities and identify the predictable quadratic variation in the completed right-continuous filtration of the position. We also prove the drift formula and the pathwise decomposition.
 
-For Propositions 5.5 and 5.7 we verify the [hypotheses of Proposition 4.1](../NonlinearVRJP/Poisson/ZeroDrift.lean#L37) with $\Psi=0$ and [convergence on each pair event](../NonlinearVRJP/Poisson/PairConditions.lean#L83). The same deterministic time change works at both distances. We prove the estimates at distance two on the original process.
+For Propositions 5.5 and 5.7 we verify the [hypotheses of Proposition 4.1](../NonlinearVRJP/Poisson/ZeroDrift.lean#L41) with $\Psi=0$ and [convergence on each pair event](../NonlinearVRJP/Poisson/PairConditions.lean#L85). The same deterministic time change works at both distances. We prove the estimates at distance two on the original process.
 
-We prove the [finite-graph reduction](../NonlinearVRJP/Localisation/Nonconvergence.lean#L104) and the [reduction for graphs of bounded degree](../NonlinearVRJP/Localisation/Nonconvergence.lean#L121) on arbitrary probability spaces. In each case, failure of the almost sure conclusion requires an event of positive probability on the completed space on which the centred process converges to zero under the zero-drift hypotheses. The remaining step is to exclude this alternative by [Raimond and Tarrès, Theorem 2.1.1, as cited in Proposition 4.1](../paper/main.tex#L612). We have neither proved nor assumed this external theorem in Lean.
+We prove [non-convergence](../NonlinearVRJP/Nonconvergence/Exclusion.lean#L31) using bounded stopping times and a second moment estimate. We verify the additional bounds on jumps and on compact intervals for the processes in both applications. Thus we exclude both pair events. We prove [uniqueness on finite graphs](../NonlinearVRJP/Localisation/Nonconvergence.lean#L118) and [localisation on graphs of bounded degree](../NonlinearVRJP/Localisation/Nonconvergence.lean#L126) on arbitrary probability spaces. The full theorem of [Raimond and Tarrès cited in Proposition 4.1](../paper/main.tex#L612) remains open in Lean.
 
 For the Gaussian fluctuation theorem and Corollary 1.4, we verified the explicit ODE in the equal-initial-time case and the scalar variance and covariance integrals in `Analysis/EqualInitial.lean`. The distributional limits and the quantitative estimates in lines 2239–2241 remain open.
 
@@ -120,8 +122,8 @@ For the Gaussian fluctuation theorem and Corollary 1.4, we verified the explicit
 ## Repository checks
 
 ```text
-DRAFT_ANCHORS: 1 NonlinearVRJP/Frozen/Thm12b.lean
+DRAFT_ANCHORS: 0
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
-SEALED_THIS_TURN: 0
+SEALED_THIS_TURN: 1
 ```

@@ -4,7 +4,7 @@ Lean formalisation of Theorems 1.2 and 1.3 and Corollary 1.4 of the manuscript
 *Strongly vertex-reinforced jump process on graphs with bounded degree* by
 Andrea Collevecchio and [Tuan-Minh Nguyen](https://sites.google.com/site/minhbsu/), in progress.
 
-[Manuscript PDF](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Verification status](#verification-status)
+[Manuscript PDF](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Verification status](#verification-status) · [Suggested changes](docs/SUGGESTED_CHANGES.md)
 
 ## Model
 
@@ -129,15 +129,15 @@ We use Lean 4.36.0 with the dependencies pinned in
 
 ### Verification status
 
-We have formalised Theorem 1.2(a) and the law of large numbers in Theorem 1.3
+We have formalised both parts of Theorem 1.2 and the law of large numbers in Theorem 1.3
 for the [exponential clock construction](NonlinearVRJP/Construction/Defs.lean).
-The uniqueness assertion in Theorem 1.2(b) and the Gaussian limits remain open.
+The Gaussian limits in Theorem 1.3 and Corollary 1.4 remain open.
 The table covers every theorem, proposition and lemma, including the appendices.
 
 | Manuscript statement | Lean status |
 | --- | --- |
 | [Theorem 1.2(a) · Finite range](paper/main.tex#L139) | **Formalised.** We count first visits and condition on unused clocks to bound the expected number of visited vertices. [Statement](NonlinearVRJP/Frozen/Thm12a.lean#L44) · [Proof](NonlinearVRJP/Provider/FiniteRange.lean#L47) |
-| [Theorem 1.2(b) · Localisation at a unique vertex](paper/main.tex#L140) | **Partially formalised.** We reduce uniqueness and both visit assertions to the zero-drift case of Proposition 4.1. We prove the reduction for real $\beta>1$. The frozen draft currently restricts $\beta$ to natural numbers. [Finite balls](NonlinearVRJP/Localisation/BallTransfer.lean#L121) · [Reduction](NonlinearVRJP/Localisation/Nonconvergence.lean#L121) · [Statement check](docs/STATUS.md#scaling-exponent-in-theorem-12b) |
+| [Theorem 1.2(b) · Localisation at a unique vertex](paper/main.tex#L140) | **Formalised.** We prove uniqueness, infinitely many visits to every neighbour and finitely many visits to each vertex at distance at least two, for real $\beta>1$. [Statement](NonlinearVRJP/Frozen/Thm12bV2.lean#L44) · [Finite balls](NonlinearVRJP/Localisation/Nonconvergence.lean#L126) · [Proof](NonlinearVRJP/Provider/Localisation.lean#L42) |
 | [Theorem 1.3 · Existence and uniqueness for the ODE](paper/main.tex#L157) | **Formalised.** We solve the initial value problem on the non-negative half-line. [Lean](NonlinearVRJP/Frozen/OdeWellPosed.lean#L46) |
 | [Theorem 1.3 · Law of large numbers](paper/main.tex#L164) | **Formalised.** We prove uniform convergence in probability on each bounded time interval. We allow arbitrary dependence between different values of $n$. [Statement](NonlinearVRJP/Frozen/Thm13LLN.lean#L44) · [Proof](NonlinearVRJP/Provider/LocalTimeLLN.lean#L80) |
 | [Theorem 1.3 · Gaussian fluctuations](paper/main.tex#L166) | **Open.** The convergence in distribution in the Skorokhod topology remains to be formalised. |
@@ -148,16 +148,16 @@ The table covers every theorem, proposition and lemma, including the appendices.
 | [Theorem 3.1 · Geometric bound on hitting probabilities](paper/main.tex#L379) | **Partially formalised.** We prove the iteration given the confinement estimates. The geometric tail remains open. We prove finite range separately in Theorem 1.2(a). [Iteration](NonlinearVRJP/Analysis/FiniteRange.lean#L218) |
 | [Proposition 3.2 · Confinement to a ball of radius one](paper/main.tex#L393) | **Formalised.** We prove a uniform positive lower bound on the conditional probability of staying at the starting vertex or its neighbours at all jump times. [Conditional probability](NonlinearVRJP/Localisation/Confinement.lean#L42) · [First entry at a neighbour](NonlinearVRJP/Localisation/EntryPath.lean#L33) |
 | [Proposition 3.3 · Local time of a cut-set](paper/main.tex#L479) | **Partially formalised.** We prove the analytic estimate for the right Dini derivative. The conditional exponential tail remains open. [Analytic estimate](NonlinearVRJP/Analysis/DiniGronwall.lean#L40) |
-| [Proposition 4.1 · Non-convergence of semimartingales](paper/main.tex#L612) | **Cited input, open in Lean.** We need the case $\Psi=0$ of Raimond and Tarrès, Theorem 2.1.1. We verify the hypotheses for both applications in Section 5. The non-convergence conclusion remains open. [Hypotheses](NonlinearVRJP/Poisson/ZeroDrift.lean#L37) · [Applications](NonlinearVRJP/Poisson/PairConditions.lean#L83) |
+| [Proposition 4.1 · Non-convergence of semimartingales](paper/main.tex#L612) | **Formalised for the case used in Section 5.** We prove non-convergence for $\Psi=0$ with pathwise jump bounds and boundedness on compact time intervals. The general result of Raimond and Tarrès remains open in Lean. [Hypotheses](NonlinearVRJP/Poisson/ZeroDrift.lean#L41) · [Proof](NonlinearVRJP/Nonconvergence/Exclusion.lean#L31) · [Applications](NonlinearVRJP/Poisson/PairConditions.lean#L85) |
 | [Proposition 4.2 · Formula for the Poisson solution](paper/main.tex#L682) | **Partially formalised.** For the VRJP generator and the explicit formula for $Q$, we prove $HQ=QH=I-\Pi$, $\pi Q=0$ and $Q\mathbf 1=0$. The identification with the semigroup integral for a general irreducible chain remains open. [First identity](NonlinearVRJP/Poisson/Basic.lean#L204) · [Other identities](NonlinearVRJP/Poisson/Identities.lean#L68) · [Convention D8](docs/DEVIATIONS.md) |
 | [Proposition 5.1 · Martingale and finite variation terms](paper/main.tex#L882) | **Both parts formalised for the explicit Poisson solution.** We prove that $M_{ij}$ is a càdlàg square-integrable martingale in the completed right-continuous position filtration. We identify its predictable quadratic variation and prove the drift formula. [Martingale and bracket](NonlinearVRJP/Poisson/Martingale.lean#L96) · [Rate](NonlinearVRJP/Poisson/BracketProcess.lean#L49) · [Drift](NonlinearVRJP/Poisson/Decomposition.lean#L60) |
 | [Proposition 5.2 · Decomposition of the difference of reciprocal-weight integrals](paper/main.tex#L942) | **Formalised for the explicit Poisson solution.** We prove the decomposition simultaneously for every pair of vertices and every nonnegative real time. [Occupation formula](NonlinearVRJP/Construction/Occupation.lean#L134) · [Pathwise identity](NonlinearVRJP/Poisson/Decomposition.lean#L92) · [Almost sure identity](NonlinearVRJP/Poisson/PairLimit.lean#L52) |
 | [Proposition 5.3 · Tree and forest formulas](paper/main.tex#L982) | **Open.** The determinant and cofactor identities for the reduced generator remain open. |
 | [Lemma 5.4 · Bounds for adjacent vertices](paper/main.tex#L996) | **Formalised.** We prove both bounds on $\kappa$ and the derivative bound by the maximum principle. We can take the constants $1$ and $2$ in the two upper bounds. [Values](NonlinearVRJP/Poisson/PotentialBounds.lean#L128) · [Derivative](NonlinearVRJP/Poisson/KappaDerivative.lean#L78) |
-| [Proposition 5.5 · Relative weights at adjacent vertices](paper/main.tex#L1068) | **Partially formalised.** On the event of positive lower relative weights we prove convergence and verify the hypotheses of Proposition 4.1 with $\Psi=0$. We still need to exclude this event by non-convergence. [Bracket](NonlinearVRJP/Poisson/PairBracket.lean#L75) · [Variation](NonlinearVRJP/Poisson/PairVariationNNReal.lean#L45) · [Stopping times](NonlinearVRJP/Poisson/JumpStopping.lean#L110) · [Joint statement](NonlinearVRJP/Poisson/PairConditions.lean#L83) |
+| [Proposition 5.5 · Relative weights at adjacent vertices](paper/main.tex#L1068) | **Formalised.** We prove that the smaller relative weight of two adjacent vertices has limit inferior zero almost surely. [Bracket](NonlinearVRJP/Poisson/PairBracket.lean#L77) · [Proof](NonlinearVRJP/Localisation/Nonconvergence.lean#L89) |
 | [Lemma 5.6 · Bounds at distance two](paper/main.tex#L1291) | **Formalised.** We prove the bounds on $\kappa$, the sum of its absolute values over neighbours and its derivative. For the two upper bounds we can take the common constant $4/w(\ell_*)$. [Values](NonlinearVRJP/Poisson/PotentialBounds.lean#L145) · [Derivative](NonlinearVRJP/Poisson/KappaDerivative.lean#L91) |
-| [Proposition 5.7 · Occupation proportions at distance two](paper/main.tex#L1374) | **Partially formalised.** Under separation of the vertices of infinite local time, we prove convergence and verify the hypotheses of Proposition 4.1 on the event of positive lower occupation proportions. The probability-zero assertion remains open. [Separation](NonlinearVRJP/Poisson/SeparationEvent.lean#L82) · [Bracket](NonlinearVRJP/Poisson/PairBracket.lean#L75) · [Joint statement](NonlinearVRJP/Poisson/PairConditions.lean#L83) |
-| [Theorem 5.8 · Uniqueness on finite graphs](paper/main.tex#L1605) | **Partially formalised.** We prove existence. Using the two pair estimates, we reduce uniqueness to the zero-drift case of Proposition 4.1 on the completed probability space. [Existence](NonlinearVRJP/Localisation/Visits.lean#L121) · [Pairs](NonlinearVRJP/Localisation/PairAlternatives.lean#L50) · [Reduction](NonlinearVRJP/Localisation/Nonconvergence.lean#L104) |
+| [Proposition 5.7 · Occupation proportions at distance two](paper/main.tex#L1374) | **Formalised.** We prove that the intersection of the positive lower occupation event with the separation event has probability zero. [Separation](NonlinearVRJP/Poisson/SeparationEvent.lean#L82) · [Proof](NonlinearVRJP/Localisation/Nonconvergence.lean#L108) |
+| [Theorem 5.8 · Uniqueness on finite graphs](paper/main.tex#L1605) | **Formalised.** Almost surely exactly one vertex has infinite local time. [Pair alternatives](NonlinearVRJP/Localisation/PairAlternatives.lean#L50) · [Proof](NonlinearVRJP/Localisation/Nonconvergence.lean#L118) |
 | [Proposition 5.9 · Local time relative to the neighbours](paper/main.tex#L1623) | **Formalised.** We prove the lower bound for all sufficiently large real times by comparing incoming and outgoing jumps and summing over successive doublings of neighbourhood local time. [Lean](NonlinearVRJP/Localisation/NeighbourLower.lean#L114) · [Jump counts](NonlinearVRJP/Localisation/OutgoingBalance.lean#L122) · [Increments](NonlinearVRJP/Localisation/WeightedIncrements.lean#L61) |
 | [Claim 1 · Tail bound for the increment between stopping times](paper/main.tex#L1641) | **Open.** Our direct proof of Proposition 5.9 does not use this claim. |
 | [Claim 2 · Recursion for the local time ratio](paper/main.tex#L1693) | **Open.** Our direct proof of Proposition 5.9 does not use this claim. |
@@ -183,8 +183,8 @@ In Lemma 5.10 and Proposition 5.11 we call a connected component of the set of v
 local time a cluster. In Lemma 5.10 the bounds are uniform over clusters of at most $D$ vertices.
 On a finite graph we may take $D=N$.
 
-We checked all 192 non-draft Lean modules locally. The sole registered draft is
-[Theorem 1.2(b)](NonlinearVRJP/Frozen/Thm12b.lean). No production module imports it.
+We checked all 202 Lean modules locally. All registered theorem statements have proofs.
+The Gaussian limits are outside this count.
 
 [Proof outline](docs/PLAN.md) ·
 [Formalisation conventions](docs/DEVIATIONS.md) · [Source notes](docs/FINDINGS.md)
@@ -196,7 +196,7 @@ Run the following commands from the repository root with the pinned toolchain in
 ```bash
 lake env true
 lake exe cache get
-lake build NonlinearVRJP NonlinearVRJP.Frozen.Thm12a \
+lake build NonlinearVRJP NonlinearVRJP.Frozen.Thm12a NonlinearVRJP.Frozen.Thm12bV2 \
   NonlinearVRJP.Frozen.OdeWellPosed NonlinearVRJP.Frozen.Thm13LLN
 python3 scripts/check_frozen.py
 ```

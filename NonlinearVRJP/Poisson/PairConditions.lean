@@ -18,7 +18,9 @@ For Propositions 5.5 and 5.7 (`paper/main.tex`, lines 1068–1290 and
 1374–1598), we centre the sum of the martingale and the continuous
 finite variation process at its deterministic limit on each pair event.
 We verify the conditions of Proposition 4.1 for Ψ = 0 and the same
-completed right-continuous filtration throughout.
+completed right-continuous filtration throughout. We also verify the
+stronger bounds on compact time intervals and on all future jumps
+in the special case used here.
 -/
 
 public section
@@ -105,7 +107,7 @@ theorem exists_timeChange_pair_conditions :
     exists_timeChange_ae_pair_bracket hconn hw hm hc hC ρ χ hind hlaw hpos hint hlower
   refine ⟨τ, ?_⟩
   intro i j M D z
-  obtain ⟨B, hpB, hiB, hMB, hb⟩ := hB i j
+  obtain ⟨B, hpB, hiB, hMB, hcompact, hb⟩ := hB i j
   refine ⟨B, ?_⟩
   intro onEvent
   obtain ⟨h2, hcad, hM, -⟩ :=
@@ -118,13 +120,16 @@ theorem exists_timeChange_pair_conditions :
   have hv := ae_pair_variation_and_jumps_nnreal hconn hw hm hc hpos hC hint hβ hconst hr
     hscale hlower ρ P χ hind hlaw
   have hlim := ae_pair_limit_of_liminf_pos hconn hw hm hc hC hpos hint ρ P χ hind hlaw
+  have hclocks := ae_clock_regular hconn P χ hind hlaw
+  have htend := ae_tendsto_skeleton_time_of_finite hconn hw hm hc ρ P χ hind hlaw
   have htime : Tendsto (fun t : ℝ≥0 ↦ (t : ℝ)) atTop atTop :=
     NNReal.tendsto_coe_atTop.mpr tendsto_id
   constructor
   · intro hij
     refine ⟨⟨inferInstance, inferInstance, hΓ.1, hM, h2, h0.and hcad, hD, hpath,
       hpB, hiB, hMB, hα 3 (by decide), ⟨hct, hmt, hlt, ht⟩, ?_, ?_,
-      ⟨hσ.1, fun t ω ↦ (hσ.2.2.1 t ω).1, hσ.2.2.2.mono fun _ h ↦ h.1⟩, ?_⟩, ?_⟩
+      ⟨hσ.1, fun t ω ↦ (hσ.2.2.1 t ω).1, hσ.2.2.2.mono fun _ h ↦ h.1⟩,
+      ?_, hcompact, ?_⟩, ?_⟩
     · exact hb.mono fun _ h ↦ h.1 hij
     · exact hv.mono fun _ h ↦ h.1 i j hij
     · intro t T hT hle
@@ -133,6 +138,12 @@ theorem exists_timeChange_pair_conditions :
       dsimp only [M]
       simp only [jumpAt_toNNReal]
       exact h
+    · filter_upwards [hclocks, htend] with ω hω hd
+      intro s t hst
+      dsimp only [M]
+      rw [jumpAt_toNNReal]
+      exact pow_le_pow_left₀ (abs_nonneg _)
+        (abs_jumpAt_le_of_adj hconn hw hm hc hω.1 hC hd hij s.2 hst) 2
     · filter_upwards [hlim] with ω hω
       intro he
       have h := ((hω i j (Or.inl ⟨hij, he⟩)).comp htime).sub_const z
@@ -142,7 +153,8 @@ theorem exists_timeChange_pair_conditions :
     have hs := measurableSet_separated hconn hw hm hc ρ χ hind hlaw
     refine ⟨⟨inferInstance, inferInstance, hs.inter hΓ.2, hM, h2, h0.and hcad, hD, hpath,
       hpB, hiB, hMB, hα 2 (by decide), ⟨hct, hmt, hlt, ht⟩, ?_, ?_,
-      ⟨hσ.2.1, fun t ω ↦ (hσ.2.2.1 t ω).2, hσ.2.2.2.mono fun _ h ↦ h.2⟩, ?_⟩, ?_⟩
+      ⟨hσ.2.1, fun t ω ↦ (hσ.2.2.1 t ω).2, hσ.2.2.2.mono fun _ h ↦ h.2⟩,
+      ?_, hcompact, ?_⟩, ?_⟩
     · exact hb.mono fun _ h he ↦ h.2 he.1 hij he.2
     · exact hv.mono fun _ h he ↦ h.2 i j hij he.2
     · intro t T hT hle
@@ -151,6 +163,12 @@ theorem exists_timeChange_pair_conditions :
       dsimp only [M]
       simp only [jumpAt_toNNReal]
       exact h
+    · filter_upwards [hclocks, htend] with ω hω hd
+      intro s t hst
+      dsimp only [M]
+      rw [jumpAt_toNNReal]
+      exact pow_le_pow_left₀ (abs_nonneg _)
+        (abs_jumpAt_le_of_dist_eq_two hconn hw hm hc hω.1 hC hd hij s.2 hst) 2
     · filter_upwards [hlim] with ω hω
       intro he
       have h := ((hω i j (Or.inr ⟨hij, he.2⟩)).comp htime).sub_const z

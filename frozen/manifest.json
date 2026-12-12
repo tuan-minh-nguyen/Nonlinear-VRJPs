@@ -31,17 +31,27 @@
       "sealed": "2026-12-12. The approved statement is unchanged. We replaced the proof body and imported the provider."
     },
     {
-      "id": "Thm12b",
+      "id": "Thm12bV2",
       "title": "Theorem 1.2(b)",
       "source_lines": "140–148",
-      "path": "NonlinearVRJP/Frozen/Thm12b.lean",
+      "path": "NonlinearVRJP/Frozen/Thm12bV2.lean",
       "export": "NonlinearVRJP.exists_unique_vertex_totalLocalTime_eq_top_ae",
-      "state": "DRAFT_SORRY",
-      "allowed_body": "by sorry",
+      "state": "PROVED",
+      "allowed_body": "by exact NonlinearVRJP.Provider.exists_unique_vertex_totalLocalTime_eq_top_ae hconn hdeg ℓ hℓ w hw hℓ_inf hℓ_sup hw_int hw_mono hw_C1 hw_scale hw_lower ρ P χ hχ_indep hχ_law",
       "provider": "NonlinearVRJP.Provider.exists_unique_vertex_totalLocalTime_eq_top_ae",
-      "approved": "2026-12-12, author, lean-proposed-statements-v1",
-      "declaration_sha256": "4d2ff8385cc463edbd6ddf438889de20e06af8fe895040453b8bdd4c5dce61a6",
-      "file_sha256": "5370e271b02f65daab761e4248c805d7b2b9cec6c007a2064e88a78a8a3f0c40"
+      "approved": "2026-12-12, author, version 2 with real scaling exponent",
+      "declaration_sha256": "be0451bbed815aeec58a93b24eec4760413abbe469daa827f7c7690243e9782f",
+      "file_sha256": "46243d417756655e40bd53ba8fe11c51ee3f2c1a46d465cc0e1701499478a7f5",
+      "supersedes": {
+        "id": "Thm12b",
+        "path": "NonlinearVRJP/Frozen/Thm12b.lean",
+        "file_sha256": "5370e271b02f65daab761e4248c805d7b2b9cec6c007a2064e88a78a8a3f0c40",
+        "declaration_sha256": "4d2ff8385cc463edbd6ddf438889de20e06af8fe895040453b8bdd4c5dce61a6",
+        "commit": "7b9ef244211d224fb7cf7a10682b7feacf681bd3"
+      },
+      "statement_sha256": "380f948da3f9ed91e7024bd778d8903ab72d8d73158e8c88d0500612c6eeffc8",
+      "approved_draft_sha256": "f5e64f03b6a2f7b6e6e34dc1f7b2fb14e9441bc648eb7f2160f65f56fa148d21",
+      "sealed": "2026-12-12. We imported the provider and replaced the proof body. The approved version 2 statement is unchanged."
     },
     {
       "id": "OdeWellPosed",
