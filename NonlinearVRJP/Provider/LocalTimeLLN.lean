@@ -32,7 +32,9 @@ namespace NonlinearVRJP.Provider
 section
 variable {V : Type*} [Fintype V] [Nontrivial V] {G : SimpleGraph V} [G.LocallyFinite]
 
-private theorem rescaled_path_properties (hconn : G.Connected)
+/-- The rescaled paths stay in the deterministic box of Section 6, preserve total
+local time and have increments between zero and the elapsed time. -/
+theorem rescaled_path_properties (hconn : G.Connected)
     {ϑ : V → ℝ} (hϑ : ∀ v, 0 < ϑ v) {α : ℝ} (hα : 1 < α) (ρ : V)
     {χ : G.Dart → ℕ → ℝ} (hχ : ∀ e k, 0 ≤ χ e k)
     (hdiv : ∀ e, ¬ BddAbove (Set.range fun n ↦ ∑ k ∈ Finset.range n, χ e k))

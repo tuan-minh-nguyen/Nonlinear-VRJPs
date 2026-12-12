@@ -8,18 +8,18 @@ We proved both parts of Theorem 1.2 and the law of large numbers in Theorem 1.3,
 | Theorem 1.2(b) | `NonlinearVRJP.exists_unique_vertex_totalLocalTime_eq_top_ae` | [Proved for real $\beta>1$](../NonlinearVRJP/Frozen/Thm12bV2.lean#L44) |
 | ODE in Theorem 1.3 | `NonlinearVRJP.ode_wellPosed` | Proved |
 | Theorem 1.3, law of large numbers | `NonlinearVRJP.tendsto_rescaled_localTime` | Proved |
-| Theorem 1.3, Gaussian fluctuations | No approved declaration | Open |
-| Corollary 1.4 | No approved declaration for the distributional limit | Open |
+| Theorem 1.3, Gaussian fluctuations | No approved declaration | Martingale estimates proved, convergence in distribution open |
+| Corollary 1.4 | No approved declaration for the distributional limit | Gaussian law identified at each fixed time, convergence open |
 
 The [README](../README.md#verification-status) lists every numbered result in the manuscript, including both appendices.
 
-We checked all 202 project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 1862 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked the finite range, localisation and law of large numbers statements against independently written types.
+We checked all 224 project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 2024 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked the finite range, localisation and law of large numbers statements against independently written types.
 
 ## Scaling exponent in Theorem 1.2(b)
 
 On 12 December 2026 we applied the approved correction to the exponent in [version 2](../NonlinearVRJP/Frozen/Thm12bV2.lean#L51). We checked that the statement agrees with the approved draft and that the only change from version 1 is the real exponent. We record the justification and outstanding recommendations in [Suggested changes](SUGGESTED_CHANGES.md).
 
-The independent type check and the axiom checks on the theorem and its proof reported only `propext`, `Classical.choice` and `Quot.sound`. We also checked the axiom dependencies of 120 declarations across the project.
+The independent type check and the axiom checks on the theorem and its proof reported only `propext`, `Classical.choice` and `Quot.sound`. We also checked the axiom dependencies of 177 declarations across the project.
 
 ## Conditional jump law
 
@@ -101,7 +101,19 @@ For Propositions 5.5 and 5.7 we verify the [hypotheses of Proposition 4.1](../No
 
 We prove [non-convergence](../NonlinearVRJP/Nonconvergence/Exclusion.lean#L31) using bounded stopping times and a second moment estimate. We verify the additional bounds on jumps and on compact intervals for the processes in both applications. Thus we exclude both pair events. We prove [uniqueness on finite graphs](../NonlinearVRJP/Localisation/Nonconvergence.lean#L118) and [localisation on graphs of bounded degree](../NonlinearVRJP/Localisation/Nonconvergence.lean#L126) on arbitrary probability spaces. The full theorem of [Raimond and Tarrès cited in Proposition 4.1](../paper/main.tex#L612) remains open in Lean.
 
-For the Gaussian fluctuation theorem and Corollary 1.4, we verified the explicit ODE in the equal-initial-time case and the scalar variance and covariance integrals in `Analysis/EqualInitial.lean`. The distributional limits and the quantitative estimates in lines 2239–2241 remain open.
+## Theorem 1.3 and Corollary 1.4
+
+| Manuscript | Verified assertion | Lean proof |
+| --- | --- | --- |
+| [Lines 2196–2198](../paper/main.tex#L2196) | Unit current equation and uniqueness of the potential difference | [Resistance](../NonlinearVRJP/Analysis/Resistance.lean#L62) |
+| [Lines 2251–2264](../paper/main.tex#L2251) | Exact decomposition and uniform martingale approximation for power reinforcement | [Identity](../NonlinearVRJP/Analysis/PowerOccupation.lean#L85) · [Bound](../NonlinearVRJP/Analysis/PowerApproximation.lean#L66) |
+| [Lines 2266–2288](../paper/main.tex#L2266) | Predictable covariations, convergence to the resistance integral and vanishing jumps | [Normalised martingales](../NonlinearVRJP/Analysis/FluctuationBracket.lean#L114) |
+| [Lines 2294–2306](../paper/main.tex#L2294) | Uniform recovery of the local time fluctuations in probability | [Taylor estimate](../NonlinearVRJP/Analysis/FluctuationPaths.lean#L60) · [Convergence](../NonlinearVRJP/Analysis/LocalTimeRecovery.lean#L32) |
+| [Lines 2310–2321](../paper/main.tex#L2310) | Equal initial local times, resistance scaling, covariance integral and equality of the two proposed limiting laws at each fixed time | [Resistance](../NonlinearVRJP/Analysis/Resistance.lean#L110) · [Law](../NonlinearVRJP/Analysis/EqualField.lean#L37) |
+
+For the martingales we work on a complete probability space and index positive scales by $n+1$. We allow arbitrary dependence of the clock arrays across scales. In the recovery estimate we return to the original probability space and express uniform convergence in terms of the probability of exceeding a tolerance at some time. In the equality of Gaussian laws we assume centred Gaussian vectors with the two covariances of [lines 160](../paper/main.tex#L160) and [173](../paper/main.tex#L173). We have yet to relate the density in line 171 to this description of the pinned field.
+
+We have yet to formalise the [functional central limit theorem and tightness](../paper/main.tex#L2289), the [passage to the limit on path space](../paper/main.tex#L2307) and convergence in distribution in both statements. We also leave open the quantitative estimate in [Lemma 6.1](../paper/main.tex#L2205) and the second moment rate in [line 2241](../paper/main.tex#L2241). See [the argument for the fluctuation estimates](PLAN.md#fluctuations-on-a-finite-graph).
 
 ## Proved (sorry-free, standard axioms only)
 

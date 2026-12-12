@@ -40,3 +40,6 @@ public import NonlinearVRJP.Poisson.TailTime
 public import NonlinearVRJP.Poisson.PairVariation
 public import NonlinearVRJP.Construction.ConditionalTransition
 public import NonlinearVRJP.Localisation.Nonconvergence
+public import NonlinearVRJP.Analysis.EqualField
+public import NonlinearVRJP.Analysis.LocalTimeRecovery
+public import NonlinearVRJP.Analysis.FluctuationBracket

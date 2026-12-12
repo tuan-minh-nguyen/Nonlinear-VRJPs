@@ -170,4 +170,42 @@ We prove the qualitative limit for the clock construction of Section 2 by the fo
 
 ## Remaining results in Section 6
 
-The qualitative argument does not establish the second moment estimate of Lemma 6.1 or the rate in line 2241. For the Gaussian fluctuation theorem we still need a formulation of convergence on path space and the probabilistic limit argument. For Corollary 1.4 we have the equal-initial-time ODE and the scalar covariance calculation in `Analysis/EqualInitial.lean`. The convergence to the centred field remains open.
+## Fluctuations on a finite graph
+
+We write $r_n=n^{(\alpha+1)/2}$ for the fluctuation scale, $x_n(t)$ for the vector of rescaled local times and $Z_n(t)$ for the transformed differences in [line 2251](../paper/main.tex#L2251). We take the norm of a vector to be the maximum absolute value of its entries. All bounds below hold on a fixed interval $[0,T]$.
+
+### Approximation and covariation
+
+Using the [reciprocal weight integrals](../NonlinearVRJP/Analysis/PowerOccupation.lean#L56), we express $Z_n$ in terms of the martingales in Proposition 5.1. We evaluate these martingales at time $nt$ and multiply them by $r_n n^{\alpha-1}$. We denote the resulting vector by $M_n$. On the box of possible rescaled local times, we bound the [Poisson solution, its derivative and the bracket rate](../NonlinearVRJP/Analysis/PowerPotential.lean#L144) at the original scale by constant multiples of $n^{-2\alpha}$, $n^{-2\alpha-1}$ and $n^{-3\alpha}$, respectively. We obtain
+
+```math
+\sup_{0\le t\le T}\|Z_n(t)-M_n(t)\|\le C_T/r_n.
+```
+
+By continuity of $Z_n$, we bound every jump of $M_n$ by $2C_T/r_n$. We compute the predictable quadratic covariations by [polarisation](../NonlinearVRJP/Analysis/Polarization.lean#L42) and [change of variables](../NonlinearVRJP/Analysis/BracketRescaling.lean#L34). In [the averaging argument](../NonlinearVRJP/Analysis/OccupationLimit.lean#L83) we divide the time interval into short intervals. On each one, we replace the weight by its value along the ODE at the left endpoint. Using the law of large numbers, we then compare the two increments of each local time. We sum over vertices and apply the [resistance identity](../NonlinearVRJP/Analysis/Resistance.lean#L169). We prove [the approximation, jump estimate and convergence of the predictable covariations](../NonlinearVRJP/Analysis/FluctuationBracket.lean#L114) for the same family of martingales.
+
+### Recovery of local time fluctuations
+
+We prove [the Taylor estimate](../NonlinearVRJP/Analysis/FluctuationRecovery.lean#L116) and also use the fact that the sum of the deviations $x_n(t)-y(t)$ is zero. Comparing two vertices at which the deviations have opposite signs, we obtain
+
+```math
+r_n\|x_n(t)-y(t)\|\le D_T\|Z_n(t)\|.
+```
+
+For the norm $E_n(t)$ of the error in [line 2306](../paper/main.tex#L2306), we prove the [pathwise bound](../NonlinearVRJP/Analysis/FluctuationPaths.lean#L83)
+
+```math
+r_n E_n(t)\le B_T\|Z_n(t)\|^2.
+```
+
+By the [maximal inequality](../NonlinearVRJP/Analysis/BracketMaximal.lean#L122) and the bracket bound, for every vertex $i$ and $L>0$ we have
+
+```math
+\mathbb P\left(\sup_{0\le t\le T}|Z_{n,i}(t)|>C_T/r_n+L\right)\le C_T/L^2.
+```
+
+We first choose $L$ large and then let $n$ tend to infinity. Taking a union over the finite vertex set, we prove [uniform convergence of the recovery error in probability](../NonlinearVRJP/Analysis/LocalTimeRecovery.lean#L32). The quantitative bound in Lemma 6.1 remains a separate question.
+
+### Remaining limit argument
+
+The main open step is [the functional central limit theorem](../paper/main.tex#L2289) cited from Rebolledo, Proposition II.1, followed by [the continuous mapping and Slutsky arguments](../paper/main.tex#L2307) for which the manuscript cites Billingsley. For Corollary 1.4 we compute the [full covariance integral](../NonlinearVRJP/Analysis/Resistance.lean#L125). At a fixed time, given the centred Gaussian vectors with the specified covariances, we prove [equality in law after the transformation in Theorem 1.3](../NonlinearVRJP/Analysis/EqualField.lean#L37). We have yet to prove convergence of the transformed walks to this law.

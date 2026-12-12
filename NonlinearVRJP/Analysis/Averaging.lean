@@ -28,7 +28,9 @@ open SimpleGraph Set MeasureTheory
 
 namespace NonlinearVRJP
 
-private theorem abs_le_of_short_increments {f : ℝ → ℝ} {T r b a : ℝ}
+/-- By summing the bounds for increments on intervals of length at most r,
+we bound the absolute value of f on the first m such intervals. -/
+theorem abs_le_of_short_increments {f : ℝ → ℝ} {T r b a : ℝ}
     (hr : 0 < r) (hf : f 0 = 0)
     (h : ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, s ≤ t → t - s ≤ r →
       |f t - f s| ≤ b + a * (t - s)) (m : ℕ) :

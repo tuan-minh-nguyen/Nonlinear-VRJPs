@@ -35,3 +35,9 @@ We have applied none of the following suggestions to the manuscript. We record t
 ## Scope of the proof
 
 For [Proposition 4.1](../paper/main.tex#L612), which cites Raimond and Tarrès, Theorem 2.1.1, we prove the [zero-drift case used here](../NonlinearVRJP/Nonconvergence/Exclusion.lean#L31) under the additional bounds verified for this walk. We make no change to the general proposition. We prove [Propositions 5.5 and 5.7 and Theorem 5.8](../NonlinearVRJP/Localisation/Nonconvergence.lean#L89), and then [Theorem 1.2(b)](../NonlinearVRJP/Provider/Localisation.lean#L42). See the [verification status](STATUS.md) for the remaining results.
+
+## Optional proof revision for Section 6
+
+**For review, 12 December 2026.** We can present a proof of the [covariation limit](../paper/main.tex#L2286) and the [recovery estimate](../paper/main.tex#L2306) which needs only qualitative averaging and a maximal probability bound. We suggest retaining Lemma 6.1 as a separate quantitative result if its rate is of independent interest. We have left its statement and proof unchanged.
+
+In [the Lean argument](PLAN.md#fluctuations-on-a-finite-graph) we work on a fixed time interval. We compare two vertices where the deviations from the ODE have opposite signs. By the mean value theorem and conservation of total local time, we bound the scaled deviations by a constant times the norm of the transformed differences. We then apply a maximal inequality to the approximating martingales. We have verified these steps and the convergence of the predictable covariations. The [functional central limit theorem](../paper/main.tex#L2289) and the [last passage to the limit](../paper/main.tex#L2307) remain to be formalised.
