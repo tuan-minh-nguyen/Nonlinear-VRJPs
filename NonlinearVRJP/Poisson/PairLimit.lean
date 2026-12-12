@@ -109,7 +109,7 @@ theorem tendsto_compensatedPhi_add_phiDrift (hχ : ∀ e n, 0 ≤ χ e n)
   linarith only [he]
 
 
-private theorem exists_fraction_of_liminf_pos {f g W : ℝ → ℝ}
+theorem exists_fraction_of_liminf_pos {f g W : ℝ → ℝ}
     (hp : ∀ᶠ t in atTop, 0 ≤ f t ∧ 0 ≤ g t ∧ 0 < W t)
     (h : 0 < liminf (fun t ↦ min (f t) (g t) / W t) atTop) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ᶠ t in atTop, ε * W t ≤ f t ∧ ε * W t ≤ g t := by

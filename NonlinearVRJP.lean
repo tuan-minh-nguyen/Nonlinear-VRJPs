@@ -30,3 +30,4 @@ public import NonlinearVRJP.Poisson.Identities
 public import NonlinearVRJP.Poisson.DriftBounds
 public import NonlinearVRJP.Poisson.PairLimit
 public import NonlinearVRJP.Poisson.BracketTail
+public import NonlinearVRJP.Poisson.SeparatedTail

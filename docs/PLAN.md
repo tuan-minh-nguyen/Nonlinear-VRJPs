@@ -49,7 +49,7 @@ Since $bd e^{-A}<1$, the bound on $H_N$ is uniform in $N$. We conclude by the fi
 | Prop 5.2, decomposition of `R_i − R_j` | 942–959 | occupation formula, explicit Poisson solution | `P` for the explicit solution |
 | Prop 5.3, tree and forest formulas | 982–995 | A.1 | `-` |
 | Lemmas 5.4 and 5.6, bounds on κ | 996–1067, 1291–1373 | maximum principle and differentiation of the Dirichlet solution | `P` |
-| Props 5.5 and 5.7, pairs at distances one and two | 1068–1290, 1374–1598 | 4.1, 5.1, 5.2, 5.4, 5.6 | convergence on the specified events proved, probability estimates open |
+| Props 5.5 and 5.7, pairs at distances one and two | 1068–1290, 1374–1598 | 4.1, 5.1, 5.2, 5.4, 5.6 | convergence and both tail bounds proved on the specified events, probability estimates open |
 | Prop 5.9, `L(i)/L(𝒩_i)` bounded below | 1623–1732 | clock averages and the first scaling inequality | `P` |
 | Lemma 5.10(a)–(d), crossings and comparisons within each cluster | 1739–1806 | 5.9, clock averages and weight scaling | `P` |
 | Prop 5.11, comparison between distinct clusters | 1810–2111 | 5.9, crossing limits and return counts | `P` |
@@ -70,7 +70,17 @@ $$
 
 By the maximum principle the maximum is attained at $i$ and the minimum at $j$. For adjacent vertices we bound the difference at the endpoints using the equation at $i$. At distance two we compare both endpoints with a common neighbour. To estimate the derivative with respect to $z_k$, we vary only $r_k$. Applying the maximum principle to the difference of the two solutions off $k$, we control the change of $u_k-u_h$. We then pass to the derivative, including the right derivative at the lower endpoint. This proof of Lemmas 5.4 and 5.6 is independent of Proposition 5.3.
 
-Along a path we integrate the spatial part of the generator by changing variables on each holding interval. In [Decomposition.lean](../NonlinearVRJP/Poisson/Decomposition.lean) we prove the identity in Proposition 5.2 and the drift formula in Proposition 5.1(b). In [PairLimit.lean](../NonlinearVRJP/Poisson/PairLimit.lean) we prove the limit in lines 1091–1105 and 1415–1421 on the respective events. We prove both tail estimates for the integral of $\Lambda_{ij}$ in the adjacent case. At distance two we prove the lower estimate under integrability. The identification of this integral with the predictable quadratic variation and the probabilistic non-convergence arguments remain open.
+Along a path we integrate the spatial part of the generator by changing variables on each holding interval. In [Decomposition.lean](../NonlinearVRJP/Poisson/Decomposition.lean) we prove the identity in Proposition 5.2 and the drift formula in Proposition 5.1(b). In [PairLimit.lean](../NonlinearVRJP/Poisson/PairLimit.lean) we prove the limit in lines 1091–1105 and 1415–1421 on the respective events.
+
+In [SeparatedTail.lean](../NonlinearVRJP/Poisson/SeparatedTail.lean#L120) we prove both estimates on a single event of probability one. On the event in Proposition 5.5 we take $p=3$. On the event in Proposition 5.7, including separation of the vertices of infinite local time, we take $p=2$. For each pair on the corresponding event there are positive constants $b,B$, possibly depending on the path, such that for all sufficiently large $t$ we have
+
+$$
+b\int_{t+\sum_v\ell_v}^{\infty}\frac{du}{w(u)^p}
+\le \int_t^\infty \Lambda_{ij}(u)\,du
+\le B\int_{t+\sum_v\ell_v}^{\infty}\frac{du}{w(u)^p}.
+$$
+
+At distance two we first bound the [integrated exit rate](../NonlinearVRJP/Poisson/ExitIntegral.lean#L35) by a constant times $1+t$. We apply the strong law to the exponential clocks at jump times and interpolate on each holding interval. Using this bound on [successive intervals](../NonlinearVRJP/Poisson/LinearIntegral.lean#L31) with endpoints $u$ and $2u$, we prove integrability and the upper estimate. For the lower estimate we integrate over the times spent at $i$. The identification of this integral with the predictable quadratic variation and the probabilistic non-convergence arguments remain open.
 
 ### Local time comparisons
 
