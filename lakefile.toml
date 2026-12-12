@@ -1,0 +1,24 @@
+name = "NonlinearVRJP"
+defaultTargets = ["NonlinearVRJP"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+# Mathlib pinned identically to formal-papers / TauCeti (v4.36.0).
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# google-deepmind/formal-papers (PaperLib), pinned by commit.
+# Used for the competing-exponential-clock / Rubin clock-array API.
+[[require]]
+name = "FormalPapers"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "6fbdced1be1cb1154052f19f5ca64052e32dc819"
+
+[[lean_lib]]
+name = "NonlinearVRJP"
