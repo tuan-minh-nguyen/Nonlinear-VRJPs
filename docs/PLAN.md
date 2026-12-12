@@ -15,8 +15,8 @@ Status codes:
 | Node | Lines | Needs | Status |
 | --- | --- | --- | --- |
 | Construction (Section 2) | 225–266 | | definitions frozen, basic lemmas and measurability `P` |
-| Lemma B.6, exponential race | 2517–2539 | | `-` (formal-papers has the measure identity without `T`) |
-| Prop 2.1, the construction is a VRJP: conditional independence (cond.ind) | 271–311 | B.6 | `-` |
+| Lemma B.6, residual clocks | 2517–2539 | independent exponential clocks | Proved for all Borel sets |
+| Prop 2.1, conditional transition law | 271–311 | B.6, translation of one active clock | Proved at all jump numbers. The infinitesimal law at arbitrary observation times is open. |
 | Prop 2.2, non-explosion | 316–372 | first clocks along directed trails | `P` under the assumptions of Theorem 1.2 |
 | Lemma B.3, law of `S_∞` (Poisson marking, Campbell) | 2395–2429 | | `-` |
 | Prop 3.2, stay in `ℬ_1(v)` with probability `≥ p(M)` given `𝒢_v` | 393–468 | independent edge clocks | `P` at jump times |
@@ -24,6 +24,12 @@ Status codes:
 | Prop 3.3, cut-set tail `e^{−w(ℓ_*)u}` | 479–533 | 2.1, analytic step | `-` |
 | Theorem 3.1, `P(T_{3k} < ∞) ≤ γ^k` | 379–590 | 3.2, 3.3, outward step | iteration proved, probability bounds open |
 | **Theorem 1.2(a)** | 136–139 | first visits and counting | `P` |
+
+### The next jump
+
+In [ResidualPos.lean](../NonlinearVRJP/Construction/ResidualPos.lean) we exclude ties at every jump. Suppose a residual first vanishes at jump number $n$. We replace the corresponding clock by a larger integer. Up to that jump we preserve the holding times. From the new residual and the integer we can recover the old clock. This event has probability zero by independence and the absence of atoms. We take a countable union over the jump number, directed edge, clock index and integer.
+
+In [ResidualSurvival.lean](../NonlinearVRJP/Construction/ResidualSurvival.lean) we partition by the number of traversals of each directed edge. At a fixed count, subtracting a positive amount $a$ smaller than the active residual preserves the entire observed history. Using the exponential density, we obtain a factor $e^{-a}$ in the probability of the survival event. Iterating over any finite set of edges, we prove conditional independence of the residuals. We apply [Lemma B.6](../NonlinearVRJP/Construction/RaceMinimum.lean) to the outgoing residuals. Given the history at jump number $n$ with current vertex $v$, we write $r_j=w(L(j,\tau_n))$ for $j\sim v$ and $r=\sum_{j\sim v}r_j$. In [NextJump.lean](../NonlinearVRJP/Construction/NextJump.lean) we prove that the conditional law of the holding time and destination $j$ is the exponential law of rate $r$ multiplied by $r_j/r$.
 
 ### Counting first visits
 
@@ -44,17 +50,17 @@ Since $bd e^{-A}<1$, the bound on $H_N$ is uniform in $N$. We conclude by the fi
 | Prop 4.1, Raimond–Tarrès non-convergence | 612–658 | | `X` (must be proved: continuous-time semimartingales) |
 | Poisson equation via explicit `Q` (D8) | 664–814 | | `P` for the VRJP generator, D8 ruling pending |
 | Prop A.1, weighted directed matrix-tree theorem | 2349–2357 | | `-` |
-| Prop 5.1(a), martingale and predictable quadratic variation | 882–924 | conditional jump law | carré du champ proved, martingale and bracket open |
+| Prop 5.1(a), martingale and predictable quadratic variation | 882–924 | conditional jump law | càdlàg paths, moment bounds and carré du champ proved, martingale and bracket open |
 | Prop 5.1(b), drift integral | 888–893, 925–934 | derivatives of the explicit Poisson solution | `P` for the explicit solution |
 | Prop 5.2, decomposition of `R_i − R_j` | 942–959 | occupation formula, explicit Poisson solution | `P` for the explicit solution |
 | Prop 5.3, tree and forest formulas | 982–995 | A.1 | `-` |
 | Lemmas 5.4 and 5.6, bounds on κ | 996–1067, 1291–1373 | maximum principle and differentiation of the Dirichlet solution | `P` |
-| Props 5.5 and 5.7, pairs at distances one and two | 1068–1290, 1374–1598 | 4.1, 5.1, 5.2, 5.4, 5.6 | convergence and both tail bounds proved on the specified events, probability estimates open |
+| Props 5.5 and 5.7, pairs at distances one and two | 1068–1290, 1374–1598 | 4.1, 5.1, 5.2, 5.4, 5.6 | convergence, integral estimates, variation and conditional jump bounds proved, probability estimates open |
 | Prop 5.9, `L(i)/L(𝒩_i)` bounded below | 1623–1732 | clock averages and the first scaling inequality | `P` |
 | Lemma 5.10(a)–(d), crossings and comparisons within each cluster | 1739–1806 | 5.9, clock averages and weight scaling | `P` |
 | Prop 5.11, comparison between distinct clusters | 1810–2111 | 5.9, crossing limits and return counts | `P` |
 | Theorem 5.8, finite graph | 1605–2167 | 5.5, 5.7, 5.10, 5.11 | reduced to the two probability estimates in 5.5 and 5.7 |
-| **Theorem 1.2(b)** | 140–148, 2172–2183 | pair exclusions, 1.2(a) | `S`, visit assertions proved on the uniqueness event |
+| **Theorem 1.2(b)** | 140–148, 2172–2183 | pair exclusions, 1.2(a) | `S`, reduced to the two pair events in finite balls |
 
 ### Poisson equation and the two pair estimates
 
@@ -82,6 +88,18 @@ $$
 
 At distance two we first bound the [integrated exit rate](../NonlinearVRJP/Poisson/ExitIntegral.lean#L35) by a constant times $1+t$. We apply the strong law to the exponential clocks at jump times and interpolate on each holding interval. Using this bound on [successive intervals](../NonlinearVRJP/Poisson/LinearIntegral.lean#L31) with endpoints $u$ and $2u$, we prove integrability and the upper estimate. For the lower estimate we integrate over the times spent at $i$. The identification of this integral with the predictable quadratic variation and the probabilistic non-convergence arguments remain open.
 
+### Estimates for the non-convergence argument
+
+For $p=2,3$ write $R_p(t)$ for the integral of $w^{-p}$ from $t+\sum_v\ell_v$ to infinity. In [TimeChange.lean](../NonlinearVRJP/Poisson/TimeChange.lean) we choose $\sigma_p(t)$ by the equality $R_p(\sigma_p(t))=R_p(t+1)/(t+2)$. Taking the maximum of the two functions, we obtain a single continuous nondecreasing time change $\tau$ with $\tau(t)\ge t+1$. In [TailTime.lean](../NonlinearVRJP/Poisson/TailTime.lean) we prove the estimates in Proposition 4.1(ii) and (iii) for the integrals of $\Lambda_{ij}$.
+
+Write $r_k(t)=w(L(k,t))$ and $U(t)=w(t+\sum_v\ell_v)$. At vertices of infinite local time we apply Proposition 5.11. At the remaining vertices the weights are bounded. In [WeightGrowth.lean](../NonlinearVRJP/Poisson/WeightGrowth.lean) we prove that for all sufficiently large $t$ and all $u\ge t$,
+
+$$
+\frac{r_k(u)}{r_k(t)}\le C_k\frac{U(u)}{U(t)}.
+$$
+
+Using the occupation formula, we integrate the derivative of $-1/w$ with respect to local time at each vertex. In [PairVariation.lean](../NonlinearVRJP/Poisson/PairVariation.lean) we prove that the total variation of $A_{ij}$ on $(t,\infty)$ is $o(\sqrt{R_p(t)})$ on the respective events. For every $s\ge t$ we bound the absolute jump of $M_{ij}$ by $1/(r_i(t)r_j(t))$ at distance one and by $2/(w(\ell_*)\min(r_i(t),r_j(t)))$ at distance two. The squares of these bounds are $o(R_p(t))$. In [JumpFiltration.lean](../NonlinearVRJP/Poisson/JumpFiltration.lean) we derive the conditional second moment inequalities for stopping times. We work with the original process at distance two.
+
 ### Local time comparisons
 
 We proved `exists_neighbour_localTime_lower_bound` directly from the clocks. Up to the next doubling of the local time at a vertex, we bound the incoming rate by using twice the current local time at the vertex. The number of departures through the next jump is at most one plus the number of arrivals so far. Using the strong law for every clock sequence, we bound the integrated outgoing rate in `eventually_outgoingRate_le`. Applying the first scaling condition at a neighbour of maximal local time and summing over successive doublings of the neighbourhood sum in `weighted_increments_le`, we rule out a sufficiently small local time ratio at any vertex of infinite local time.
@@ -93,6 +111,10 @@ Fix a partition of these vertices into two nonempty sets. If some edge joins the
 Starting at jump $m$, we stop when $F(n)$ first reaches $K F(m)$. By the crossing limits, until this jump the local time at each departure vertex is at most a constant times $K F(m)$. If the sum of local times at the neighbours of each common neighbour were sufficiently large compared with $F(m)$, we could bound the number of returns by a constant times $F(m)$ independently of $K$. For large $K$ this contradicts the preceding count. Thus we can compare some pair of vertices across each partition. By finiteness we can compare all pairs simultaneously. Finally we pass from jump times to all sufficiently large real times.
 
 Using conservation of local times over the finite range, we obtain a positive lower bound on the asymptotic proportion of time spent at each vertex of infinite local time. On a finite graph we apply the lower scaling condition to the relative weights. In `ae_unique_or_pair` we prove that failure of uniqueness requires one of the events in Propositions 5.5 and 5.7.
+
+### Restriction to finite balls
+
+In [InducedPath.lean](../NonlinearVRJP/Localisation/InducedPath.lean) we restrict the same clock array to an induced subgraph. If the original path stays in the subgraph, the unique minimising neighbour remains available at every jump. We prove equality of all jump times, visited vertices and local times on the subgraph. By finite range, almost surely the path stays in every sufficiently large ball centred at the initial vertex. In [BallTransfer.lean](../NonlinearVRJP/Localisation/BallTransfer.lean#L121) we prove that failure of the conclusions of Theorem 1.2(b) requires a pair event in each such ball, outside a single null set.
 
 ## Theorem 1.3, law of large numbers (lines 153–164)
 

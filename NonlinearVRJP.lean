@@ -31,3 +31,11 @@ public import NonlinearVRJP.Poisson.DriftBounds
 public import NonlinearVRJP.Poisson.PairLimit
 public import NonlinearVRJP.Poisson.BracketTail
 public import NonlinearVRJP.Poisson.SeparatedTail
+public import NonlinearVRJP.Construction.PositionLaw
+public import NonlinearVRJP.Construction.RaceSecondJump
+public import NonlinearVRJP.Localisation.BallTransfer
+public import NonlinearVRJP.Poisson.CompactMoments
+public import NonlinearVRJP.Poisson.JumpFiltration
+public import NonlinearVRJP.Poisson.TailTime
+public import NonlinearVRJP.Poisson.PairVariation
+public import NonlinearVRJP.Construction.NextJump
