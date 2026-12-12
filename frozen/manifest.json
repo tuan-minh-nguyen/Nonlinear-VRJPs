@@ -1,0 +1,72 @@
+{
+  "source": {
+    "path": "paper/main.tex",
+    "sha256": "7b64afd0d5030604dbfdd5f76dd85e8f3b6e338337c53cee0429da6ba414b72b"
+  },
+  "entries": [
+    {
+      "id": "Construction",
+      "title": "VRJP strong construction: SkeletonState, step, skeleton, localTime, totalLocalTime",
+      "source_lines": "225–266",
+      "path": "NonlinearVRJP/Construction/Defs.lean",
+      "export": "NonlinearVRJP.skeleton and the other definitions in the file",
+      "state": "FROZEN",
+      "approved": "2026-12-12, author, lean-proposed-statements-v1",
+      "file_sha256": "89a08ee93ff1cb3d5ba9cc5115e7076da2a6fffe9f970d4b2837c75fdc0e6ca6"
+    },
+    {
+      "id": "Thm12a",
+      "title": "Theorem 1.2(a)",
+      "source_lines": "136–139",
+      "path": "NonlinearVRJP/Frozen/Thm12a.lean",
+      "export": "NonlinearVRJP.finite_range_ae",
+      "state": "DRAFT_SORRY",
+      "allowed_body": "by sorry",
+      "provider": "NonlinearVRJP.Provider.finite_range_ae",
+      "approved": "2026-12-12, author, lean-proposed-statements-v1",
+      "declaration_sha256": "ec96f5c86386b01a083c1a0aafa5f6649141fa2222e2247c4a1392401b08947a",
+      "file_sha256": "f37c9ba17eafdcdcaee014c07ba9d3ec403ac4bf50a5b39f957c2f0336d89fdc"
+    },
+    {
+      "id": "Thm12b",
+      "title": "Theorem 1.2(b)",
+      "source_lines": "140–148",
+      "path": "NonlinearVRJP/Frozen/Thm12b.lean",
+      "export": "NonlinearVRJP.exists_unique_vertex_totalLocalTime_eq_top_ae",
+      "state": "DRAFT_SORRY",
+      "allowed_body": "by sorry",
+      "provider": "NonlinearVRJP.Provider.exists_unique_vertex_totalLocalTime_eq_top_ae",
+      "approved": "2026-12-12, author, lean-proposed-statements-v1",
+      "declaration_sha256": "4d2ff8385cc463edbd6ddf438889de20e06af8fe895040453b8bdd4c5dce61a6",
+      "file_sha256": "5370e271b02f65daab761e4248c805d7b2b9cec6c007a2064e88a78a8a3f0c40"
+    },
+    {
+      "id": "OdeWellPosed",
+      "title": "ODE well-posedness (Theorem 1.3 setup)",
+      "source_lines": "157–158, 2232–2236",
+      "path": "NonlinearVRJP/Frozen/OdeWellPosed.lean",
+      "export": "NonlinearVRJP.ode_wellPosed",
+      "state": "PROVED",
+      "allowed_body": "by exact NonlinearVRJP.Provider.ode_wellPosed ϑ hϑ α hα",
+      "provider": "NonlinearVRJP.Provider.ode_wellPosed",
+      "approved": "2026-12-12, author, lean-proposed-statements-v1",
+      "declaration_sha256": "1755d16bd0b9a43496cb3d788ac30acb0565edc04db69846d2ed7cc51d122297",
+      "file_sha256": "750d4d609256f8627073ec44a0df96b265a59468e572b9ca55b954e665ef751a",
+      "statement_sha256": "47f1f8ed408a73b81e481d60334ebecda69f77ccdae122837ab9d90256f8859f",
+      "sealed": "2026-12-12: body replaced by provider assembly; provider import added; statement text (everything before the body) byte-identical to the approved declaration"
+    },
+    {
+      "id": "Thm13LLN",
+      "title": "Theorem 1.3, law of large numbers (gff:lln)",
+      "source_lines": "153–164",
+      "path": "NonlinearVRJP/Frozen/Thm13LLN.lean",
+      "export": "NonlinearVRJP.tendsto_rescaled_localTime",
+      "state": "DRAFT_SORRY",
+      "allowed_body": "by sorry",
+      "provider": "NonlinearVRJP.Provider.tendsto_rescaled_localTime",
+      "approved": "2026-12-12, author, lean-proposed-statements-v1",
+      "declaration_sha256": "3cf8e17be52f42bba078c9271c6d14cfc06d52a6f4a9469354d2e3a4806ca86d",
+      "file_sha256": "317bd94d99e289409b7e4baa255af9a8546ca211cf4a45276b15819a7133fc06"
+    }
+  ]
+}

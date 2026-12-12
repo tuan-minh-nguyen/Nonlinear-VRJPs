@@ -1,0 +1,11 @@
+/.lake/
+/scratch/
+paper/*.aux
+paper/*.log
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.blg
+paper/*.out
+paper/*.toc
+paper/*.bbl
+*.olean
