@@ -194,8 +194,7 @@ We have also verified the two distributional limits. We await approval of their 
 Run the following commands from the repository root with the pinned toolchain installed.
 
 ```bash
-lake env true
-lake exe cache get
+lake exe mathlib/cache get $(git grep -hE '^(public )?import Mathlib\.' -- '*.lean' | awk '{print ($1 == "public" ? $3 : $2)}' | sort -u)
 lake build NonlinearVRJP NonlinearVRJP.Frozen.Thm12a NonlinearVRJP.Frozen.Thm12bV2 \
   NonlinearVRJP.Frozen.OdeWellPosed NonlinearVRJP.Frozen.Thm13LLN
 python3 scripts/check_frozen.py

@@ -20,7 +20,7 @@ jobs:
       LEAN_NUM_THREADS: "3"
       MATHLIB_NO_CACHE_ON_UPDATE: "1"
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -46,10 +46,10 @@ jobs:
         run: |
           mapfile -t modules < <(git grep -hE '^(public )?import Mathlib\.' -- '*.lean' | awk '{print ($1 == "public" ? $3 : $2)}' | sort -u)
           test "${#modules[@]}" -gt 0
-          lake exe cache get "${modules[@]}"
+          lake exe mathlib/cache get "${modules[@]}"
 
       - name: Restore compiled project modules
-        uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/build
           key: lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ hashFiles('NonlinearVRJP.lean', 'NonlinearVRJP/**/*.lean') }}
