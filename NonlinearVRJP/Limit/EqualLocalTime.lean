@@ -7,6 +7,7 @@ module
 public import NonlinearVRJP.Limit.LocalTime
 public import NonlinearVRJP.Limit.EqualSample
 public import NonlinearVRJP.Limit.FieldExistence
+public import NonlinearVRJP.Limit.FieldDensity
 import NonlinearVRJP.Provider.OdeExistence
 
 /-!
@@ -15,8 +16,8 @@ import NonlinearVRJP.Provider.OdeExistence
 In Corollary 1.4 (`paper/main.tex`, lines 170–179 and 2310–2321), we prove
 the limit at each positive time with the centred Gaussian law specified by
 the effective resistances in line 173. We also construct such a field and
-prove that it vanishes at the starting vertex. We do not identify its
-density here.
+prove that it vanishes at the starting vertex. We verify its density on the vertices other
+than the starting vertex.
 -/
 
 public section
@@ -83,6 +84,8 @@ theorem exists_pinned_gaussian_localTime_limit (hconn : G.Connected)
       HasGaussianLaw ψ L ∧ (∀ᵐ ω ∂L, ψ ω ρ = 0) ∧ (∀ i, (∫ ω, ψ ω i ∂L) = 0) ∧
       (∀ i j, let R := effectiveResistance G (fun _ ↦ 1)
         (∫ ω, ψ ω i * ψ ω j ∂L) = (R i ρ + R j ρ - R i j) / 2) ∧
+      (∃ c > (0 : ℝ), L.map (fun ω (i : {v : V // v ≠ ρ}) ↦ ψ ω i) =
+        volume.withDensity (fun z ↦ ENNReal.ofReal (c * Real.exp (-pinnedEnergy G ρ z / 2)))) ∧
       ∀ t > (0 : ℝ),
         let σ := Real.sqrt (2 / (3 * α - 1) * (θ ^ (1 - 3 * α) - (θ + t / N) ^ (1 - 3 * α)))
         TendstoInDistribution
@@ -98,7 +101,8 @@ theorem exists_pinned_gaussian_localTime_limit (hconn : G.Connected)
   simp only [min_self, NNReal.coe_one] at hc'
   obtain ⟨ψ, hψ, hp, hfield, hpin⟩ := exists_pinned_field_of_equal_sample (U := id)
     (Q := L) hconn ρ hθ hα zero_lt_one hy₀ hy hU (fun i ↦ hz ((), i)) hc'
-  exact ⟨L, hL, ψ, hψ, hpin, hp, hfield, fun _ ht ↦
+  exact ⟨L, hL, ψ, hψ, hpin, hp, hfield,
+    pinned_density_of_covariance hconn ρ hψ hp hfield, fun _ ht ↦
     tendstoInDistribution_equal_localTime_of_covariance hconn hθ hα ρ χ hind hlaw
       hψ hp hfield ht⟩
 

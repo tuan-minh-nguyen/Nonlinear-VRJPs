@@ -43,5 +43,5 @@ public import NonlinearVRJP.Localisation.Nonconvergence
 public import NonlinearVRJP.Analysis.EqualField
 public import NonlinearVRJP.Analysis.LocalTimeRecovery
 public import NonlinearVRJP.Analysis.FluctuationBracket
-public import NonlinearVRJP.Limit.EqualLocalTime
+public import NonlinearVRJP.Provider.GaussianField
 public import NonlinearVRJP.Provider.Fluctuations

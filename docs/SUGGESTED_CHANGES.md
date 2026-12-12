@@ -46,6 +46,14 @@ In [the Lean argument](PLAN.md#fluctuations-on-a-finite-graph) we work on a fixe
 
 **Theorem 1.3, line 166.** We suggest stating the convergence first on continuous paths with the uniform topology. We prove continuity of the inclusion into the Skorokhod space by the identity time change, so we also obtain the stated $J_1$ convergence. We construct the limiting Gaussian law separately on each $[0,T]$. We choose continuous versions of the rescaled local times which agree with the clock formulas at every time on one event of probability one. We impose no additional assumption on the probability space. See the [time-change criterion](../NonlinearVRJP/Limit/Skorokhod.lean#L99) and [proof](../NonlinearVRJP/Provider/Fluctuations.lean#L37).
 
-**Corollary 1.4, lines 170–179.** We suggest distinguishing the two descriptions of the pinned field. We prove [convergence at each fixed time](../NonlinearVRJP/Limit/EqualLocalTime.lean#L72) with the resistance covariance in line 173. We still need to identify the density in line 171 with this law. The same field describes the marginal limits, with no assertion about joint distributions at several times.
+**Corollary 1.4, lines 170–179.** We suggest keeping the density in line 171 as the definition. For the unit conductances in the corollary, we have verified both the density and the covariance in line 173. If an explanation is useful after line 173, we suggest the following sentence.
+
+> To see this, we delete the row and column of $\rho$ from the graph Laplacian and identify the inverse of the resulting matrix with the covariance matrix of the field off $\rho$.
+
+See the [inverse identity](../NonlinearVRJP/Limit/FieldGreen.lean#L46), [density](../NonlinearVRJP/Limit/FieldDensity.lean#L41) and [fixed-time limit](../NonlinearVRJP/Provider/GaussianField.lean#L34). In the last result we prescribe only the pinned value and the density. We derive Gaussianity, the means and the covariances. The same field describes the marginal limits, with no assertion about joint distributions at several times.
 
 We have left the manuscript and the four approved theorem statements unchanged. The new Gaussian statements await approval before registration.
+
+The review file `GaussianStatements.lean` contains the checked commands `tendsto_gaussian_fluctuations` and `tendsto_equal_localTime_field`. We index the positive integer scales by $n+1$ in both statements. For the graph we make the finite sums explicit by specifying decidable equality and adjacency. We retain the nontriviality convention in [D3](DEVIATIONS.md) and the choice of any solution of the ODE in [D7](DEVIATIONS.md).
+
+The SHA-256 digest of the review file is `998c122656fb329e0db55715495c82d925a3bc618e74c6b4d6e94a827d11ecb6`.

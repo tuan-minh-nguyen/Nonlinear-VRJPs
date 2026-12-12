@@ -182,7 +182,7 @@ Using the [reciprocal weight integrals](../NonlinearVRJP/Analysis/PowerOccupatio
 \sup_{0\le t\le T}\|Z_n(t)-M_n(t)\|\le C_T/r_n.
 ```
 
-By continuity of $Z_n$, we bound every jump of $M_n$ by $2C_T/r_n$. We compute the predictable quadratic covariations by [polarisation](../NonlinearVRJP/Analysis/Polarization.lean#L42) and [change of variables](../NonlinearVRJP/Analysis/BracketRescaling.lean#L34). In [the averaging argument](../NonlinearVRJP/Analysis/OccupationLimit.lean#L83) we divide the time interval into short intervals. On each one, we replace the weight by its value along the ODE at the left endpoint. Using the law of large numbers, we then compare the two increments of each local time. We sum over vertices and apply the [resistance identity](../NonlinearVRJP/Analysis/Resistance.lean#L169). We prove [the approximation, jump estimate and convergence of the predictable covariations](../NonlinearVRJP/Analysis/FluctuationBracket.lean#L114) for the same family of martingales.
+By continuity of $Z_n$, we bound every jump of $M_n$ by $2C_T/r_n$. We compute the predictable quadratic covariations by [polarisation](../NonlinearVRJP/Analysis/Polarization.lean#L42) and [change of variables](../NonlinearVRJP/Analysis/BracketRescaling.lean#L34). In [the averaging argument](../NonlinearVRJP/Analysis/OccupationLimit.lean#L83) we divide the time interval into short intervals. On each one, we replace the weight by its value along the ODE at the left endpoint. Using the law of large numbers, we then compare the two increments of each local time. We sum over vertices and apply the [resistance identity](../NonlinearVRJP/Analysis/Resistance.lean#L169). We prove [the approximation, jump estimate and convergence of the predictable covariations](../NonlinearVRJP/Analysis/FluctuationBracket.lean#L117) for the same family of martingales.
 
 ### Recovery of local time fluctuations
 
@@ -226,4 +226,12 @@ We verify continuity of the path transformation in [line 166](../paper/main.tex#
 
 ### Equal initial local times
 
-We compute the [covariance integral](../NonlinearVRJP/Analysis/Resistance.lean#L125). By rescaling a positive-time Gaussian sample, we construct a [centred Gaussian field pinned at the starting vertex](../NonlinearVRJP/Limit/FieldExistence.lean#L32) with the resistance covariance in line 173. We prove the [fixed-time convergence](../NonlinearVRJP/Limit/EqualLocalTime.lean#L72) for this field. We assert no joint representation at several times by a single copy of the field.
+We compute the [covariance integral](../NonlinearVRJP/Analysis/Resistance.lean#L125). By rescaling a positive-time Gaussian sample, we construct a [centred Gaussian field pinned at the starting vertex](../NonlinearVRJP/Limit/FieldExistence.lean#L32) with the resistance covariance in line 173. We prove the [fixed-time convergence](../NonlinearVRJP/Limit/EqualLocalTime.lean#L73) for this field.
+
+Let $L$ be the graph Laplacian with the row and column of the starting vertex $\rho$ removed. Let $C$ be the covariance matrix in line 173 on the remaining vertices. By the unit current equations, we prove [$LC=I$](../NonlinearVRJP/Limit/FieldGreen.lean#L46). For a vector $x$ on the remaining vertices, write $z$ for its extension by zero at $\rho$. We verify the [energy identity](../NonlinearVRJP/Limit/FieldGreen.lean#L104),
+
+$$
+x^\mathsf{T} C^{-1}x=\sum_{\{i,j\}\in E}(z_i-z_j)^2.
+$$
+
+We express a nonsingular Gaussian vector as an [invertible linear image](../NonlinearVRJP/Limit/GaussianLinear.lean#L45) of independent standard normal variables. By [change of variables](../NonlinearVRJP/Limit/GaussianDensity.lean#L32), we obtain the [density in line 171](../NonlinearVRJP/Limit/FieldDensity.lean#L41) for the unit conductances of Corollary 1.4. Comparing the total masses, we prove [uniqueness of the pinned law](../NonlinearVRJP/Limit/PinnedLaw.lean#L45). We then verify the [convergence in distribution](../NonlinearVRJP/Provider/GaussianField.lean#L34) for every realisation of the field with this density. The statement concerns each fixed time separately.

@@ -1,6 +1,6 @@
 # Verification status, 12 December 2026
 
-We proved both parts of Theorem 1.2 and both limits in Theorem 1.3, lines 136–148 and 164–166 of `paper/main.tex`, with the approved exponential clock construction. We retain every binder of the approved statement. The clock arrays may have arbitrary dependence across different scales. See [the proof outline](PLAN.md), [the finite range proof](../NonlinearVRJP/Provider/FiniteRange.lean) and [the law of large numbers](../NonlinearVRJP/Provider/LocalTimeLLN.lean).
+We proved both parts of Theorem 1.2, both limits in Theorem 1.3 and Corollary 1.4 for the approved exponential clock construction. The four previously approved statements are unchanged. The two Gaussian limits await approval of the precise theorem statements. The clock arrays may have arbitrary dependence across different scales. See [the proof outline](PLAN.md), [the finite range proof](../NonlinearVRJP/Provider/FiniteRange.lean) and [the law of large numbers](../NonlinearVRJP/Provider/LocalTimeLLN.lean).
 
 | Result | Lean declaration | Status |
 | --- | --- | --- |
@@ -8,18 +8,18 @@ We proved both parts of Theorem 1.2 and both limits in Theorem 1.3, lines 136–
 | Theorem 1.2(b) | `NonlinearVRJP.exists_unique_vertex_totalLocalTime_eq_top_ae` | [Proved for real $\beta>1$](../NonlinearVRJP/Frozen/Thm12bV2.lean#L44) |
 | ODE in Theorem 1.3 | `NonlinearVRJP.ode_wellPosed` | Proved |
 | Theorem 1.3, law of large numbers | `NonlinearVRJP.tendsto_rescaled_localTime` | Proved |
-| Theorem 1.3, Gaussian fluctuations | No approved declaration | Functional limit proved in the uniform and Skorokhod topologies |
-| Corollary 1.4 | No approved declaration for the distributional limit | Fixed-time convergence proved with the resistance covariance. Density open |
+| Theorem 1.3, Gaussian fluctuations | [`Provider.exists_continuous_fluctuation_limit`](../NonlinearVRJP/Provider/Fluctuations.lean#L37) | Proved in both topologies, pending statement approval |
+| Corollary 1.4 | [`Provider.pinned_density_and_localTime_limit`](../NonlinearVRJP/Provider/GaussianField.lean#L34) | Proved with the density of line 171, pending statement approval |
 
 The [README](../README.md#verification-status) lists every numbered result in the manuscript, including both appendices.
 
-We checked all 253 project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 2145 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked the finite range, localisation and law of large numbers statements against independently written types.
+We checked all 260 project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 2162 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked the finite range, localisation and law of large numbers statements against independently written types. We checked the two proposed Gaussian statements separately. Neither has been registered.
 
 ## Scaling exponent in Theorem 1.2(b)
 
 On 12 December 2026 we applied the approved correction to the exponent in [version 2](../NonlinearVRJP/Frozen/Thm12bV2.lean#L51). We checked that the statement agrees with the approved draft and that the only change from version 1 is the real exponent. We record the justification and outstanding recommendations in [Suggested changes](SUGGESTED_CHANGES.md).
 
-The independent type check and the axiom checks on the theorem and its proof reported only `propext`, `Classical.choice` and `Quot.sound`. We also checked the axiom dependencies of 226 declarations across the project.
+The independent type check and the axiom checks on the theorem and its proof reported only `propext`, `Classical.choice` and `Quot.sound`. We also checked the axiom dependencies of 235 declarations across the project.
 
 ## Conditional jump law
 
@@ -107,15 +107,16 @@ We prove [non-convergence](../NonlinearVRJP/Nonconvergence/Exclusion.lean#L31) u
 | --- | --- | --- |
 | [Lines 2196–2198](../paper/main.tex#L2196) | Unit current equation and uniqueness of the potential difference | [Resistance](../NonlinearVRJP/Analysis/Resistance.lean#L62) |
 | [Lines 2251–2264](../paper/main.tex#L2251) | Exact decomposition and uniform martingale approximation for power reinforcement | [Identity](../NonlinearVRJP/Analysis/PowerOccupation.lean#L85) · [Bound](../NonlinearVRJP/Analysis/PowerApproximation.lean#L66) |
-| [Lines 2266–2288](../paper/main.tex#L2266) | Predictable covariations, convergence to the resistance integral and vanishing jumps | [Normalised martingales](../NonlinearVRJP/Analysis/FluctuationBracket.lean#L114) |
-| [Lines 2294–2306](../paper/main.tex#L2294) | Uniform recovery of the local time fluctuations in probability | [Taylor estimate](../NonlinearVRJP/Analysis/FluctuationPaths.lean#L60) · [Convergence](../NonlinearVRJP/Analysis/LocalTimeRecovery.lean#L32) |
+| [Lines 2266–2288](../paper/main.tex#L2266) | Predictable covariations, convergence to the resistance integral and vanishing jumps | [Normalised martingales](../NonlinearVRJP/Analysis/FluctuationBracket.lean#L117) |
 | [Lines 2289–2292](../paper/main.tex#L2289) | Joint Gaussian limit at arbitrary finite collections of times and tightness of the transformed paths | [Characteristic functions](../NonlinearVRJP/Limit/Characteristic.lean#L225) · [Finite-dimensional laws](../NonlinearVRJP/Limit/LocalTime.lean#L46) · [Tightness and identification](../NonlinearVRJP/Limit/Transformed.lean#L69) |
+| [Lines 2294–2306](../paper/main.tex#L2294) | Uniform recovery of the local time fluctuations in probability | [Taylor estimate](../NonlinearVRJP/Analysis/FluctuationPaths.lean#L60) · [Convergence](../NonlinearVRJP/Analysis/LocalTimeRecovery.lean#L32) |
 | [Lines 166 and 2307](../paper/main.tex#L166) | Functional convergence of the rescaled local times on every compact interval | [Continuous mapping and Slutsky](../NonlinearVRJP/Limit/PathRecovery.lean#L57) · [Skorokhod topology](../NonlinearVRJP/Limit/Skorokhod.lean#L99) · [Combined proof](../NonlinearVRJP/Provider/Fluctuations.lean#L37) |
-| [Lines 2310–2321](../paper/main.tex#L2310) | Fixed-time convergence for equal initial local times with a single pinned Gaussian field for all marginal limits | [Field](../NonlinearVRJP/Limit/FieldExistence.lean#L32) · [Limit](../NonlinearVRJP/Limit/EqualLocalTime.lean#L72) |
+| [Lines 170–173](../paper/main.tex#L170) | Covariance and density of the pinned Gaussian free field for unit conductances | [Reduced Laplacian](../NonlinearVRJP/Limit/FieldGreen.lean#L46) · [Dirichlet energy](../NonlinearVRJP/Limit/FieldGreen.lean#L104) · [Density](../NonlinearVRJP/Limit/FieldDensity.lean#L41) |
+| [Lines 2310–2321](../paper/main.tex#L2310) | Convergence at every fixed positive time with the pinned field defined by its density | [Existence](../NonlinearVRJP/Limit/EqualLocalTime.lean#L73) · [Uniqueness in law](../NonlinearVRJP/Limit/PinnedLaw.lean#L45) · [Limit](../NonlinearVRJP/Provider/GaussianField.lean#L34) |
 
 We index the positive scales by $n+1$ and allow arbitrary dependence of the clock arrays across scales. We construct the martingales on the completion and [transfer convergence in law](../NonlinearVRJP/Limit/Completion.lean#L28) to the original probability space. No completeness assumption occurs in the combined proof. We construct a probability measure on continuous paths for each horizon $T>0$. We prove the Gaussian process property, zero means, simultaneous pinning and the covariance in [line 160](../paper/main.tex#L160). The convergence in the uniform topology holds for versions which agree with the formulas of the paper almost surely at all times simultaneously.
 
-In Corollary 1.4 we construct a Gaussian field with the covariance in [line 173](../paper/main.tex#L173) and prove the limit for any centred Gaussian vector with that covariance. We have yet to verify the density in [line 171](../paper/main.tex#L171). The quantitative estimate in [Lemma 6.1](../paper/main.tex#L2205) and the second moment rate in [line 2241](../paper/main.tex#L2241) remain open. See [the proof outline](PLAN.md#fluctuations-on-a-finite-graph) and [the statements for review](SUGGESTED_CHANGES.md#statements-for-review).
+For Corollary 1.4 we construct the pinned vector, prove the density in [line 171](../paper/main.tex#L171) and verify the limit for every field with this density. We require neither a Gaussian law nor the covariance as a separate hypothesis. The quantitative estimate in [Lemma 6.1](../paper/main.tex#L2205) and the second moment rate in [line 2241](../paper/main.tex#L2241) remain open. See [the proof outline](PLAN.md#fluctuations-on-a-finite-graph) and [the statements for review](SUGGESTED_CHANGES.md#statements-for-review).
 
 ## Proved (sorry-free, standard axioms only)
 

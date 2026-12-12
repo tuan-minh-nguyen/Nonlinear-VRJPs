@@ -130,7 +130,7 @@ We use Lean 4.36.0 with the dependencies pinned in
 ### Verification status
 
 For the [exponential clock construction](NonlinearVRJP/Construction/Defs.lean), we have proved both parts of Theorem 1.2 and both limits in Theorem 1.3.
-In Corollary 1.4 we have proved fixed-time convergence with the Gaussian field specified by its covariance.
+In Corollary 1.4 we have proved fixed-time convergence for the pinned Gaussian free field defined by its density.
 We record the [statements awaiting approval](docs/SUGGESTED_CHANGES.md#statements-for-review) separately.
 The table covers every theorem, proposition and lemma, including the appendices.
 
@@ -141,7 +141,7 @@ The table covers every theorem, proposition and lemma, including the appendices.
 | [Theorem 1.3 · Existence and uniqueness for the ODE](paper/main.tex#L157) | **Formalised.** We solve the initial value problem on the non-negative half-line. [Lean](NonlinearVRJP/Frozen/OdeWellPosed.lean#L46) |
 | [Theorem 1.3 · Law of large numbers](paper/main.tex#L164) | **Formalised.** We prove uniform convergence in probability on each bounded time interval. We allow arbitrary dependence between different values of $n$. [Statement](NonlinearVRJP/Frozen/Thm13LLN.lean#L44) · [Proof](NonlinearVRJP/Provider/LocalTimeLLN.lean#L82) |
 | [Theorem 1.3 · Gaussian fluctuations](paper/main.tex#L166) | **Proof verified, statement awaiting approval.** We construct the centred continuous Gaussian process with the stated covariance and prove convergence of the local time fluctuations in the uniform and Skorokhod $J_1$ topologies. [Finite-dimensional laws](NonlinearVRJP/Limit/LocalTime.lean#L46) · [Tightness](NonlinearVRJP/Limit/Transformed.lean#L37) · [Path limit](NonlinearVRJP/Provider/Fluctuations.lean#L37) |
-| [Corollary 1.4 · Gaussian free field limit](paper/main.tex#L174) | **Covariance formulation proved.** We construct the pinned field with the resistance covariance and prove the fixed-time limit for every $t>0$. The density in line 171 remains open. [Field](NonlinearVRJP/Limit/FieldExistence.lean#L32) · [Limit](NonlinearVRJP/Limit/EqualLocalTime.lean#L72) |
+| [Corollary 1.4 · Gaussian free field limit](paper/main.tex#L174) | **Proof verified, statement awaiting approval.** We construct the pinned field, verify its density and resistance covariance, and prove the limit for every fixed $t>0$. [Density](NonlinearVRJP/Limit/FieldDensity.lean#L41) · [Existence](NonlinearVRJP/Limit/EqualLocalTime.lean#L73) · [Limit](NonlinearVRJP/Provider/GaussianField.lean#L34) |
 | [Section 2 · Exponential clocks and local times](paper/main.tex#L225) | **Formalised.** We construct the jump chain and prove the recursion formulas, monotonicity, conservation and measurability. [Construction](NonlinearVRJP/Construction/Defs.lean) · [Jump times](NonlinearVRJP/Construction/Skeleton.lean) · [Measurability](NonlinearVRJP/Construction/Measurability.lean) |
 | [Proposition 2.1 · Conditional jump rates](paper/main.tex#L271) | **Formalised under the assumptions of Theorem 1.2.** We prove the path properties and both conditional transition estimates at every fixed time. The case of general locally bounded Borel reinforcement up to explosion remains open. [Paths](NonlinearVRJP/Construction/PositionLaw.lean#L30) · [Residual clocks](NonlinearVRJP/Construction/ResidualSurvival.lean#L132) · [Next jump](NonlinearVRJP/Construction/NextJump.lean#L46) · [Exactly one jump](NonlinearVRJP/Construction/ConditionalTransition.lean#L71) · [Two or more jumps](NonlinearVRJP/Construction/ConditionalTransition.lean#L105) |
 | [Proposition 2.2 · Non-explosion](paper/main.tex#L316) | **Formalised under the assumptions of Theorem 1.2.** We prove that the jump times tend to infinity. The general criterion involving the boundary sums remains open. [Lean](NonlinearVRJP/Localisation/NonExplosion.lean#L240) |
@@ -183,8 +183,8 @@ In Lemma 5.10 and Proposition 5.11 we call a connected component of the set of v
 local time a cluster. In Lemma 5.10 the bounds are uniform over clusters of at most $D$ vertices.
 On a finite graph we may take $D=N$.
 
-We checked all 224 Lean modules locally. All registered theorem statements have proofs.
-The two distributional limits remain outside the set of registered theorems.
+We checked all 260 Lean modules locally and replayed the proofs. The four registered theorems have proofs.
+We have also verified the two distributional limits. We await approval of their statements before registration.
 
 [Proof outline](docs/PLAN.md) ·
 [Formalisation conventions](docs/DEVIATIONS.md) · [Source notes](docs/FINDINGS.md)
