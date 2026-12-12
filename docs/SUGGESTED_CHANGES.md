@@ -30,7 +30,26 @@ We have applied none of the following suggestions to the manuscript. We record t
 | [F2 · Abstract](../paper/main.tex#L72) | Write “the initial local times are proportional to $n$”. | We remove the repeated words and correct the adjective. |
 | [F3 · Introduction](../paper/main.tex#L86) | Write “whose covariance matrix depends on the geometry of the graph”. | Theorem 1.3 covers every finite connected graph. |
 | [F4 · Lemma B.4](../paper/main.tex#L2431) | Specify that the series of remainders converges to a finite real number if this is the intended assumption. Alternatively, state that its partial sums are bounded above. | We use convergence in [the Lean proof](../NonlinearVRJP/Appendix/RecursiveDecay.lean#L68). We need only an upper bound for the partial sums in the logarithmic estimate. |
-| [D8 · Proposition 4.2](../paper/main.tex#L682) | Retain the explicit Poisson solution for the localisation proof. Treat its identification with the semigroup integral separately. | We prove the [Poisson identities](../NonlinearVRJP/Poisson/Identities.lean) by finite-dimensional linear algebra. The integral representation and Lemma B.1 remain open. |
+| [D8 · Proposition 4.2](../paper/main.tex#L682) | Retain the explicit Poisson solution for the localisation proof. Treat its identification with the semigroup integral separately. | We prove the [Poisson identities](../NonlinearVRJP/Poisson/Identities.lean) by finite-dimensional linear algebra. We have proved [Lemma B.1](../NonlinearVRJP/Appendix/BlockExponential.lean#L89). The integral representation for a general irreducible chain remains open. |
+
+## Two observations from the auxiliary proofs
+
+**[Proposition 5.3](../paper/main.tex#L982).** We suggest mentioning that we allow an isolated root in a two-component spanning forest. At such a root $v$ the exponent $\deg_F(v)-1$ is $-1$. The factor $w(z_v)^{-1}$ cancels the factor $w(z_v)$ outside the product. Equivalently, we may define the weight directly as the product of $w(z_u)$ over all edges directed towards their endpoint $u$. We prove the [equality of these expressions](../NonlinearVRJP/Poisson/ForestWeight.lean#L35).
+
+**[Lemma B.5](../paper/main.tex#L2474).** We may replace $1+\alpha^2/(\alpha-1)$ by $\alpha/(\alpha-1)$. We only need positivity and continuity of $f,g$, the bound $f(r)\le f(t)$ and the two stated comparisons with $g$, together with the hypotheses on $N$. Write $H=(f/g)^\alpha$. For $u>0$, if $\{r\in[s,t]\colon H(r)\ge u\}$ is nonempty, let $r_u$ be its largest point. The Stieltjes measure of $\{r\in(s,t]\colon H(r)>u\}$ is at most
+
+$$
+N(r_u)\le c g(r_u)\le c f(t)u^{-1/\alpha}.
+$$
+
+For $u>\eta^\alpha$ the set is empty. Integrating in $u$ from zero to $\eta^\alpha$, we obtain
+
+$$
+\int_{(s,t]} H(r)\,\mathrm dN(r)
+\le \frac{c\alpha}{\alpha-1}\eta^{\alpha-1}f(t).
+$$
+
+We checked both the [sharper inequality](../NonlinearVRJP/Appendix/Stieltjes.lean#L85) and the [original bound](../NonlinearVRJP/Appendix/Stieltjes.lean#L138).
 
 ## Scope of the proof
 

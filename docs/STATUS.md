@@ -13,7 +13,7 @@ We proved both parts of Theorem 1.2, both limits in Theorem 1.3 and Corollary 1.
 
 The [README](../README.md#verification-status) lists every numbered result in the manuscript, including both appendices.
 
-We checked all 260 project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 2162 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked the finite range, localisation and law of large numbers statements against independently written types. We checked the two proposed Gaussian statements separately. Neither has been registered.
+We checked all 278 project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 2285 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked the finite range, localisation and law of large numbers statements against independently written types. We checked the two proposed Gaussian statements separately. Neither has been registered.
 
 ## Scaling exponent in Theorem 1.2(b)
 
@@ -122,6 +122,12 @@ For Corollary 1.4 we construct the pinned vector, prove the density in [line 171
 
 | Paper | Lean declaration | File |
 | --- | --- | --- |
+| Proposition 5.3 | Poisson.det_reduced, Poisson.cofactor_reduced | [Degree weights](../NonlinearVRJP/Poisson/ForestWeight.lean#L56) |
+| Proposition A.1 | DirectedForest.det_delete, DirectedForest.cofactor_delete | [Directed spanning forests](../NonlinearVRJP/Appendix/MatrixTree.lean#L93) |
+| Lemma B.1 | exp_fromBlocks_upper, exp_fromBlocks_zero_upper | [Block exponential](../NonlinearVRJP/Appendix/BlockExponential.lean#L89) |
+| Lemma B.3 | summable_integral_weightedClockTerm, integral_exp_weightedClockTerm | [Summability and mean](../NonlinearVRJP/Appendix/WeightedSeries.lean#L130) · [Moment](../NonlinearVRJP/Appendix/WeightedSeriesMoment.lean#L29) |
+| Lemma B.5 | integral_ratio_rpow_le_of_monotone, integral_ratio_rpow_le | [Stieltjes integral](../NonlinearVRJP/Appendix/Stieltjes.lean#L85) |
+| Lemma B.7 | conditional_chernoff | [Both conditional bounds](../NonlinearVRJP/Appendix/Chernoff.lean#L267) |
 | Lemma B.2, determinant | `NonlinearVRJP.det_add_vecMulVec` | `NonlinearVRJP/Appendix/ShermanMorrison.lean` |
 | Lemma B.2, inverse | `NonlinearVRJP.inv_add_vecMulVec` | `NonlinearVRJP/Appendix/ShermanMorrison.lean` |
 | Lemma B.4 | `NonlinearVRJP.isBoundedUnder_rpow_mul_of_recursion` | `NonlinearVRJP/Appendix/RecursiveDecay.lean` |

@@ -18,7 +18,7 @@ Status codes:
 | Lemma B.6, residual clocks | 2517–2539 | independent exponential clocks | Proved for all Borel sets |
 | Prop 2.1, conditional transition law | 271–311 | B.6, translation of one active clock | Proved at jump times and deterministic times under the assumptions of Theorem 1.2. |
 | Prop 2.2, non-explosion | 316–372 | first clocks along directed trails | `P` under the assumptions of Theorem 1.2 |
-| Lemma B.3, law of `S_∞` (Poisson marking, Campbell) | 2395–2429 | | `-` |
+| Lemma B.3, law of `S_∞` (exponential arrival times) | 2395–2429 | | `P` |
 | Prop 3.2, stay in `ℬ_1(v)` with probability `≥ p(M)` given `𝒢_v` | 393–468 | independent edge clocks | `P` at jump times |
 | Prop 3.3 analytic step (Dini-derivative Gronwall) | 516–531 | | `P` (`le_exp_neg_mul_of_liminf_slope`) |
 | Prop 3.3, cut-set tail `e^{−w(ℓ_*)u}` | 479–533 | 2.1, analytic step | `-` |
@@ -65,11 +65,11 @@ Since $bd e^{-A}<1$, the bound on $H_N$ is uniform in $N$. We conclude by the fi
 | --- | --- | --- | --- |
 | Prop 4.1, Raimond–Tarrès non-convergence | 612–658 | | Proved for $\Psi=0$ under the bounds verified in Section 5. General case open. |
 | Poisson equation via explicit `Q` (D8) | 664–814 | | `P` for the VRJP generator, D8 ruling pending |
-| Prop A.1, weighted directed matrix-tree theorem | 2349–2357 | | `-` |
+| Prop A.1, weighted directed matrix-tree theorem | 2349–2357 | | `P` |
 | Prop 5.1(a), martingale and predictable quadratic variation | 882–924 | conditional jump law | `P` for the explicit solution |
 | Prop 5.1(b), drift integral | 888–893, 925–934 | derivatives of the explicit Poisson solution | `P` for the explicit solution |
 | Prop 5.2, decomposition of `R_i − R_j` | 942–959 | occupation formula, explicit Poisson solution | `P` for the explicit solution |
-| Prop 5.3, tree and forest formulas | 982–995 | A.1 | `-` |
+| Prop 5.3, tree and forest formulas | 982–995 | A.1 | `P` |
 | Lemmas 5.4 and 5.6, bounds on κ | 996–1067, 1291–1373 | maximum principle and differentiation of the Dirichlet solution | `P` |
 | Props 5.5 and 5.7, pairs at distances one and two | 1068–1290, 1374–1598 | 4.1, 5.1, 5.2, 5.4, 5.6 | `P` |
 | Prop 5.9, `L(i)/L(𝒩_i)` bounded below | 1623–1732 | clock averages and the first scaling inequality | `P` |
@@ -235,3 +235,17 @@ x^\mathsf{T} C^{-1}x=\sum_{\{i,j\}\in E}(z_i-z_j)^2.
 $$
 
 We express a nonsingular Gaussian vector as an [invertible linear image](../NonlinearVRJP/Limit/GaussianLinear.lean#L45) of independent standard normal variables. By [change of variables](../NonlinearVRJP/Limit/GaussianDensity.lean#L32), we obtain the [density in line 171](../NonlinearVRJP/Limit/FieldDensity.lean#L41) for the unit conductances of Corollary 1.4. Comparing the total masses, we prove [uniqueness of the pinned law](../NonlinearVRJP/Limit/PinnedLaw.lean#L45). We then verify the [convergence in distribution](../NonlinearVRJP/Provider/GaussianField.lean#L34) for every realisation of the field with this density. The statement concerns each fixed time separately.
+
+## Auxiliary results
+
+For [Proposition A.1](../paper/main.tex#L2349), cited from Tutte (1984), Sections VI.5–VI.6, we expand each non-root row of the [outgoing Laplacian](../NonlinearVRJP/Appendix/ForestExpansion.lean) over its outgoing edges. Each summand corresponds to a parent map. If a vertex cannot reach the roots, we prove that the [determinant vanishes](../NonlinearVRJP/Appendix/ParentMatrix.lean). Otherwise, ordering the vertices by distance to the roots, we have a triangular matrix with diagonal one. Moving each [replacement row](../NonlinearVRJP/Appendix/RootRows.lean) along its path to a root, we count the two possible orders with opposite signs. For [Proposition 5.3](../NonlinearVRJP/Poisson/ForestWeight.lean), we take the edge weight to be the jump rate at the destination and group the factors by destination.
+
+For [Lemma B.3](../paper/main.tex#L2395), we compute the [mean](../NonlinearVRJP/Appendix/WeightedSeries.lean#L130) by partitioning the positive half-line at the successive arrival times. Let $T_n$ be the sum of the first $n$ rate-one waiting times and $S_n$ the weighted sum in the lemma. For $y<w_*$ we put
+
+$$
+F(t)=\exp\left(\int_t^\infty \frac{y}{w(c+u/\lambda)-y}\,\mathrm du\right).
+$$
+
+Integrating over one independent pair of waiting time and mark, we prove the [identity](../NonlinearVRJP/Appendix/SeriesMGFIteration.lean) $\mathbb E[e^{yS_n}F(T_n)]=F(0)$. We have $F(T_n)\to1$ almost surely and $F$ is bounded above and away from zero. By Fatou's lemma and dominated convergence, we obtain the [exponential moment](../NonlinearVRJP/Appendix/WeightedSeriesMoment.lean#L29).
+
+For [Lemma B.1](../NonlinearVRJP/Appendix/BlockExponential.lean) we integrate the differential equation for the upper right block. For [Lemma B.5](../NonlinearVRJP/Appendix/Stieltjes.lean) we integrate the measures of the superlevel sets. For [Lemma B.7](../NonlinearVRJP/Appendix/Chernoff.lean), we work first up to a deterministic time and pass to the limit on the events $\{L\le n\}$. In both inequalities we may take $c=\min\{(1-\log 2)/2,2\log 2-1\}$.

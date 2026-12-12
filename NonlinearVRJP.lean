@@ -1,5 +1,10 @@
 module
 
+public import NonlinearVRJP.Appendix.BlockExponential
+public import NonlinearVRJP.Appendix.Chernoff
+public import NonlinearVRJP.Appendix.Stieltjes
+public import NonlinearVRJP.Appendix.WeightedSeriesMoment
+public import NonlinearVRJP.Poisson.ForestWeight
 public import NonlinearVRJP.Appendix.ShermanMorrison
 public import NonlinearVRJP.Appendix.RecursiveDecay
 public import NonlinearVRJP.Analysis.DiniGronwall
