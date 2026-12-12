@@ -13,7 +13,7 @@ We proved Theorem 1.2(a) and the law of large numbers in Theorem 1.3, lines 136�
 
 The [README](../README.md#verification-status) lists every numbered result in the manuscript, including both appendices.
 
-We checked all 72 non-draft project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 554 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked both newly completed main statements against independently written types.
+We checked all 98 non-draft project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 857 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked both newly completed main statements against independently written types.
 
 ## Verification of finite range
 
@@ -52,6 +52,14 @@ For Proposition 5.9 we proved an eventual lower bound on the ratio of the local 
 
 | Statement | Checked declarations |
 | --- | --- |
+| Proposition 4.2, finite graph identities for the explicit solution | `gen_poissonQ`, `poissonQ_gen`, `sum_poissonQ`, `sum_invariant_mul_poissonQ` |
+| Proposition 5.1(a), carré du champ | `gen_phi_sq_sub_two_mul_gen_phi`, `bracketIntegrand_eq` |
+| Proposition 5.1(b), explicit solution | `phiPartial_eq_sum`, `intervalIntegrable_phiPartial`, `phiDrift_eq_integral` |
+| Proposition 5.2, explicit solution | `integral_occupation`, `reciprocalTime_sub_eq`, `ae_reciprocalTime_sub_eq` |
+| Lemma 5.4 | `abs_kappa_le_of_adj`, `le_abs_kappa`, `abs_derivWithin_kappaCurve_le_of_adj` |
+| Proposition 5.5, convergence and tail bounds | `ae_pair_limit_of_liminf_pos`, `eventually_bracketTail_of_adj`, `abs_phiPartial_le_of_adj` |
+| Lemma 5.6 | `abs_kappa_le_of_dist_eq_two`, `le_sum_abs_kappa_of_dist_eq_two`, `abs_derivWithin_kappaCurve_le_of_dist_eq_two` |
+| Proposition 5.7, convergence and bounds | `ae_pair_limit_of_liminf_pos`, `bracketRate_le_of_dist_eq_two`, `le_bracketTail_of_dist_eq_two`, `abs_phiPartial_le_of_dist_eq_two` |
 | Proposition 5.9 | `exists_neighbour_localTime_lower_bound` |
 | Lemma 5.10(a) | `ae_bddAbove_jumps_of_totalLocalTime_ne_top`, `finite_crossings_iff` |
 | Lemma 5.10(b) | `two_le_dist_of_notMem`, `exists_dist_eq_two_of_finite_range`, `exists_cluster_localTime_lower_bound` |
@@ -60,7 +68,9 @@ For Proposition 5.9 we proved an eventual lower bound on the ratio of the local 
 | Proposition 5.11 | `exists_localTime_ratio_of_finite_range`, `ae_cluster_comparison_and_linear_growth` |
 | Theorem 5.8, reduction to Propositions 5.5 and 5.7 | `eventually_linear_of_finite_range`, `liminf_min_weight_div_sum_pos`, `ae_unique_or_pair` |
 
-For parts (b)–(d), we take a deterministic upper bound on the number of vertices in a cluster. The number of vertices in the finite graph suffices. In part (c) we count arrivals strictly before the specified real time.
+For Lemma 5.10(b)–(d), we take a deterministic upper bound on the number of vertices in a cluster. The number of vertices in the finite graph suffices. In part (c) we count arrivals strictly before the specified real time.
+
+We work with the explicit Poisson solution in Propositions 5.1 and 5.2. The semigroup integral in Proposition 4.2 and the author ruling on [D8](DEVIATIONS.md) remain outstanding. We have verified the drift integral and the pathwise decomposition. We have yet to prove that the compensated process is a local martingale with the stated predictable quadratic variation. At distance two the integrated lower estimate assumes integrability on the tail. The corresponding upper bound remains open.
 
 For Theorem 1.2(b), `ae_star_of_local_exclusion` proves uniqueness and the visit conclusions on the event of finite range and no two vertices of infinite local time at distance one or two. We have proved finite range. Using Proposition 5.11 and conservation of local times on the range of the process, we proved that every vertex of infinite local time eventually accounts for a common positive fraction of the elapsed time. This holds on both finite and infinite graphs of bounded degree. On a finite graph we reduced uniqueness to Propositions 5.5 and 5.7. We still need to prove both non-convergence results and to transfer uniqueness from finite graphs to the infinite graph.
 

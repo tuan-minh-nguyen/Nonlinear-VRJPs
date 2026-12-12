@@ -27,7 +27,7 @@ namespace NonlinearVRJP
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-private lemma ae_pos_of_hasLaw_expMeasure {X : Ω → ℝ} (h : HasLaw X (expMeasure 1) P) :
+theorem ae_pos_of_hasLaw_expMeasure {X : Ω → ℝ} (h : HasLaw X (expMeasure 1) P) :
     ∀ᵐ ω ∂P, 0 < X ω := by
   have : IsProbabilityMeasure (expMeasure 1) := isProbabilityMeasure_expMeasure zero_lt_one
   rw [ae_iff]

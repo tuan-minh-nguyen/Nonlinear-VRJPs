@@ -26,3 +26,7 @@ public import NonlinearVRJP.Localisation.ClusterLower
 public import NonlinearVRJP.Localisation.ClusterCrossings
 public import NonlinearVRJP.Localisation.ClusterRates
 public import NonlinearVRJP.Localisation.PairAlternatives
+public import NonlinearVRJP.Poisson.Identities
+public import NonlinearVRJP.Poisson.DriftBounds
+public import NonlinearVRJP.Poisson.PairLimit
+public import NonlinearVRJP.Poisson.BracketTail

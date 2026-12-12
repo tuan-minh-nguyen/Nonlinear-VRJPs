@@ -42,17 +42,35 @@ Since $bd e^{-A}<1$, the bound on $H_N$ is uniform in $N$. We conclude by the fi
 | Node | Lines | Needs | Status |
 | --- | --- | --- | --- |
 | Prop 4.1, Raimond–Tarrès non-convergence | 612–658 | | `X` (must be proved: continuous-time semimartingales) |
-| Poisson equation via explicit `Q` (D8) | 664–814 | | `P` (`gen_poissonQ`; D8 ruling pending) |
+| Poisson equation via explicit `Q` (D8) | 664–814 | | `P` for the VRJP generator, D8 ruling pending |
 | Prop A.1, weighted directed matrix-tree theorem | 2349–2357 | | `-` |
-| Prop 5.1, martingale `M_ij`, angle bracket | 882–937 | Dynkin formula for `(X, L)` | `-` |
-| Prop 5.2, decomposition of `R_i − R_j` | 942–959 | 5.1, Poisson | `-` |
-| Prop 5.3 and Lemmas 5.4, 5.6, `κ` bounds | 982–1371 | A.1 | `-` |
-| Props 5.5, 5.7, non-convergence for neighbours and for distance 2 | 1068–1598 | 4.1, 5.2, 5.4, 5.6 | `-` |
+| Prop 5.1(a), martingale and predictable quadratic variation | 882–924 | conditional jump law | carré du champ proved, martingale and bracket open |
+| Prop 5.1(b), drift integral | 888–893, 925–934 | derivatives of the explicit Poisson solution | `P` for the explicit solution |
+| Prop 5.2, decomposition of `R_i − R_j` | 942–959 | occupation formula, explicit Poisson solution | `P` for the explicit solution |
+| Prop 5.3, tree and forest formulas | 982–995 | A.1 | `-` |
+| Lemmas 5.4 and 5.6, bounds on κ | 996–1067, 1291–1373 | maximum principle and differentiation of the Dirichlet solution | `P` |
+| Props 5.5 and 5.7, pairs at distances one and two | 1068–1290, 1374–1598 | 4.1, 5.1, 5.2, 5.4, 5.6 | convergence on the specified events proved, probability estimates open |
 | Prop 5.9, `L(i)/L(𝒩_i)` bounded below | 1623–1732 | clock averages and the first scaling inequality | `P` |
 | Lemma 5.10(a)–(d), crossings and comparisons within each cluster | 1739–1806 | 5.9, clock averages and weight scaling | `P` |
 | Prop 5.11, comparison between distinct clusters | 1810–2111 | 5.9, crossing limits and return counts | `P` |
 | Theorem 5.8, finite graph | 1605–2167 | 5.5, 5.7, 5.10, 5.11 | reduced to the two probability estimates in 5.5 and 5.7 |
 | **Theorem 1.2(b)** | 140–148, 2172–2183 | pair exclusions, 1.2(a) | `S`, visit assertions proved on the uniqueness event |
+
+### Poisson equation and the two pair estimates
+
+For the finite graph let $r_v=w(z_v)$, where $z_v$ is the local time at $v$, and put $W=\sum_v r_v$. In [Identities.lean](../NonlinearVRJP/Poisson/Identities.lean) we prove $HQ=QH=I-\Pi$ and $Q\mathbf 1=0$ for the explicit formula in Proposition 4.2. We also verify $\pi Q=0$. The identification with the semigroup integral is still open.
+
+For fixed vertices $i,j$ we divide the difference of the two Dirichlet solutions in lines 877–878 by $W$. Writing $u$ for the resulting function, we have
+
+$$
+r_k(Hu)_k=\mathbf 1_{\{k=j\}}-\mathbf 1_{\{k=i\}},
+\quad
+\kappa_{i,j,h}(k,z)=W(u_k-u_h).
+$$
+
+By the maximum principle the maximum is attained at $i$ and the minimum at $j$. For adjacent vertices we bound the difference at the endpoints using the equation at $i$. At distance two we compare both endpoints with a common neighbour. To estimate the derivative with respect to $z_k$, we vary only $r_k$. Applying the maximum principle to the difference of the two solutions off $k$, we control the change of $u_k-u_h$. We then pass to the derivative, including the right derivative at the lower endpoint. This proof of Lemmas 5.4 and 5.6 is independent of Proposition 5.3.
+
+Along a path we integrate the spatial part of the generator by changing variables on each holding interval. In [Decomposition.lean](../NonlinearVRJP/Poisson/Decomposition.lean) we prove the identity in Proposition 5.2 and the drift formula in Proposition 5.1(b). In [PairLimit.lean](../NonlinearVRJP/Poisson/PairLimit.lean) we prove the limit in lines 1091–1105 and 1415–1421 on the respective events. We prove both tail estimates for the integral of $\Lambda_{ij}$ in the adjacent case. At distance two we prove the lower estimate under integrability. The identification of this integral with the predictable quadratic variation and the probabilistic non-convergence arguments remain open.
 
 ### Local time comparisons
 
