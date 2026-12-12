@@ -47,7 +47,8 @@ variable {Ω V : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeas
   [Nontrivial V] [Countable V] [MeasurableSpace V] [MeasurableSingletonClass V]
   {G : SimpleGraph V} [G.LocallyFinite] {c : ℝ} {w : ℝ → ℝ} {ℓ : V → ℝ}
   (hconn : G.Connected) (hw : ∀ t, c ≤ t → 0 < w t)
-  (hm : MonotoneOn w (Ici c)) (hc : ∀ v, c ≤ ℓ v)
+  (hm : MonotoneOn w (Ici c))
+  (hwm : Measurable (fun t ↦ w (max c t))) (hc : ∀ v, c ≤ ℓ v)
   (ρ : V) (χ : G.Dart → ℕ → Ω → ℝ)
   (hind : iIndepFun (fun p : G.Dart × ℕ ↦ χ p.1 p.2) P)
   (hlaw : ∀ e k, HasLaw (χ e k) (expMeasure 1) P)
@@ -56,12 +57,13 @@ local notation "g" => neighborSet_nonempty_of_connected hconn
 local notation "S" => (fun ω ↦ skeleton g w ℓ ρ (fun e k ↦ χ e k ω))
 local notation "H" => (fun ω ↦ jumpHistory g w ℓ ρ (fun e k ↦ χ e k ω))
 
-include hw hm hc hind hlaw
+include hw hc hind hlaw
 
+include hwm in
 open Classical in
 /-- Joint probability of a history event, survival through t and a
 jump to j at the next jump time in (t,t+h]. -/
-theorem measure_jump_interval (n : ℕ) (v : V) (j : G.neighborSet v)
+theorem measure_jump_interval_of_measurable (n : ℕ) (v : V) (j : G.neighborSet v)
     {A : Set (Fin (n+1) → ℝ × V × (V → ℝ) × (G.Dart → ℕ))} (hA : MeasurableSet A)
     (t : ℝ) {h : ℝ} (hh : 0 ≤ h) :
     P {ω | (S ω n).pos = v ∧ H ω n ∈ A ∧ (S ω n).time ≤ t ∧ t < (S ω (n+1)).time ∧
@@ -84,7 +86,7 @@ theorem measure_jump_interval (n : ℕ) (v : V) (j : G.neighborSet v)
         (measurableSet_le measurable_snd ((measurable_const.sub hτ).add_const _))))
   have he (ω : Ω) (u : ℝ) : (H ω n, u) ∈ B ↔ H ω n ∈ A ∧ (S ω n).time ≤ t ∧
       t - (S ω n).time < u ∧ u ≤ t - (S ω n).time + h := Iff.rfl
-  refine (congrArg P ?_).trans ((measure_next_jump hconn hw hm hc ρ χ hind hlaw n v j hB).trans
+  refine (congrArg P ?_).trans ((measure_next_jump_of_measurable hconn hw hwm hc ρ χ hind hlaw n v j hB).trans
     (lintegral_congr_ae ?_))
   · ext ω
     simp only [mem_ofPred_eq, he, sub_lt_sub_iff_right, sub_add_eq_add_sub,
@@ -110,5 +112,22 @@ theorem measure_jump_interval (n : ℕ) (v : V) (j : G.neighborSet v)
         exact fun h' ↦ h₁ ⟨h'.1, h'.2.1⟩
       simp [hv, h₁, hb]
   simp [hv]
+
+include hm in
+open Classical in
+/-- Next jump in a prescribed interval for nondecreasing reinforcement. -/
+theorem measure_jump_interval (n : ℕ) (v : V) (j : G.neighborSet v)
+    {A : Set (Fin (n+1) → ℝ × V × (V → ℝ) × (G.Dart → ℕ))} (hA : MeasurableSet A)
+    (t : ℝ) {h : ℝ} (hh : 0 ≤ h) :
+    P {ω | (S ω n).pos = v ∧ H ω n ∈ A ∧ (S ω n).time ≤ t ∧ t < (S ω (n+1)).time ∧
+      (S ω (n+1)).time ≤ t+h ∧ (S ω (n+1)).pos = j.val} =
+    ∫⁻ ω, if (S ω n).pos = v ∧ H ω n ∈ A ∧ (S ω n).time ≤ t then
+      let r := fun i : G.neighborSet v ↦ w ((S ω n).localTime i)
+      let R := ∑ i, r i
+      ENNReal.ofReal (r j / R * (1 - Real.exp (-R*h))) *
+        ENNReal.ofReal (Real.exp (-R * (t - (S ω n).time)))
+      else 0 ∂P :=
+  measure_jump_interval_of_measurable hconn hw (measurable_weight_max_of_monotoneOn hm) hc
+    ρ χ hind hlaw n v j hA t hh
 
 end NonlinearVRJP

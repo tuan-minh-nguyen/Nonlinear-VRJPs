@@ -15,7 +15,8 @@ import Mathlib.MeasureTheory.Constructions.Polish.Basic
 We verify measurability of the recursion in `paper/main.tex`, lines 225–266.
 At a fixed vertex the chosen minimiser depends only on the nonempty set of
 minimisers. This set takes finitely many values, including on ties.
-The weight is only required to be monotone on the range of possible local times.
+For Proposition 2.2 (lines 316–323) we allow measurable reinforcement on
+the range of possible local times.
 -/
 
 public section
@@ -95,8 +96,8 @@ variable {ℓ : V → ℝ} {χ : G.Dart → ℕ → Ω → ℝ} {c : ℝ}
 
 /-- Measurability of the jump times, positions, local times, residual clocks and
 numbers of jumps of the strong construction. -/
-theorem aemeasurable_skeleton (hG : ∀ v, (G.neighborSet v).Nonempty) (ρ : V)
-    (hw : ∀ t, c ≤ t → 0 < w t) (hmono : MonotoneOn w (Ici c)) (hc : ∀ v, c ≤ ℓ v)
+theorem aemeasurable_skeleton_of_measurable (hG : ∀ v, (G.neighborSet v).Nonempty) (ρ : V)
+    (hw : ∀ t, c ≤ t → 0 < w t) (hm : Measurable (fun t ↦ w (max c t))) (hc : ∀ v, c ≤ ℓ v)
     (hχ : ∀ e j, AEMeasurable (χ e j) P) (hnn : ∀ᵐ ω ∂P, ∀ e j, 0 ≤ χ e j ω) (n : ℕ) :
     let S := fun ω ↦ skeleton hG w ℓ ρ (fun e i ↦ χ e i ω) n
     AEMeasurable (fun ω ↦ (S ω).time) P ∧ AEMeasurable (fun ω ↦ (S ω).pos) P ∧
@@ -110,11 +111,9 @@ theorem aemeasurable_skeleton (hG : ∀ v, (G.neighborSet v).Nonempty) (ρ : V)
       fun e ↦ hχ e 0, fun _ ↦ aemeasurable_const⟩
   | succ n ih =>
     let S := fun ω ↦ skeleton hG w ℓ ρ (fun e i ↦ χ e i ω) n
-    have hmon : Monotone (fun t ↦ w (max c t)) :=
-      fun _ _ h ↦ hmono (le_max_left _ _) (le_max_left _ _) (max_le_max_left c h)
     obtain ⟨ht, hx, hL, hr, hj⟩ := ih
     have hwL (v) : AEMeasurable (fun ω ↦ w ((S ω).localTime v)) P := by
-      refine (hmon.measurable.comp_aemeasurable (hL v)).congr ?_
+      refine (hm.comp_aemeasurable (hL v)).congr ?_
       filter_upwards [hnn] with ω hω
       have hle := (hc v).trans ((admissible_skeleton (hG := hG) (ρ := ρ) hw hc hω n).2 v)
       exact congrArg w (max_eq_right hle)
@@ -136,6 +135,26 @@ theorem aemeasurable_skeleton (hG : ∀ v, (G.neighborSet v).Nonempty) (ρ : V)
         (aemeasurable_ite (hnext.const_eq e.snd) hread ((hr e).sub ((hwL e.snd).mul hhold))) (hr e)
     · exact aemeasurable_ite ((hx.const_eq e.fst).and (hnext.const_eq e.snd))
         ((hj e).add aemeasurable_const) (hj e)
+
+/-- A nondecreasing reinforcement law above c is measurable after extension
+by the value w(c) below c. -/
+theorem measurable_weight_max_of_monotoneOn (hm : MonotoneOn w (Ici c)) :
+    Measurable (fun t ↦ w (max c t)) := by
+  have h : Monotone (fun t ↦ w (max c t)) :=
+    fun _ _ ht ↦ hm (le_max_left _ _) (le_max_left _ _) (max_le_max_left c ht)
+  exact h.measurable
+
+/-- Measurability of the jump chain for nondecreasing reinforcement. -/
+theorem aemeasurable_skeleton (hG : ∀ v, (G.neighborSet v).Nonempty) (ρ : V)
+    (hw : ∀ t, c ≤ t → 0 < w t) (hmono : MonotoneOn w (Ici c)) (hc : ∀ v, c ≤ ℓ v)
+    (hχ : ∀ e j, AEMeasurable (χ e j) P) (hnn : ∀ᵐ ω ∂P, ∀ e j, 0 ≤ χ e j ω) (n : ℕ) :
+    let S := fun ω ↦ skeleton hG w ℓ ρ (fun e i ↦ χ e i ω) n
+    AEMeasurable (fun ω ↦ (S ω).time) P ∧ AEMeasurable (fun ω ↦ (S ω).pos) P ∧
+    (∀ v, AEMeasurable (fun ω ↦ (S ω).localTime v) P) ∧
+    (∀ e, AEMeasurable (fun ω ↦ (S ω).residual e) P) ∧
+    (∀ e, AEMeasurable (fun ω ↦ (S ω).jumps e) P) :=
+  aemeasurable_skeleton_of_measurable hG ρ hw
+    (measurable_weight_max_of_monotoneOn hmono) hc hχ hnn n
 
 omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- Any set of vertices can be tested at a fixed jump number. -/

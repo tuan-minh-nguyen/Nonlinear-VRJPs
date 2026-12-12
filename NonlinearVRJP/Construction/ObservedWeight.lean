@@ -28,7 +28,7 @@ namespace NonlinearVRJP
 /-- We recover an occupation integral from rational observations. A path
 constant on a right neighbourhood of each time u visits v at u precisely
 when it visits v at all rational times in some open interval (u,q). -/
-private lemma exists_measurable_occupation {V Ω : Type*} [DecidableEq V] [MeasurableSpace Ω]
+lemma exists_measurable_occupation {V Ω : Type*} [DecidableEq V] [MeasurableSpace Ω]
     {X : ℝ → Ω → V} {v : V} {t : ℝ} (ht : 0 ≤ t)
     (hX : ∀ u ∈ Ioo 0 t, MeasurableSet {ω | X u ω = v}) :
     ∃ J : Ω → ℝ, StronglyMeasurable J ∧ ∀ ω,

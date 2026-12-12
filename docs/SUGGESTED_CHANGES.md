@@ -32,6 +32,37 @@ We have applied none of the following suggestions to the manuscript. We record t
 | [F4 · Lemma B.4](../paper/main.tex#L2431) | Specify that the series of remainders converges to a finite real number if this is the intended assumption. Alternatively, state that its partial sums are bounded above. | We use convergence in [the Lean proof](../NonlinearVRJP/Appendix/RecursiveDecay.lean#L68). We need only an upper bound for the partial sums in the logarithmic estimate. |
 | [D8 · Proposition 4.2](../paper/main.tex#L682) | Retain the explicit Poisson solution for the localisation proof. Treat its identification with the semigroup integral separately. | We prove the [Poisson identities](../NonlinearVRJP/Poisson/Identities.lean) by finite-dimensional linear algebra. We have proved [Lemma B.1](../NonlinearVRJP/Appendix/BlockExponential.lean#L89) and the [integral representation](../NonlinearVRJP/Poisson/PoissonIntegral.lean#L47) for a general finite irreducible chain. |
 
+## The lifetime in Section 2
+
+In [Proposition 2.1](../paper/main.tex#L271), we suggest adding “up to the explosion time $\tau_\infty$” as in [the last line of the proof](../paper/main.tex#L310). The intervals in the definition cover $[0,\tau_\infty)$. In the [Lean proof](../NonlinearVRJP/Construction/LiveObservation.lean#L48) we take a cemetery state on $[\tau_\infty,\infty)$. Under [Proposition 2.2](../paper/main.tex#L316) we never reach this state almost surely.
+
+For Proposition 2.2 we can alternatively sum the reciprocal boundary weights at first visits. We give the [short argument](PLAN.md#non-explosion) and [proof in Lean](../NonlinearVRJP/Localisation/RecordNonExplosion.lean#L153).
+
+## Adaptedness in Proposition 4.1
+
+**F5.** In the [statement in the manuscript](../paper/main.tex#L613), we suggest writing “let $Z$ be an adapted real-valued càdlàg process”. Equivalently, in this decomposition we can require $Z_0$ to be $\mathcal F_0$-measurable. We already verify adaptedness in [both applications](../NonlinearVRJP/Poisson/ZeroDrift.lean#L79). This suggestion concerns the wording of the manuscript.
+
+To see why this matters, take independent symmetric signs $\varepsilon_n$ revealed at the positive integers, with their completed right-continuous filtration. Put $m=\lfloor t\rfloor$ and set
+
+$$
+M_t=\sum_{n=1}^{m}2^{-n}\varepsilon_n,\quad
+Z_t=M_t-M_\infty,\quad
+\Psi_t=R_t=0,\quad \Gamma=\Omega.
+$$
+
+Take $\tau(t)=t+1$, $\alpha(t)^2=4^{-m}/3$ and $\varsigma_t=4^{-m}$. By independence, $\langle M\rangle_t=\sum_{n=1}^{m}4^{-n}$. Hence
+
+$$
+\langle M\rangle_\infty-\langle M\rangle_t=\alpha(t)^2,\quad
+\langle M\rangle_{t+1}-\langle M\rangle_t=\alpha(t)^2-\alpha(t+1)^2.
+$$
+
+For every stopping time $S\ge t$, on $\{S<\infty\}$ we have $(\Delta M_S)^2\le 4^{-m}$. Taking conditional expectations, we verify (v). Nevertheless, $Z_t\to0$ surely. Here $Z_0=-M_\infty$ depends on the future signs. This example is a mathematical observation for review, separate from the Lean verification.
+
+## Claims in the proof of Proposition 5.9
+
+In [Claim 2](../paper/main.tex#L1693) we suggest adding “almost surely” before the assertion about all sufficiently large $n$. The argument uses summability of the probabilities in Claim 1. In Lean we first prove Proposition 5.9 directly using the clocks. After proving Theorem 5.8, we can exclude the [exceptional event](../NonlinearVRJP/Localisation/RatioClaims.lean#L134) for every $\varepsilon>0$. On the event that the local time at $i$ tends to infinity, the sum of its neighbours’ local times stays bounded almost surely. We therefore recover both claims as corollaries. This argument does not verify the intermediate conditional comparison with a Poisson variable in the manuscript.
+
 ## Two observations from the auxiliary proofs
 
 **[Proposition 5.3](../paper/main.tex#L982).** We suggest mentioning that we allow an isolated root in a two-component spanning forest. At such a root $v$ the exponent $\deg_F(v)-1$ is $-1$. The factor $w(z_v)^{-1}$ cancels the factor $w(z_v)$ outside the product. Equivalently, we may define the weight directly as the product of $w(z_u)$ over all edges directed towards their endpoint $u$. We prove the [equality of these expressions](../NonlinearVRJP/Poisson/ForestWeight.lean#L35).

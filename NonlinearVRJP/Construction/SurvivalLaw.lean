@@ -66,7 +66,8 @@ variable {Ω V : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeas
   [Nontrivial V] [Countable V] [MeasurableSpace V] [MeasurableSingletonClass V]
   {G : SimpleGraph V} [G.LocallyFinite] {c : ℝ} {w : ℝ → ℝ} {ℓ : V → ℝ}
   (hconn : G.Connected) (hw : ∀ t, c ≤ t → 0 < w t)
-  (hm : MonotoneOn w (Ici c)) (hc : ∀ v, c ≤ ℓ v)
+  (hm : MonotoneOn w (Ici c))
+  (hwm : Measurable (fun t ↦ w (max c t))) (hc : ∀ v, c ≤ ℓ v)
   (ρ : V) (χ : G.Dart → ℕ → Ω → ℝ)
   (hind : iIndepFun (fun p : G.Dart × ℕ ↦ χ p.1 p.2) P)
   (hlaw : ∀ e k, HasLaw (χ e k) (expMeasure 1) P)
@@ -75,12 +76,13 @@ local notation "g" => neighborSet_nonempty_of_connected hconn
 local notation "S" => (fun ω ↦ skeleton g w ℓ ρ (fun e k ↦ χ e k ω))
 local notation "H" => (fun ω ↦ jumpHistory g w ℓ ρ (fun e k ↦ χ e k ω))
 
-include hw hm hc hind hlaw
+include hw hc hind hlaw
 
+include hwm in
 open Classical in
 /-- The conditional survival probability integrated against any measurable
 nonnegative function of the history at jump n. -/
-theorem lintegral_survival (n : ℕ) (v : V) (t : ℝ)
+theorem lintegral_survival_of_measurable (n : ℕ) (v : V) (t : ℝ)
     {f : (Fin (n+1) → ℝ × V × (V → ℝ) × (G.Dart → ℕ)) → ℝ≥0∞} (hf : Measurable f) :
     (∫⁻ ω, if (S ω n).pos = v ∧ (S ω n).time ≤ t ∧ t < (S ω (n+1)).time
       then f (H ω n) else 0 ∂P) =
@@ -96,17 +98,15 @@ theorem lintegral_survival (n : ℕ) (v : V) (t : ℝ)
   let R := fun ω (i : G.neighborSet v) ↦ (S ω n).residual ⟨(v,i), i.property⟩
   have hχ : ∀ e k, AEMeasurable (χ e k) P := fun e k ↦ (hlaw e k).aemeasurable
   have hn := (ae_clock_regular hconn P χ hind hlaw).mono fun _ h' ↦ h'.1
-  have hH : AEMeasurable h P := aemeasurable_jumpHistory g ρ hw hm hc hχ hn n
+  have hH : AEMeasurable h P := aemeasurable_jumpHistory_of_measurable g ρ hw hwm hc hχ hn n
   have hR : AEMeasurable R P := AEMeasurable.of_eval fun i ↦
-    (aemeasurable_skeleton g ρ hw hm hc hχ hn n).2.2.2.1 _
+    (aemeasurable_skeleton_of_measurable g ρ hw hwm hc hχ hn n).2.2.2.1 _
   have hT : Measurable T := (measurable_pi_apply (Fin.last n)).fst
   have hD : MeasurableSet D :=
     ((measurable_pi_apply (Fin.last n)).snd.fst (measurableSet_singleton v)).inter
       (measurableSet_le hT measurable_const)
-  have hm' : Monotone (fun u ↦ w (max c u)) :=
-    fun _ _ h' ↦ hm (le_max_left _ _) (le_max_left _ _) (max_le_max_left c h')
   have hb (i : G.neighborSet v) : Measurable (fun z ↦ b z i) :=
-    (hm'.measurable.comp ((measurable_pi_apply i.val).comp
+    (hwm.comp ((measurable_pi_apply i.val).comp
       (measurable_pi_apply (Fin.last n)).snd.snd.fst)).mul (measurable_const.sub hT)
   have hp (z : Hist) (hz : z ∈ D) (i) : 0 ≤ b z i :=
     mul_nonneg (hw _ (le_max_left _ _)).le (sub_nonneg.mpr hz.2)
@@ -118,7 +118,7 @@ theorem lintegral_survival (n : ℕ) (v : V) (t : ℝ)
     change w (max c ((S ω n).localTime i)) * (t - (S ω n).time) = _
     rw [max_eq_right ((hc i).trans ((admissible_skeleton (hG := g) (ρ := ρ) hw hc hω n).2 i))]
   have hs := lintegral_conditional_survival hH hR
-    (map_history_outgoing hconn hw hm hc ρ χ hind hlaw n v) hD hb hp hf
+    (map_history_outgoing_of_measurable hconn hw hwm hc ρ χ hind hlaw n v) hD hb hp hf
   refine (lintegral_congr_ae ?_).trans (hs.trans (lintegral_congr_ae ?_))
   · filter_upwards [hn, hb'] with ω hω he
     simp only [hd, he, and_assoc]
@@ -141,10 +141,24 @@ theorem lintegral_survival (n : ℕ) (v : V) (t : ℝ)
     simp only [hd, he, ← Finset.sum_mul, neg_mul]
     rfl
 
+include hm in
+open Classical in
+/-- Conditional survival for nondecreasing reinforcement. -/
+theorem lintegral_survival (n : ℕ) (v : V) (t : ℝ)
+    {f : (Fin (n+1) → ℝ × V × (V → ℝ) × (G.Dart → ℕ)) → ℝ≥0∞} (hf : Measurable f) :
+    (∫⁻ ω, if (S ω n).pos = v ∧ (S ω n).time ≤ t ∧ t < (S ω (n+1)).time
+      then f (H ω n) else 0 ∂P) =
+    ∫⁻ ω, if (S ω n).pos = v ∧ (S ω n).time ≤ t then
+      f (H ω n) * ENNReal.ofReal (Real.exp (-(∑ j : G.neighborSet v, w ((S ω n).localTime j)) *
+        (t - (S ω n).time))) else 0 ∂P :=
+  lintegral_survival_of_measurable
+    hconn hw (measurable_weight_max_of_monotoneOn hm) hc ρ χ hind hlaw n v t hf
+
+include hwm in
 open Classical in
 /-- Probability of being in the n-th holding interval at t with prescribed
 history and current vertex. -/
-theorem measure_survival (n : ℕ) (v : V) (t : ℝ)
+theorem measure_survival_of_measurable (n : ℕ) (v : V) (t : ℝ)
     {A : Set (Fin (n+1) → ℝ × V × (V → ℝ) × (G.Dart → ℕ))} (hA : MeasurableSet A) :
     P {ω | (S ω n).pos = v ∧ H ω n ∈ A ∧ (S ω n).time ≤ t ∧ t < (S ω (n+1)).time} =
     ∫⁻ ω, if (S ω n).pos = v ∧ H ω n ∈ A ∧ (S ω n).time ≤ t then
@@ -153,15 +167,15 @@ theorem measure_survival (n : ℕ) (v : V) (t : ℝ)
   let D := {ω | (S ω n).pos = v ∧ H ω n ∈ A ∧ (S ω n).time ≤ t ∧ t < (S ω (n+1)).time}
   have hχ : ∀ e k, AEMeasurable (χ e k) P := fun e k ↦ (hlaw e k).aemeasurable
   have hn := (ae_clock_regular hconn P χ hind hlaw).mono fun _ h' ↦ h'.1
-  have hH := aemeasurable_jumpHistory g ρ hw hm hc hχ hn n
-  have hS := aemeasurable_skeleton g ρ hw hm hc hχ hn
+  have hH := aemeasurable_jumpHistory_of_measurable g ρ hw hwm hc hχ hn n
+  have hS := aemeasurable_skeleton_of_measurable g ρ hw hwm hc hχ hn
   have hD : NullMeasurableSet D P := by
     simp only [D, ofPred_and]
     exact (nullMeasurableSet_eq_fun (hS n).2.1 aemeasurable_const).inter
       ((hH.nullMeasurableSet_preimage hA).inter
         ((nullMeasurableSet_le (hS n).1 aemeasurable_const).inter
           (nullMeasurableSet_lt aemeasurable_const (hS (n+1)).1)))
-  have h := lintegral_survival hconn hw hm hc ρ χ hind hlaw n v t
+  have h := lintegral_survival_of_measurable hconn hw hwm hc ρ χ hind hlaw n v t
     ((measurable_const (a := (1 : ℝ≥0∞))).indicator hA)
   rw [← one_mul (P D), ← lintegral_indicator_const₀ hD]
   refine (lintegral_congr ?_).trans (h.trans (lintegral_congr ?_))
@@ -169,5 +183,17 @@ theorem measure_survival (n : ℕ) (v : V) (t : ℝ)
     by_cases ha : H ω n ∈ A <;> simp [D, indicator, ha]
   · intro ω
     by_cases ha : H ω n ∈ A <;> simp [indicator, ha]
+
+include hm in
+open Classical in
+/-- Survival with prescribed history for nondecreasing reinforcement. -/
+theorem measure_survival (n : ℕ) (v : V) (t : ℝ)
+    {A : Set (Fin (n+1) → ℝ × V × (V → ℝ) × (G.Dart → ℕ))} (hA : MeasurableSet A) :
+    P {ω | (S ω n).pos = v ∧ H ω n ∈ A ∧ (S ω n).time ≤ t ∧ t < (S ω (n+1)).time} =
+    ∫⁻ ω, if (S ω n).pos = v ∧ H ω n ∈ A ∧ (S ω n).time ≤ t then
+      ENNReal.ofReal (Real.exp (-(∑ j : G.neighborSet v, w ((S ω n).localTime j)) *
+        (t - (S ω n).time))) else 0 ∂P :=
+  measure_survival_of_measurable hconn hw (measurable_weight_max_of_monotoneOn hm) hc
+    ρ χ hind hlaw n v t hA
 
 end NonlinearVRJP

@@ -1,5 +1,10 @@
 module
 
+public import NonlinearVRJP.Localisation.RecordNonExplosion
+public import NonlinearVRJP.Construction.LiveTransition
+public import NonlinearVRJP.Construction.LiveObservation
+public import NonlinearVRJP.Construction.BeforeExplosion
+public import NonlinearVRJP.Localisation.RatioClaims
 public import NonlinearVRJP.Localisation.CutLocalTime
 public import NonlinearVRJP.Provider.GeometricRange
 public import NonlinearVRJP.Poisson.PoissonIntegral

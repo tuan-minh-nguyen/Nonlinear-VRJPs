@@ -26,6 +26,7 @@ namespace NonlinearVRJP
 variable {V Ω : Type*} [Nontrivial V] {G : SimpleGraph V} [G.LocallyFinite]
   {c : ℝ} {w : ℝ → ℝ} {ℓ : V → ℝ}
   (hconn : G.Connected) (hw : ∀ t, c ≤ t → 0 < w t) (hm : MonotoneOn w (Ici c))
+  (hwm : Measurable (fun t ↦ w (max c t)))
   (hc : ∀ v, c ≤ ℓ v) (ρ : V) [MeasurableSpace Ω] (P : Measure Ω)
   [IsProbabilityMeasure P] (χ : G.Dart → ℕ → Ω → ℝ)
   (hind : iIndepFun (fun p : G.Dart × ℕ ↦ χ p.1 p.2) P)
@@ -34,10 +35,11 @@ variable {V Ω : Type*} [Nontrivial V] {G : SimpleGraph V} [G.LocallyFinite]
 local notation "g" => neighborSet_nonempty_of_connected hconn
 local notation "Y" => (fun ω e k ↦ χ e k ω)
 
-include hw hm hc hind hlaw
+include hw hc hind hlaw
 
+include hwm in
 /-- All residual clocks are strictly positive at all steps. -/
-theorem ae_residual_pos :
+theorem ae_residual_pos_of_measurable :
     ∀ᵐ ω ∂P, ∀ n e, 0 < (skeleton g w ℓ ρ (Y ω) n).residual e := by
   classical
   have : Countable V := countable_of_connected hconn
@@ -46,7 +48,7 @@ theorem ae_residual_pos :
     ae_all_iff.mpr fun e ↦ ae_all_iff.mpr fun m ↦ ae_pos_of_hasLaw_expMeasure (hlaw e m)
   have hne := ae_all_iff.mpr fun e ↦ ae_all_iff.mpr fun m ↦
     ae_all_iff.mpr fun n ↦ ae_all_iff.mpr fun b ↦
-      ae_ne_replaced_residual g ρ hw hm hc hind hlaw e m n b
+      ae_ne_replaced_residual_of_measurable g ρ hw hwm hc hind hlaw e m n b
   filter_upwards [hpos, hne] with ω hω hdiff
   intro n
   induction n using Nat.strong_induction_on with
@@ -66,6 +68,14 @@ theorem ae_residual_pos :
       change χ e m ω + (skeleton g w ℓ ρ ψ n).residual e = b
       rw [hr, add_sub_cancel]))
 
+include hm in
+/-- Strict positivity of the residuals for nondecreasing reinforcement. -/
+theorem ae_residual_pos :
+    ∀ᵐ ω ∂P, ∀ n e, 0 < (skeleton g w ℓ ρ (Y ω) n).residual e :=
+  ae_residual_pos_of_measurable
+    hconn hw (measurable_weight_max_of_monotoneOn hm) hc ρ P χ hind hlaw
+
+include hm in
 /-- In particular, consecutive jumps occur at distinct times. -/
 theorem ae_strictMono_skeleton_time :
     ∀ᵐ ω ∂P, StrictMono (fun n ↦ (skeleton g w ℓ ρ (Y ω) n).time) := by

@@ -25,7 +25,8 @@ variable {Ω V : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeas
   [Nontrivial V] [Countable V] [MeasurableSpace V] [MeasurableSingletonClass V]
   {G : SimpleGraph V} [G.LocallyFinite] {c : ℝ} {w : ℝ → ℝ} {ℓ : V → ℝ}
   (hconn : G.Connected) (hw : ∀ t, c ≤ t → 0 < w t)
-  (hm : MonotoneOn w (Ici c)) (hc : ∀ v, c ≤ ℓ v)
+  (hm : MonotoneOn w (Ici c))
+  (hwm : Measurable (fun t ↦ w (max c t))) (hc : ∀ v, c ≤ ℓ v)
   (ρ : V) (χ : G.Dart → ℕ → Ω → ℝ)
   (hind : iIndepFun (fun p : G.Dart × ℕ ↦ χ p.1 p.2) P)
   (hlaw : ∀ e k, HasLaw (χ e k) (expMeasure 1) P)
@@ -34,11 +35,12 @@ local notation "g" => neighborSet_nonempty_of_connected hconn
 local notation "S" => (fun ω ↦ skeleton g w ℓ ρ (fun e k ↦ χ e k ω))
 local notation "H" => (fun ω ↦ jumpHistory g w ℓ ρ (fun e k ↦ χ e k ω))
 
-include hw hm hc hind hlaw
+include hw hc hind hlaw
 
+include hwm in
 /-- The law at a fixed vertex v, with the residuals in the same order
 as the neighbours in the definition of the holding time. -/
-theorem map_history_outgoing (n : ℕ) (v : V) :
+theorem map_history_outgoing_of_measurable (n : ℕ) (v : V) :
     P.map (fun ω ↦ (H ω n, fun j : G.neighborSet v ↦
       (S ω n).residual ⟨(v,j), j.property⟩)) =
       (P.map (fun ω ↦ H ω n)).prod (Measure.pi (fun _ : G.neighborSet v ↦ expMeasure 1)) := by
@@ -59,16 +61,25 @@ theorem map_history_outgoing (n : ℕ) (v : V) :
     (measurePreserving_piCongrLeft (fun _ : I ↦ expMeasure 1) (Equiv.ofBijective f hf))
   have hx : ∀ e k, AEMeasurable (χ e k) P := fun e k ↦ (hlaw e k).aemeasurable
   have hnn := (ae_clock_regular hconn P χ hind hlaw).mono fun _ h ↦ h.1
-  have hh := aemeasurable_jumpHistory g ρ hw hm hc hx hnn n
-  have hr := (aemeasurable_skeleton g ρ hw hm hc hx hnn n).2.2.2.1
+  have hh := aemeasurable_jumpHistory_of_measurable g ρ hw hwm hc hx hnn n
+  have hr := (aemeasurable_skeleton_of_measurable g ρ hw hwm hc hx hnn n).2.2.2.1
   have hy : AEMeasurable (fun ω (j : G.neighborSet v) ↦ (S ω n).residual (d j)) P :=
     AEMeasurable.of_eval fun j ↦ hr (d j)
   refine Measure.ext_prod fun {A B} hA hB ↦ ?_
   rw [Measure.map_apply_of_aemeasurable (hh.prodMk hy) (hA.prod hB),
     Measure.prod_prod, Measure.map_apply_of_aemeasurable hh hA, mul_comm]
-  have h := measure_jumpHistory_residual hconn hw hm hc ρ χ hind hlaw n hA I
+  have h := measure_jumpHistory_residual_of_measurable hconn hw hwm hc ρ χ hind hlaw n hA I
     (σ.symm.measurable hB)
   rw [hσ.measure_preimage hB.nullMeasurableSet] at h
   exact h
+
+include hm in
+/-- Outgoing clock law for nondecreasing reinforcement. -/
+theorem map_history_outgoing (n : ℕ) (v : V) :
+    P.map (fun ω ↦ (H ω n, fun j : G.neighborSet v ↦
+      (S ω n).residual ⟨(v,j), j.property⟩)) =
+      (P.map (fun ω ↦ H ω n)).prod (Measure.pi (fun _ : G.neighborSet v ↦ expMeasure 1)) :=
+  map_history_outgoing_of_measurable
+    hconn hw (measurable_weight_max_of_monotoneOn hm) hc ρ χ hind hlaw n v
 
 end NonlinearVRJP

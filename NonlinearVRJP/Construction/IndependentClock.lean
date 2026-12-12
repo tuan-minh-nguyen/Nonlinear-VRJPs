@@ -65,9 +65,9 @@ variable {V : Type*} {G : SimpleGraph V} [G.LocallyFinite] [Countable V]
 
 /-- Almost surely the value of a clock is different from the difference
 between a fixed replacement and the resulting residual at any fixed step. -/
-theorem ae_ne_replaced_residual [DecidableEq (G.Dart × ℕ)]
+theorem ae_ne_replaced_residual_of_measurable [DecidableEq (G.Dart × ℕ)]
     (hG : ∀ v, (G.neighborSet v).Nonempty) (ρ : V)
-    (hw : ∀ t, c ≤ t → 0 < w t) (hm : MonotoneOn w (Ici c)) (hc : ∀ v, c ≤ ℓ v)
+    (hw : ∀ t, c ≤ t → 0 < w t) (hwm : Measurable (fun t ↦ w (max c t))) (hc : ∀ v, c ≤ ℓ v)
     (hind : iIndepFun (fun p : G.Dart × ℕ ↦ χ p.1 p.2) P)
     (hlaw : ∀ e k, HasLaw (χ e k) (expMeasure 1) P)
     (e : G.Dart) (k n b : ℕ) :
@@ -101,10 +101,22 @@ theorem ae_ne_replaced_residual [DecidableEq (G.Dart × ℕ)]
   let F := fun y : G.Dart × ℕ → ℝ ↦ (b : ℝ) -
     (skeleton hG w ℓ ρ (fun d j ↦ y (d,j)) n).residual e
   have hF : AEMeasurable F (P.map Y) :=
-    aemeasurable_const.sub ((aemeasurable_skeleton (χ := fun d j (y : G.Dart × ℕ → ℝ) ↦ y (d,j))
-      hG ρ hw hm hc (fun d j ↦ (measurable_pi_apply _).aemeasurable) hnn n).2.2.2.1 e)
+    aemeasurable_const.sub ((aemeasurable_skeleton_of_measurable (χ := fun d j (y : G.Dart × ℕ → ℝ) ↦ y (d,j))
+      hG ρ hw hwm hc (fun d j ↦ (measurable_pi_apply _).aemeasurable) hnn n).2.2.2.1 e)
   have hi : IndepFun (χ e k) Y P := indepFun_replace hind hx (e,k) b
   exact ae_ne_expMeasure_of_indep (hi.comp₀ (hx (e,k)) hy measurable_id.aemeasurable hF)
     (hlaw e k) (hF.comp_aemeasurable hy)
+
+/-- Absence of ties for nondecreasing reinforcement. -/
+theorem ae_ne_replaced_residual [DecidableEq (G.Dart × ℕ)]
+    (hG : ∀ v, (G.neighborSet v).Nonempty) (ρ : V)
+    (hw : ∀ t, c ≤ t → 0 < w t) (hm : MonotoneOn w (Ici c)) (hc : ∀ v, c ≤ ℓ v)
+    (hind : iIndepFun (fun p : G.Dart × ℕ ↦ χ p.1 p.2) P)
+    (hlaw : ∀ e k, HasLaw (χ e k) (expMeasure 1) P)
+    (e : G.Dart) (k n b : ℕ) :
+    ∀ᵐ ω ∂P, χ e k ω ≠ b - (skeleton hG w ℓ ρ
+      (fun d j ↦ if (d,j) = (e,k) then (b : ℝ) else χ d j ω) n).residual e :=
+  ae_ne_replaced_residual_of_measurable
+    hG ρ hw (measurable_weight_max_of_monotoneOn hm) hc hind hlaw e k n b
 
 end NonlinearVRJP

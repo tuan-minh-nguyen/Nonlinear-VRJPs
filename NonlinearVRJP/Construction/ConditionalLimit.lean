@@ -6,6 +6,7 @@ module
 
 public import NonlinearVRJP.Construction.ConditionalBounds
 public import NonlinearVRJP.Construction.RateLimit
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
 
 /-!
 # Versions of the conditional probabilities
@@ -117,5 +118,40 @@ theorem exists_measurable_zero_rate_version (hq : ∀ h, Measurable[m] (q h))
     intro h _ _
     rw [mul_one]
     exact min_le_left _ _
+
+/-- We combine versions on the countable partition by the current
+position X. For each h we recover the conditional probability of D h.
+The first-order coefficient is zero almost surely on all parts at once. -/
+theorem exists_conditional_zero_rate_of_partition {V : Type*} [Countable V]
+    [IsProbabilityMeasure P] {X : Ω → V} {D : ℝ → Set Ω}
+    (hX : ∀ v, MeasurableSet[m] {ω | X ω = v})
+    (hD : ∀ h, NullMeasurableSet (D h) P)
+    (hv : ∀ v, ∃ Q : ℝ → Ω → ℝ, (∀ h, Measurable[m] (Q h)) ∧
+      (∀ h, Q h =ᵐ[P] P[({ω | X ω = v} ∩ D h).indicator (fun _ ↦ (1 : ℝ)) | m]) ∧
+      ∀ᵐ ω ∂P, Tendsto (fun h ↦ Q h ω / h) (𝓝[>] 0) (𝓝 0)) :
+    ∃ Q : ℝ → Ω → ℝ, (∀ h, Measurable[m] (Q h)) ∧
+      (∀ h, Q h =ᵐ[P] P[(D h).indicator (fun _ ↦ (1 : ℝ)) | m]) ∧
+      ∀ᵐ ω ∂P, Tendsto (fun h ↦ Q h ω / h) (𝓝[>] 0) (𝓝 0) := by
+  choose Q hQ he hl using hv
+  refine ⟨fun h ω ↦ Q (X ω) h ω, ?_, ?_, ?_⟩
+  · intro h s hs
+    rw [show (fun ω ↦ Q (X ω) h ω) ⁻¹' s =
+        ⋃ v, {ω | X ω = v} ∩ (Q v h ⁻¹' s) by
+      ext ω
+      simp only [mem_preimage, mem_iUnion, mem_inter_iff, mem_ofPred_eq]
+      exact ⟨fun hω ↦ ⟨X ω, rfl, hω⟩, fun ⟨v, hω, hv⟩ ↦ hω.symm ▸ hv⟩]
+    exact MeasurableSet.iUnion fun v ↦ (hX v).inter (hQ v h hs)
+  · intro h
+    have hi : Integrable ((D h).indicator (fun _ ↦ (1 : ℝ))) P :=
+      (integrable_const _).indicator₀ (hD h)
+    have hpart (v : V) :
+        Q v h =ᵐ[P] {ω | X ω = v}.indicator (P[(D h).indicator (fun _ ↦ (1 : ℝ)) | m]) := by
+      refine (he v h).trans ?_
+      rw [← Set.indicator_indicator]
+      exact condExp_indicator hi (hX v)
+    filter_upwards [ae_all_iff.mpr hpart] with ω hω
+    exact (hω (X ω)).trans (indicator_of_mem (show ω ∈ {w | X w = X ω} from rfl) _)
+  · filter_upwards [ae_all_iff.mpr hl] with ω hω
+    exact hω (X ω)
 
 end NonlinearVRJP

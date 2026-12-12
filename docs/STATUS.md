@@ -13,23 +13,23 @@ We proved both parts of Theorem 1.2, both limits in Theorem 1.3 and Corollary 1.
 
 The [README](../README.md#verification-status) lists every numbered result in the manuscript, including both appendices.
 
-We checked all 301 project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 2442 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked the finite range, localisation and law of large numbers statements against independently written types. We checked the two proposed Gaussian statements separately. Neither has been registered.
+We checked all 313 project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 2640 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked the finite range, localisation and law of large numbers statements against independently written types. We checked the two proposed Gaussian statements separately. Neither has been registered.
 
 ## Scaling exponent in Theorem 1.2(b)
 
 On 12 December 2026 we applied the approved correction to the exponent in [version 2](../NonlinearVRJP/Frozen/Thm12bV2.lean#L51). We checked that the statement agrees with the approved draft and that the only change from version 1 is the real exponent. We record the justification and outstanding recommendations in [Suggested changes](SUGGESTED_CHANGES.md).
 
-The independent type check and the axiom checks on the theorem and its proof reported only `propext`, `Classical.choice` and `Quot.sound`. We also checked the axiom dependencies of 235 declarations across the project.
+The independent type check and the axiom checks on the theorem and its proof reported only `propext`, `Classical.choice` and `Quot.sound`. We also checked the axiom dependencies of 418 distinct declarations across the project.
 
 ## Conditional jump law
 
-In [Lemma B.6](../NonlinearVRJP/Construction/RaceMinimum.lean#L81) we prove the joint law of the minimum, its minimiser and all remaining residuals for arbitrary Borel sets. In [Proposition 2.1](../NonlinearVRJP/Construction/PositionLaw.lean#L30) we verify the initial position, càdlàg paths, nearest-neighbour jumps and the occupation formula under the boundedness hypotheses of Theorem 1.2. We also prove that the jump times increase strictly.
+In [Lemma B.6](../NonlinearVRJP/Construction/RaceMinimum.lean#L81) we prove the joint law of the minimum, its minimiser and all remaining residuals for arbitrary Borel sets. For [Proposition 2.1](../paper/main.tex#L271) we verify the [sample path properties](../NonlinearVRJP/Construction/BeforeExplosion.lean#L198) and the occupation formula before explosion. We assume positive initial times and positive locally bounded Borel reinforcement. We may extend the weight by one at zero, since every local time stays strictly positive.
 
-For each jump number we condition on all observed jump times, positions, local times and traversal counts. In [ResidualSurvival.lean](../NonlinearVRJP/Construction/ResidualSurvival.lean#L132) we prove the product exponential law for every finite family of active residual clocks. In [NextJump.lean](../NonlinearVRJP/Construction/NextJump.lean#L46) we prove the conditional distribution of the next holding time and destination.
+For each jump number we condition on the observed jump times, positions, local times and traversal counts. We prove the [product exponential law for the residual clocks](../NonlinearVRJP/Construction/ResidualSurvival.lean#L147) and the [law of the next holding time and destination](../NonlinearVRJP/Construction/NextJump.lean#L48).
 
-For every fixed $t\ge0$, we prove the two [transition estimates](PLAN.md#conditional-transition-rates-at-a-fixed-time) of lines 99–106 on [all events observable by time $t$](../NonlinearVRJP/Construction/ObservedLimit.lean#L82). In [ConditionalTransition.lean](../NonlinearVRJP/Construction/ConditionalTransition.lean#L71) we choose measurable versions of the conditional probabilities and prove both almost sure right limits. Here we require the position history to be measurable, which we prove on a [complete probability space](../NonlinearVRJP/Construction/ConditionalTransition.lean#L53). The integral estimates hold also for clocks measurable only up to null sets.
+At each fixed $t\ge0$, we observe the path up to $t$ with an additional state at and after explosion. We prove [measurability of the history](../NonlinearVRJP/Construction/LiveObservation.lean#L170) on the completed probability space. We bound the rates within distance two of the current vertex. We prove the conditional limits for [one specified jump](../NonlinearVRJP/Construction/LiveTransition.lean#L55) and for [two or more jumps](../NonlinearVRJP/Construction/LiveTransition.lean#L90) as $h\downarrow0$ through all positive reals.
 
-We assume bounded degrees, initial local times bounded above and bounded away from zero, and positive nondecreasing reinforcement. We do not require reciprocal integrability for these estimates. The broader formulation of Section 2 for locally bounded Borel reinforcement before explosion remains open.
+In [Proposition 2.2](../NonlinearVRJP/Localisation/RecordNonExplosion.lean#L153) we prove the full boundary sum criterion, including the case $\ell_*=0$. We only require measurability and local boundedness on the open positive half-line. See the [proof by summation over first visits](PLAN.md#non-explosion).
 
 ## Verification of finite range
 
@@ -62,9 +62,11 @@ For every positive integer `n`, `nullMeasurableSet_rescaled_localTime_deviation`
 
 ## Localisation and fluctuations
 
-We proved non-explosion under the assumptions of Theorem 1.2. Using finite range, we proved that the vertices of infinite local time form a finite nonempty set and that a vertex is visited infinitely often exactly when it or a neighbour belongs to this set. Across any partition of this set into two nonempty parts, some pair has distance at most two. See [`ae_finite_nonempty_infinite_localTime`](../NonlinearVRJP/Localisation/InfiniteSet.lean).
+Using finite range, we proved that the vertices of infinite local time form a finite nonempty set and that a vertex is visited infinitely often exactly when it or a neighbour belongs to this set. Across any partition of this set into two nonempty parts, some pair has distance at most two. See [`ae_finite_nonempty_infinite_localTime`](../NonlinearVRJP/Localisation/InfiniteSet.lean).
 
 For Proposition 5.9 we proved an eventual lower bound on the ratio of the local time at a vertex of infinite local time to the sum at its neighbours. We work simultaneously at all vertices, both at jump times and for all sufficiently large real times. Our proof compares the integrated rates on incoming and outgoing edges and sums the increments until the local time at the vertex doubles.
+
+For the two claims in the proof of Proposition 5.9, we verify the [times and levels](../NonlinearVRJP/Localisation/RatioClaims.lean#L84) directly. We prove the [two assertions](../NonlinearVRJP/Localisation/RatioClaims.lean#L134) as consequences of Theorem 5.8. We first prove Proposition 5.9 by a separate argument using the clocks. Neither claim is used to prove Theorem 5.8.
 
 | Statement | Checked declarations |
 | --- | --- |

@@ -38,34 +38,54 @@ theorem ae_regular_map_clocks (hχ : ∀ d j, AEMeasurable (χ d j) P)
 
 variable [G.LocallyFinite] [MeasurableSpace V] [MeasurableSingletonClass V]
   (hG : ∀ v, (G.neighborSet v).Nonempty) (ρ : V) {c : ℝ} {w : ℝ → ℝ} {ℓ : V → ℝ}
-  (hw : ∀ t, c ≤ t → 0 < w t) (hm : MonotoneOn w (Ici c)) (hc : ∀ v, c ≤ ℓ v)
+  (hw : ∀ t, c ≤ t → 0 < w t) (hm : MonotoneOn w (Ici c))
+  (hwm : Measurable (fun t ↦ w (max c t))) (hc : ∀ v, c ≤ ℓ v)
   (hχ : ∀ d j, AEMeasurable (χ d j) P) (hnn : ∀ᵐ ω ∂P, ∀ d j, 0 ≤ χ d j ω) (n : ℕ)
 
-include hw hm hc hχ hnn
+include hw hc hχ hnn
 
+include hwm in
 /-- Joint measurability of the observations up to jump n, up to a null set. -/
-theorem aemeasurable_jumpHistory :
+theorem aemeasurable_jumpHistory_of_measurable :
     AEMeasurable (fun ω ↦ jumpHistory hG w ℓ ρ (fun d j ↦ χ d j ω) n) P := by
   have : Countable G.Dart := Dart.toProd_injective.countable
   refine AEMeasurable.of_eval fun k ↦ ?_
-  obtain ⟨ht, hp, hl, _, hj⟩ := aemeasurable_skeleton hG ρ hw hm hc hχ hnn k.val
+  obtain ⟨ht, hp, hl, _, hj⟩ := aemeasurable_skeleton_of_measurable hG ρ hw hwm hc hχ hnn k.val
   exact ht.prodMk (hp.prodMk ((AEMeasurable.of_eval hl).prodMk (AEMeasurable.of_eval hj)))
 
+include hm in
+/-- Measurability of the history for nondecreasing reinforcement. -/
+theorem aemeasurable_jumpHistory :
+    AEMeasurable (fun ω ↦ jumpHistory hG w ℓ ρ (fun d j ↦ χ d j ω) n) P :=
+  aemeasurable_jumpHistory_of_measurable
+    hG ρ hw (measurable_weight_max_of_monotoneOn hm) hc hχ hnn n
+
+include hwm in
 /-- Any history event intersected with finitely many survival conditions
 on the active clocks belongs to the completion. -/
-theorem nullMeasurableSet_history
+theorem nullMeasurableSet_history_of_measurable
     {A : Set (Fin (n + 1) → ℝ × V × (V → ℝ) × (G.Dart → ℕ))} (hA : MeasurableSet A)
     (I : Finset G.Dart) (a : G.Dart → ℝ) :
     NullMeasurableSet {ω | jumpHistory hG w ℓ ρ (fun d j ↦ χ d j ω) n ∈ A ∧
       ∀ d ∈ I, a d < (skeleton hG w ℓ ρ (fun e j ↦ χ e j ω) n).residual d} P := by
   have : Countable G.Dart := Dart.toProd_injective.countable
-  have h := (aemeasurable_jumpHistory hG ρ hw hm hc hχ hnn n).nullMeasurableSet_preimage hA
-  have hr := (aemeasurable_skeleton hG ρ hw hm hc hχ hnn n).2.2.2.1
+  have h := (aemeasurable_jumpHistory_of_measurable hG ρ hw hwm hc hχ hnn n).nullMeasurableSet_preimage hA
+  have hr := (aemeasurable_skeleton_of_measurable hG ρ hw hwm hc hχ hnn n).2.2.2.1
   have hs : NullMeasurableSet {ω | ∀ d ∈ I, a d <
       (skeleton hG w ℓ ρ (fun e j ↦ χ e j ω) n).residual d} P := by
     simp only [ofPred_forall]
     exact NullMeasurableSet.iInter fun d ↦ NullMeasurableSet.iInter fun _ ↦
       nullMeasurableSet_lt aemeasurable_const (hr d)
   exact h.inter hs
+
+include hm in
+/-- Measurability of history and residual events for nondecreasing reinforcement. -/
+theorem nullMeasurableSet_history
+    {A : Set (Fin (n + 1) → ℝ × V × (V → ℝ) × (G.Dart → ℕ))} (hA : MeasurableSet A)
+    (I : Finset G.Dart) (a : G.Dart → ℝ) :
+    NullMeasurableSet {ω | jumpHistory hG w ℓ ρ (fun d j ↦ χ d j ω) n ∈ A ∧
+      ∀ d ∈ I, a d < (skeleton hG w ℓ ρ (fun e j ↦ χ e j ω) n).residual d} P :=
+  nullMeasurableSet_history_of_measurable
+    hG ρ hw (measurable_weight_max_of_monotoneOn hm) hc hχ hnn n hA I a
 
 end NonlinearVRJP

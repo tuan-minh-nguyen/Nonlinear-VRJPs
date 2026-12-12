@@ -16,8 +16,8 @@ Status codes:
 | --- | --- | --- | --- |
 | Construction (Section 2) | 225–266 | | definitions frozen, basic lemmas and measurability `P` |
 | Lemma B.6, residual clocks | 2517–2539 | independent exponential clocks | Proved for all Borel sets |
-| Prop 2.1, conditional transition law | 271–311 | B.6, translation of one active clock | Proved at jump times and deterministic times under the assumptions of Theorem 1.2. |
-| Prop 2.2, non-explosion | 316–372 | first clocks along directed trails | `P` under the assumptions of Theorem 1.2 |
+| Prop 2.1, conditional transition law | 271–311 | B.6, translation of one active clock | Proved at jump times and at fixed times before explosion. |
+| Prop 2.2, non-explosion | 316–372 | first visits to outer boundaries, jump compensation | Proved under the boundary sum criterion |
 | Lemma B.3, law of `S_∞` (exponential arrival times) | 2395–2429 | | `P` |
 | Prop 3.2, stay in `ℬ_1(v)` with probability `≥ p(M)` given `𝒢_v` | 393–468 | independent edge clocks | `P` at jump times |
 | Prop 3.3 analytic step (Dini-derivative Gronwall) | 516–531 | | `P` (`le_exp_neg_mul_of_liminf_slope`) |
@@ -33,19 +33,37 @@ In [ResidualSurvival.lean](../NonlinearVRJP/Construction/ResidualSurvival.lean) 
 
 ### Conditional transition rates at a fixed time
 
-Fix $t\ge 0$ and let $A$ be an event in $\mathcal F_t=\sigma(X_s:0\le s\le t)$. We partition $A$ according to the last jump number $n$ at time $t$. On $\{\tau_n\le t<\tau_{n+1}\}$, we can express membership in $A$ in terms of the [history through jump $n$](../NonlinearVRJP/Construction/ObservedHistory.lean#L74). We integrate the [survival probability](../NonlinearVRJP/Construction/SurvivalLaw.lean#L83) up to $t$ and, after the next jump, the [survival probability](../NonlinearVRJP/Construction/SecondInterval.lean#L65) up to $t+h$.
+Fix $t\ge 0$ and let $A$ be observable by time $t$. We take an extra state at and after explosion. On $\{X_t=v\}$ we [partition the event](../NonlinearVRJP/Construction/LiveObservation.lean#L125) according to the index of the last jump before or at $t$. We integrate the [survival probability](../NonlinearVRJP/Construction/SurvivalLaw.lean#L85) up to $t$ and, after the next jump, the [survival probability](../NonlinearVRJP/Construction/SecondInterval.lean#L78) up to $t+h$.
 
-Let $d$ bound the degrees and $I$ bound the initial local times from above. For $0\le h\le 1$, we bound the total jump rate up to $t+h$ by $M=d w(I+t+1)$. Fix $v$ and a neighbour $j$. Write $D_h$ for the event that $X_t=v$ and exactly one jump occurs in $(t,t+h]$, from $v$ to $j$. Write $B_h$ for the event of at least two jumps in this interval. With $W=\mathbf1_{\{X_t=v\}}w(L(j,t))$, we prove the [first estimate](../NonlinearVRJP/Construction/ObservedLimit.lean#L51) and the [second estimate](../NonlinearVRJP/Construction/TransitionRate.lean#L136) below.
+Let $d$ bound the degrees. For $0\le h\le 1$ we bound the first two total jump rates by
 
-```math
+$$
+M_v=d\max_{u\in\mathcal B_2(v)}\sup_{\ell_u\le s\le\ell_u+t+1}w(s).
+$$
+
+Fix $j\sim v$. Write $D_h$ for the event that $X_t=v$ and exactly one jump occurs in $(t,t+h]$, from $v$ to $j$. Write $B_h$ for the event of at least two jumps in this interval. With $W=\mathbf1_{\{X_t=v\}}w(L(j,t))$, we prove the [first estimate](../NonlinearVRJP/Construction/LiveRate.lean#L75) and the [second estimate](../NonlinearVRJP/Construction/LiveRate.lean#L100) below.
+
+$$
 \begin{aligned}
-h(1-2Mh)\int_A W\,\mathrm d\mathbb P
+h(1-2M_vh)\int_A W\,\mathrm d\mathbb P
 &\le \mathbb P(D_h\cap A)\le h\int_A W\,\mathrm d\mathbb P,\\
-\mathbb P(B_h\cap A)&\le 2M^2 h^2\mathbb P(A).
+\mathbb P(B_h\cap A\cap\{X_t=v\})&\le 2M_v^2 h^2\mathbb P(A).
 \end{aligned}
-```
+$$
 
-We recover the [local times](../NonlinearVRJP/Construction/ObservedWeight.lean) from rational observations of the position. Using the estimates for every $A$, we choose [versions of the conditional probabilities](../NonlinearVRJP/Construction/ConditionalTransition.lean) satisfying the bounds simultaneously for all $0<h\le1$ outside a single null set for each fixed $t,v,j$. Dividing by $h$ and taking the right limit, we obtain $W$ and $0$, respectively.
+We recover the [local times](../NonlinearVRJP/Construction/LiveWeight.lean#L46) from rational observations. On the completed space we choose [versions of the conditional probabilities](../NonlinearVRJP/Construction/LiveTransition.lean#L55) and combine the estimates over the countable vertex set. Dividing by $h$ and taking the right limit, we obtain $W$ and $0$, respectively.
+
+### Non-explosion
+
+For [Proposition 2.2](../paper/main.tex#L316), let $b_k$ be the [maximum](../NonlinearVRJP/Localisation/RecordBoundary.lean#L55) of $w(\ell_v)$ over all vertices at distance $k+1$ from $\rho$. Write $T_k$ for the first visit to this set, with $T_k=\infty$ if the process never visits it. For each $T>0$ we bound the expected sum
+
+$$
+\mathbb E\left[\sum_{k\ge0}\frac{\mathbf 1_{\{T_k\le T\}}}{b_k}\right]\le dT.
+$$
+
+We sum over jump numbers. On a first visit to a new boundary, the rate towards the new vertex is still its initial weight. By [compensation on a fixed edge](../NonlinearVRJP/Localisation/RecordEdge.lean#L60), we bound its expected contribution by the expected length of the holding interval before $T$. Summing over the neighbours and then over the holding intervals, we prove [almost sure summability](../NonlinearVRJP/Localisation/RecordNonExplosion.lean#L47).
+
+On a path with bounded jump times, we exclude finite range by summing the independent exponential clocks on each edge. Every path of infinite range must visit all boundaries. By the [divergence assumption](../NonlinearVRJP/Localisation/RecordPath.lean#L136), the sum is then infinite for every integer $T$ above the explosion time. Taking the countable union over $T$, we prove [non-explosion](../NonlinearVRJP/Localisation/RecordNonExplosion.lean#L153).
 
 ### Counting first visits
 
