@@ -1,14 +1,17 @@
 module
 
+public import NonlinearVRJP.Localisation.ContinuousConfinement
 public import NonlinearVRJP.Localisation.RecordNonExplosion
 public import NonlinearVRJP.Construction.LiveTransition
 public import NonlinearVRJP.Construction.LiveObservation
 public import NonlinearVRJP.Construction.BeforeExplosion
 public import NonlinearVRJP.Localisation.RatioClaims
+public import NonlinearVRJP.Localisation.RatioRecursion
 public import NonlinearVRJP.Localisation.CutLocalTime
 public import NonlinearVRJP.Provider.GeometricRange
 public import NonlinearVRJP.Poisson.PoissonIntegral
 public import NonlinearVRJP.Analysis.QuantitativeAveraging
+public import NonlinearVRJP.Analysis.QuantitativeLLN
 public import NonlinearVRJP.Appendix.BlockExponential
 public import NonlinearVRJP.Appendix.Chernoff
 public import NonlinearVRJP.Appendix.Stieltjes

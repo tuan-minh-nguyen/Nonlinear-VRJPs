@@ -5,10 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib.Probability.Martingale.Basic
-public import Mathlib.Topology.Instances.NNReal.Lemmas
-public import Mathlib.Topology.Order.Cadlag
 import Mathlib.Probability.Martingale.OptionalSampling
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-!
 # Sampling at bounded stopping times
@@ -16,7 +13,7 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 For Proposition 4.1 (`paper/main.tex`, lines 612–658) we round a stopping
 time up to the next point on a uniform grid and truncate at a fixed horizon.
 We apply Mathlib's optional sampling theorem for countable ranges. We then
-pass to the original stopping time by right continuity and dominated convergence.
+pass to the original stopping time by right continuity and uniform integrability.
 -/
 
 public section
@@ -117,39 +114,41 @@ theorem measurable_stopped_cadlag (hm : Martingale M ℱ P)
     simp only [mem_inter_iff, mem_preimage, mem_ofPred_eq, WithTop.coe_le_coe]
     exact and_congr_left fun h ↦ by rw [min_eq_left h]
 
-/-- The value of a càdlàg martingale at a bounded stopping time
-is the conditional expectation of its value at the horizon T.
-We assume an almost sure uniform bound up to T. -/
-theorem stopped_ae_eq_condExp (hm : Martingale M ℱ P)
+/-- We identify the value at a bounded stopping time with the conditional
+expectation at the terminal time. The conditional expectations along
+the grids are uniformly integrable, so we can pass to the limit in L¹. -/
+theorem stopped_ae_eq_condExp_of_cadlag (hm : Martingale M ℱ P)
     (hp : ∀ᵐ ω ∂P, IsCadlag (fun t ↦ M t ω))
-    (hb : ∃ K : ℝ, ∀ᵐ ω ∂P, ∀ t ≤ T, |M t ω| ≤ K)
     (hS : IsStoppingTime ℱ (fun ω ↦ (S ω : WithTop ℝ≥0))) (hu : ∀ ω, S ω ≤ T) :
     (fun ω ↦ M (S ω) ω) =ᵐ[P] P[M T | hS.measurableSpace] := by
-  obtain ⟨K, hK⟩ := hb
-  have hme := (measurable_stopped_cadlag hm hp hS hu).stronglyMeasurable
-  have hi : Integrable (fun ω ↦ M (S ω) ω) P := by
-    refine Integrable.of_bound (hme.mono hS.measurableSpace_le).aestronglyMeasurable K ?_
-    exact hK.mono fun ω h ↦ by rw [Real.norm_eq_abs]; exact h _ (hu ω)
-  refine ae_eq_condExp_of_forall_setIntegral_eq hS.measurableSpace_le (hm.integrable T)
-    (fun _ _ _ ↦ hi.integrableOn) ?_ hme.aestronglyMeasurable
-  intro A hA _
-  let f := fun n ω ↦ M (nextPoint T n (S ω)) ω
-  have he (n : ℕ) : (∫ ω in A, f n ω ∂P) = ∫ ω in A, M T ω ∂P := by
-    have hle := hS.measurableSpace_mono (nextPoint_stopping hS T n)
-      (fun ω ↦ WithTop.coe_le_coe.mpr (le_nextPoint n (hu ω)))
-    exact (integral_congr_ae (ae_restrict_of_ae (nextPoint_condExp hm hS T n))).trans
-      (setIntegral_condExp (nextPoint_stopping hS T n).measurableSpace_le (hm.integrable T)
-        (hle A hA))
-  have ht : Tendsto (fun n ↦ ∫ ω in A, f n ω ∂P) atTop (𝓝 (∫ ω in A, M (S ω) ω ∂P)) := by
-    refine tendsto_integral_of_dominated_convergence (fun _ ↦ K) ?_ (integrable_const _) ?_ ?_
-    · exact fun n ↦
-        (integrable_condExp.congr (nextPoint_condExp hm hS T n).symm).integrableOn.aestronglyMeasurable
-    · intro n
-      filter_upwards [ae_restrict_of_ae hK] with ω hω
-      rw [Real.norm_eq_abs]
-      exact hω _ (nextPoint_le n (S ω))
-    · filter_upwards [ae_restrict_of_ae hp] with ω hω
-      exact Tendsto.comp (continuousWithinAt_Ioi_iff_Ici.mp (hω.1 (S ω))) (tendsto_nextPoint (hu ω))
-  exact tendsto_nhds_unique ht (tendsto_const_nhds.congr fun n ↦ (he n).symm)
+  let f := fun n ↦ P[M T | (nextPoint_stopping hS T n).measurableSpace]
+  let g := fun ω ↦ M (S ω) ω
+  have hui : UniformIntegrable f 1 P :=
+    (hm.integrable T).uniformIntegrable_condExp
+      (fun n ↦ (nextPoint_stopping hS T n).measurableSpace_le)
+  have ht : ∀ᵐ ω ∂P, Tendsto (fun n ↦ f n ω) atTop (𝓝 (g ω)) := by
+    filter_upwards [hp, ae_all_iff.mpr (nextPoint_condExp hm hS T)] with ω hω he
+    exact (Tendsto.comp (continuousWithinAt_Ioi_iff_Ici.mp (hω.1 (S ω)))
+      (tendsto_nextPoint (hu ω))).congr he
+  have hgi := hui.memLp_of_ae_tendsto ht
+  have hL := tendsto_Lp_finite_of_tendstoInMeasure le_rfl ENNReal.one_ne_top
+    hui.aestronglyMeasurable hgi hui.unifIntegrable
+    (tendstoInMeasure_of_tendsto_ae hui.aestronglyMeasurable ht)
+  have hg : P[g | hS.measurableSpace] = g := condExp_of_stronglyMeasurable
+    hS.measurableSpace_le (measurable_stopped_cadlag hm hp hS hu).stronglyMeasurable
+    (hgi.integrable le_rfl)
+  symm
+  rw [← sub_ae_eq_zero, ← eLpNorm_eq_zero_iff (one_ne_zero : (1 : ENNReal) ≠ 0)]
+  refine le_antisymm (le_of_tendsto_of_tendsto tendsto_const_nhds hL ?_) zero_le
+  refine Eventually.of_forall fun n ↦ ?_
+  have hle := hS.measurableSpace_mono (nextPoint_stopping hS T n)
+    (fun ω ↦ WithTop.coe_le_coe.mpr (le_nextPoint n (hu ω)))
+  have he : P[f n | hS.measurableSpace] =ᵐ[P] P[M T | hS.measurableSpace] :=
+    condExp_condExp_of_le hle (nextPoint_stopping hS T n).measurableSpace_le
+  have he' : P[f n - g | hS.measurableSpace] =ᵐ[P] P[M T | hS.measurableSpace] - g := by
+    refine (condExp_sub integrable_condExp (hgi.integrable le_rfl) _).trans ?_
+    rw [hg]
+    exact he.sub EventuallyEq.rfl
+  exact (eLpNorm_congr_ae he').symm.le.trans (eLpNorm_condExp_le_eLpNorm _ le_rfl)
 
 end NonlinearVRJP

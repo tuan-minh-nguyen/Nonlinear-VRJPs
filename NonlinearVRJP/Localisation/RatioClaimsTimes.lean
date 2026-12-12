@@ -100,7 +100,8 @@ theorem T_succ (n : ℕ) :
     gcongr
     exact le_add_of_nonneg_right zero_le_one
 
-private theorem hitting_time_mem {s : Set ℝ} (hc : IsClosed s) (hne : s.Nonempty)
+/-- For a nonempty closed set of nonnegative times, we attain the first time. -/
+theorem hitting_time_mem {s : Set ℝ} (hc : IsClosed s) (hne : s.Nonempty)
     (hs : ∀ t ∈ s, 0 ≤ t) :
     sInf (ENNReal.ofReal '' s) ≠ ⊤ ∧ (sInf (ENNReal.ofReal '' s)).toReal ∈ s := by
   have hb : BddBelow s := ⟨0, fun t ht ↦ hs t ht⟩

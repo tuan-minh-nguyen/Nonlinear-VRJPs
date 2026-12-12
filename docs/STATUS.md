@@ -13,13 +13,13 @@ We proved both parts of Theorem 1.2, both limits in Theorem 1.3 and Corollary 1.
 
 The [README](../README.md#verification-status) lists every numbered result in the manuscript, including both appendices.
 
-We checked all 313 project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 2640 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked the finite range, localisation and law of large numbers statements against independently written types. We checked the two proposed Gaussian statements separately. Neither has been registered.
+We checked all 320 project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 2695 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked the finite range, localisation and law of large numbers statements against independently written types. We checked the two proposed Gaussian statements separately. Neither has been registered.
 
 ## Scaling exponent in Theorem 1.2(b)
 
 On 12 December 2026 we applied the approved correction to the exponent in [version 2](../NonlinearVRJP/Frozen/Thm12bV2.lean#L51). We checked that the statement agrees with the approved draft and that the only change from version 1 is the real exponent. We record the justification and outstanding recommendations in [Suggested changes](SUGGESTED_CHANGES.md).
 
-The independent type check and the axiom checks on the theorem and its proof reported only `propext`, `Classical.choice` and `Quot.sound`. We also checked the axiom dependencies of 418 distinct declarations across the project.
+The independent type check and the axiom checks on the theorem and its proof reported only `propext`, `Classical.choice` and `Quot.sound`. We also checked the axiom dependencies of 449 distinct declarations across the project.
 
 ## Conditional jump law
 
@@ -35,7 +35,7 @@ In [Proposition 2.2](../NonlinearVRJP/Localisation/RecordNonExplosion.lean#L153)
 
 We checked the approved statement against lines 95–116, 125–129 and 136–139, using conventions D1–D4. Its SHA-256 digest from `theorem` to just before the proof assignment is `9d35120087818254e3567680e86e6c9501f6348bcb2e62af09c8957fa2292a76`. The original file digest is recorded in [the manifest](../frozen/manifest.json). We derive countability of the graph from connectedness and local finiteness. We require neither differentiability nor either scaling condition in part (b). The proof of `Provider.finite_range_ae` depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
-For Proposition 3.2, `exists_conditional_confinement` proves a uniform positive lower bound on the conditional probability of staying within distance one of the starting vertex at every jump. With measurable clocks the conditioning σ-algebra is precisely that of line 395. For clocks measurable up to null sets, we take its intersection with the ambient σ-algebra. We also proved the corresponding estimate on first entry at a neighbour. Counting first visits by distance, we prove the [geometric bound in Theorem 3.1](../NonlinearVRJP/Provider/GeometricRange.lean#L232) and deduce finite range. Separately, we prove the [conditional tail in Proposition 3.3](../NonlinearVRJP/Localisation/CutLocalTime.lean#L74) and strict positivity of the denominator.
+For [Proposition 3.2](../NonlinearVRJP/Localisation/ContinuousConfinement.lean#L84) we prove a uniform positive lower bound on the conditional probability of staying within distance one of the starting vertex at every real time $t\ge0$. On each confined path with regular clocks, we prove that the [jump times diverge](../NonlinearVRJP/Localisation/ContinuousConfinement.lean#L62). For measurable clocks we identify the [conditioning σ-algebra](../NonlinearVRJP/Localisation/ContinuousConfinement.lean#L73) of line 395. For clocks measurable up to null sets, we take its intersection with the ambient σ-algebra. We also proved the corresponding estimate on first entry at a neighbour. Counting first visits by distance, we prove the [geometric bound in Theorem 3.1](../NonlinearVRJP/Provider/GeometricRange.lean#L232) and deduce finite range. Separately, we prove the [conditional tail in Proposition 3.3](../NonlinearVRJP/Localisation/CutLocalTime.lean#L74) and strict positivity of the denominator.
 
 ## Verification of the law of large numbers
 
@@ -66,7 +66,7 @@ Using finite range, we proved that the vertices of infinite local time form a fi
 
 For Proposition 5.9 we proved an eventual lower bound on the ratio of the local time at a vertex of infinite local time to the sum at its neighbours. We work simultaneously at all vertices, both at jump times and for all sufficiently large real times. Our proof compares the integrated rates on incoming and outgoing edges and sums the increments until the local time at the vertex doubles.
 
-For the two claims in the proof of Proposition 5.9, we verify the [times and levels](../NonlinearVRJP/Localisation/RatioClaims.lean#L84) directly. We prove the [two assertions](../NonlinearVRJP/Localisation/RatioClaims.lean#L134) as consequences of Theorem 5.8. We first prove Proposition 5.9 by a separate argument using the clocks. Neither claim is used to prove Theorem 5.8.
+For the two claims in the proof of Proposition 5.9, we verify the [times and levels](../NonlinearVRJP/Localisation/RatioClaims.lean#L84) directly. We prove the [two assertions](../NonlinearVRJP/Localisation/RatioClaims.lean#L134) as consequences of Theorem 5.8. We first prove Proposition 5.9 by a separate argument using the clocks. We do not invoke either claim in the proof of Theorem 5.8. Separately we [deduce Claim 2 from Claim 1](../NonlinearVRJP/Localisation/RatioRecursion.lean#L179) by the Borel–Cantelli lemma and induction. Using Lemma B.4 we [exclude the exceptional event from Claim 2](../NonlinearVRJP/Localisation/RatioRecursion.lean#L266) without any uniqueness hypothesis.
 
 | Statement | Checked declarations |
 | --- | --- |
@@ -90,7 +90,7 @@ For the two claims in the proof of Proposition 5.9, we verify the [times and lev
 | Lemma 5.10(d) | `exists_cluster_rate_bounds` |
 | Proposition 5.11 | `exists_localTime_ratio_of_finite_range`, `ae_cluster_comparison_and_linear_growth` |
 | Theorem 1.2(b), restriction to finite balls | `skeleton_induce`, `totalLocalTime_induce`, `ae_star_or_ball_pair` |
-| Proposition 4.1, special case | `integral_stopped_moments`, `ZeroDriftConditions.exists_observation_error`, `ZeroDriftConditions.ae_not_mem` |
+| Proposition 4.1, zero drift and continuous predictable quadratic variation | `ZeroDriftConditions.measure_tendsto_zero`, `integral_stopped_moments`, `ZeroDriftConditions.exists_observation_error`, `ZeroDriftConditions.ae_not_mem` |
 | Propositions 5.5 and 5.7 | `ae_liminf_min_weight_div_sum_eq_zero`, `measure_separated_pair_eq_zero` |
 | Theorem 5.8 | `ae_unique_or_pair`, `ae_no_pair`, `ae_unique_on_finite_graph` |
 | Theorem 1.2(b) | `clock_law_completion`, `ae_star_of_reinforcement`, `exists_unique_vertex_totalLocalTime_eq_top_ae` |
@@ -99,15 +99,17 @@ For Lemma 5.10(b)–(d), we take a deterministic upper bound on the number of ve
 
 In Propositions 5.1 and 5.2 we work with the explicit Poisson solution. We have verified [its equality to the semigroup integral](../NonlinearVRJP/Poisson/PoissonIntegral.lean#L78) and proved Proposition 4.2 for all finite irreducible chains. In [Proposition 5.1(a)](../NonlinearVRJP/Poisson/Martingale.lean#L96) we prove the two martingale identities and identify the predictable quadratic variation in the completed right-continuous filtration of the position. We also prove the drift formula and the pathwise decomposition.
 
-For Propositions 5.5 and 5.7 we verify the [hypotheses of Proposition 4.1](../NonlinearVRJP/Poisson/ZeroDrift.lean#L41) with $\Psi=0$ and [convergence on each pair event](../NonlinearVRJP/Poisson/PairConditions.lean#L85). The same deterministic time change works at both distances. We prove the estimates at distance two on the original process.
+For Propositions 5.5 and 5.7 we verify the [hypotheses of Proposition 4.1](../NonlinearVRJP/Poisson/ZeroDrift.lean#L37) with $\Psi=0$ and [convergence on each pair event](../NonlinearVRJP/Poisson/PairConditions.lean#L84). The same deterministic time change works at both distances. We prove the estimates at distance two on the original process.
 
-We prove [non-convergence](../NonlinearVRJP/Nonconvergence/Exclusion.lean#L31) using bounded stopping times and a second moment estimate. We verify the additional bounds on jumps and on compact intervals for the processes in both applications. Thus we exclude both pair events. We prove [uniqueness on finite graphs](../NonlinearVRJP/Localisation/Nonconvergence.lean#L118) and [localisation on graphs of bounded degree](../NonlinearVRJP/Localisation/Nonconvergence.lean#L126) on arbitrary probability spaces. The full theorem of [Raimond and Tarrès cited in Proposition 4.1](../paper/main.tex#L612) remains open in Lean.
+We prove [non-convergence](../NonlinearVRJP/Nonconvergence/Exclusion.lean#L30) using bounded stopping times and a second moment estimate. For a locally square-integrable martingale we [localise](../NonlinearVRJP/Nonconvergence/Localization.lean#L30) both the martingale and its compensated square. We [bound the jump at each stopping time](../NonlinearVRJP/Nonconvergence/StoppedJump.lean#L147) using condition (v) on $\Gamma$. We allow a random $\mathcal F_0$-measurable initial value. For the two applications in Section 5 we verify continuity of the predictable quadratic variation and exclude both pair events. We prove [uniqueness on finite graphs](../NonlinearVRJP/Localisation/Nonconvergence.lean#L118) and [localisation on graphs of bounded degree](../NonlinearVRJP/Localisation/Nonconvergence.lean#L126) on arbitrary probability spaces. In [Proposition 4.1](../paper/main.tex#L612) we leave open the cases of nonzero drift and discontinuous predictable quadratic variation. See [the note on adaptedness](SUGGESTED_CHANGES.md#adaptedness-in-proposition-41).
 
 ## Theorem 1.3 and Corollary 1.4
 
 | Manuscript | Verified assertion | Lean proof |
 | --- | --- | --- |
 | [Lines 2196–2198](../paper/main.tex#L2196) | Unit current equation and uniqueness of the potential difference | [Resistance](../NonlinearVRJP/Analysis/Resistance.lean#L62) |
+| [Lines 2238–2239](../paper/main.tex#L2238) | Second moment of the supremum of the error in the integral equation | [Indicator of a single vertex](../NonlinearVRJP/Analysis/QuantitativeAveraging.lean#L79) |
+| [Lines 2240–2241](../paper/main.tex#L2240) | Second moment of the largest deviation from the ODE, uniformly over vertices and time | [Grönwall estimate](../NonlinearVRJP/Analysis/QuantitativeLLN.lean#L84) |
 | [Lines 2251–2264](../paper/main.tex#L2251) | Exact decomposition and uniform martingale approximation for power reinforcement | [Identity](../NonlinearVRJP/Analysis/PowerOccupation.lean#L85) · [Bound](../NonlinearVRJP/Analysis/PowerApproximation.lean#L66) |
 | [Lines 2266–2288](../paper/main.tex#L2266) | Predictable covariations, convergence to the resistance integral and vanishing jumps | [Normalised martingales](../NonlinearVRJP/Analysis/FluctuationBracket.lean#L117) |
 | [Lines 2289–2292](../paper/main.tex#L2289) | Joint Gaussian limit at arbitrary finite collections of times and tightness of the transformed paths | [Characteristic functions](../NonlinearVRJP/Limit/Characteristic.lean#L225) · [Finite-dimensional laws](../NonlinearVRJP/Limit/LocalTime.lean#L46) · [Tightness and identification](../NonlinearVRJP/Limit/Transformed.lean#L69) |
@@ -118,13 +120,14 @@ We prove [non-convergence](../NonlinearVRJP/Nonconvergence/Exclusion.lean#L31) u
 
 We index the positive scales by $n+1$ and allow arbitrary dependence of the clock arrays across scales. We construct the martingales on the completion and [transfer convergence in law](../NonlinearVRJP/Limit/Completion.lean#L28) to the original probability space. No completeness assumption occurs in the combined proof. We construct a probability measure on continuous paths for each horizon $T>0$. We prove the Gaussian process property, zero means, simultaneous pinning and the covariance in [line 160](../paper/main.tex#L160). The convergence in the uniform topology holds for versions which agree with the formulas of the paper almost surely at all times simultaneously.
 
-For Corollary 1.4 we construct the pinned vector, prove the density in [line 171](../paper/main.tex#L171) and verify the limit for every field with this density. We require neither a Gaussian law nor the covariance as a separate hypothesis. The quantitative estimate in [Lemma 6.1](../paper/main.tex#L2205) and the second moment rate in [line 2241](../paper/main.tex#L2241) remain open. See [the proof outline](PLAN.md#fluctuations-on-a-finite-graph) and [the statements for review](SUGGESTED_CHANGES.md#statements-for-review).
+For Corollary 1.4 we construct the pinned vector, prove the density in [line 171](../paper/main.tex#L171) and verify the limit for every field with this density. We require neither a Gaussian law nor the covariance as a separate hypothesis. We proved the quantitative estimate in [Lemma 6.1](../paper/main.tex#L2205) and both second moment bounds in [lines 2239–2241](../paper/main.tex#L2239) for every real scale $n\ge1$. See [the proof outline](PLAN.md#fluctuations-on-a-finite-graph) and [the statements for review](SUGGESTED_CHANGES.md#statements-for-review).
 
 ## Proved (sorry-free, standard axioms only)
 
 | Paper | Lean declaration | File |
 | --- | --- | --- |
 | Theorem 3.1 | Provider.prob_position_outwardBoundary_le_geometric | [Hitting probabilities](../NonlinearVRJP/Provider/GeometricRange.lean#L232) |
+| Proposition 3.2 | exists_conditional_confinement_position | [Continuous time](../NonlinearVRJP/Localisation/ContinuousConfinement.lean#L84) |
 | Proposition 3.3 | conditional_cut_localTime | [Cut-set occupation](../NonlinearVRJP/Localisation/CutLocalTime.lean#L74) |
 | Proposition 4.2 | Poisson.poissonIntegral_apply, Poisson.poissonIntegral_diag, Poisson.poissonQ_eq_integral | [Semigroup integral](../NonlinearVRJP/Poisson/PoissonIntegral.lean#L47) |
 | Lemma 6.1 | quantitative_averaging | [Second moment](../NonlinearVRJP/Analysis/QuantitativeAveraging.lean#L35) |
@@ -136,7 +139,7 @@ For Corollary 1.4 we construct the pinned vector, prove the density in [line 171
 | Lemma B.7 | conditional_chernoff | [Both conditional bounds](../NonlinearVRJP/Appendix/Chernoff.lean#L267) |
 | Lemma B.2, determinant | `NonlinearVRJP.det_add_vecMulVec` | `NonlinearVRJP/Appendix/ShermanMorrison.lean` |
 | Lemma B.2, inverse | `NonlinearVRJP.inv_add_vecMulVec` | `NonlinearVRJP/Appendix/ShermanMorrison.lean` |
-| Lemma B.4 | `NonlinearVRJP.isBoundedUnder_rpow_mul_of_recursion` | `NonlinearVRJP/Appendix/RecursiveDecay.lean` |
+| Lemma B.4 | `NonlinearVRJP.isBoundedUnder_rpow_mul_of_recursion_of_bddAbove` | `NonlinearVRJP/Appendix/RecursiveDecay.lean` |
 | helper for B.4 | `NonlinearVRJP.log_div_le_sum_inv`, `NonlinearVRJP.exp_neg_mul_sum_inv_le` | `NonlinearVRJP/Appendix/RecursiveDecay.lean` |
 | ODE existence (explicit branch + inverse of `Θ`) | `NonlinearVRJP.Provider.exists_ode_solution` | `NonlinearVRJP/Provider/OdeExistence.lean` |
 | ODE uniqueness (positivity, conserved quantities, `Σ y = Σ ϑ + t`) | `NonlinearVRJP.Provider.ode_solution_unique` | `NonlinearVRJP/Provider/OdeUniqueness.lean` |

@@ -10,22 +10,18 @@ import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
-# Lemma B.4: polynomial decay of a perturbed recursive sequence
+# Polynomial decay for a perturbed recursive sequence
 
-Source: `paper/main.tex`, Lemma B.4 (`gamma.seq`), lines 2431–2470.
+For Lemma B.4 (`paper/main.tex`, lines 2431–2470), we consider the positive
+sequence `(a_k)` and the remainder `(r_k)` in the recursion of the paper.
+We assume only that the partial sums of the remainders are bounded above
+and that each remainder satisfies the stated pointwise upper bound.
 
-Let `α > 1`, `ν > 0`, `p > 1`, `q > 0` and let `(a_k)` be a positive sequence with
-`0 < a_0 < q^{-1/(α-1)}` and
-`a_{k+1} ≤ a_k (1 − p/(ν+k) (1 − q a_k^{α−1}) + r_k)`, where `Σ r_k < ∞` and
-`r_k ≤ p/(ν+k) (1 − q a_0^{α−1})`. Then `limsup_k (ν+k)^p a_k < ∞`.
-
-"`limsup < ∞`" for a real sequence is encoded as `IsBoundedUnder (· ≤ ·) atTop`, and
-"`Σ r_k < ∞`" as `Summable r` (finding F4).
-
-## Main statements
-
-* `NonlinearVRJP.log_div_le_sum_inv`: `log((ν+k)/ν) ≤ Σ_{j<k} 1/(ν+j)`.
-* `NonlinearVRJP.isBoundedUnder_rpow_mul_of_recursion`: Lemma B.4.
+In `isBoundedUnder_rpow_mul_of_recursion_of_bddAbove` we first bound
+`a_k` by a constant times `(ν+k)^{-ε}` for some `ε > 0`. We then bound
+the sum of the correction terms and prove that `(ν+k)^p a_k` is bounded
+above. In `isBoundedUnder_rpow_mul_of_recursion` we treat the special
+case of a summable remainder.
 -/
 
 public section
@@ -64,12 +60,13 @@ theorem exp_neg_mul_sum_inv_le {ν c : ℝ} (hν : 0 < ν) (hc : 0 ≤ c) (k : �
   have := log_div_le_sum_inv hν k
   nlinarith
 
-/-- **Lemma B.4** (`gamma.seq`, paper lines 2431–2442). -/
-theorem isBoundedUnder_rpow_mul_of_recursion {α ν p q : ℝ} (hα : 1 < α) (hν : 0 < ν)
+/-- Lemma B.4 under an upper bound on the partial sums of the remainders. -/
+theorem isBoundedUnder_rpow_mul_of_recursion_of_bddAbove {α ν p q : ℝ} (hα : 1 < α) (hν : 0 < ν)
     (hp : 1 < p) (hq : 0 < q) (a r : ℕ → ℝ) (ha : ∀ k, 0 < a k)
     (ha0 : a 0 < q ^ (-1 / (α - 1)))
     (hrec : ∀ k, a (k + 1) ≤ a k * (1 - p / (ν + k) * (1 - q * a k ^ (α - 1)) + r k))
-    (hr : Summable r) (hr_le : ∀ k, r k ≤ p / (ν + k) * (1 - q * a 0 ^ (α - 1))) :
+    (hr : BddAbove (Set.range fun k ↦ ∑ j ∈ range k, r j))
+    (hr_le : ∀ k, r k ≤ p / (ν + k) * (1 - q * a 0 ^ (α - 1))) :
     IsBoundedUnder (· ≤ ·) atTop (fun k : ℕ ↦ (ν + k) ^ p * a k) := by
   have hα1 : 0 < α - 1 := by linarith
   have hp0 : 0 < p := by linarith
@@ -126,13 +123,8 @@ theorem isBoundedUnder_rpow_mul_of_recursion {α ν p q : ℝ} (hα : 1 < α) (h
             mul_le_mul_of_nonneg_left hfe
               (mul_nonneg (ha 0).le (Real.exp_pos _).le)
         _ = a 0 * (Real.exp (∑ j ∈ range k, (f j - 1)) * Real.exp (f k - 1)) := by ring
-  -- Partial sums of `r` are bounded above.
-  set R := ∑' j, |r j| with hR_def
-  have hR : ∀ k, ∑ j ∈ range k, r j ≤ R := by
-    intro k
-    calc ∑ j ∈ range k, r j ≤ ∑ j ∈ range k, |r j| :=
-          sum_le_sum fun j _ ↦ le_abs_self (r j)
-      _ ≤ R := (summable_abs_iff.mpr hr).sum_le_tsum _ fun j _ ↦ abs_nonneg (r j)
+  obtain ⟨R, hR'⟩ := hr
+  have hR (k : ℕ) : ∑ j ∈ range k, r j ≤ R := hR' ⟨k, rfl⟩
   -- Step 3: first decay estimate `a k ≤ K₁ ((ν+k)/ν)^{-ε}` with `ε = p θ`.
   set ε := p * θ with hε_def
   have hε : 0 < ε := mul_pos hp0 hθ_pos
@@ -238,5 +230,15 @@ theorem isBoundedUnder_rpow_mul_of_recursion {α ν p q : ℝ} (hα : 1 < α) (h
         mul_le_mul_of_nonneg_left (hdecay2 k) (by positivity)
     _ = a 0 * Real.exp (M + R) * ((ν + k) ^ p * ((ν + k) / ν) ^ (-p)) := by ring
     _ = a 0 * Real.exp (M + R) * ν ^ p := by rw [hkey]
+
+/-- Lemma B.4 for a summable sequence of remainders. -/
+theorem isBoundedUnder_rpow_mul_of_recursion {α ν p q : ℝ} (hα : 1 < α) (hν : 0 < ν)
+    (hp : 1 < p) (hq : 0 < q) (a r : ℕ → ℝ) (ha : ∀ k, 0 < a k)
+    (ha0 : a 0 < q ^ (-1 / (α - 1)))
+    (hrec : ∀ k, a (k + 1) ≤ a k * (1 - p / (ν + k) * (1 - q * a k ^ (α - 1)) + r k))
+    (hr : Summable r) (hr_le : ∀ k, r k ≤ p / (ν + k) * (1 - q * a 0 ^ (α - 1))) :
+    IsBoundedUnder (· ≤ ·) atTop (fun k : ℕ ↦ (ν + k) ^ p * a k) := by
+  exact isBoundedUnder_rpow_mul_of_recursion_of_bddAbove hα hν hp hq a r ha ha0 hrec
+    hr.hasSum.tendsto_sum_nat.bddAbove_range hr_le
 
 end NonlinearVRJP
