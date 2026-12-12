@@ -1,63 +1,206 @@
-# Nonlinear-VRJPs
+# Strongly vertex-reinforced jump process on graphs with bounded degree
 
-A Lean 4 formalization of
+Lean formalisation of Theorems 1.2 and 1.3 and Corollary 1.4 of the manuscript
+*Strongly vertex-reinforced jump process on graphs with bounded degree* by
+Andrea Collevecchio and [Tuan-Minh Nguyen](https://sites.google.com/site/minhbsu/), in progress.
 
-> A. Collevecchio and T.-M. Nguyen, *Strongly vertex-reinforced jump process on
-> graphs with bounded degree*.
+[Manuscript PDF](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Verification status](#verification-status)
 
-The pinned LaTeX source and bibliography are in [`paper/`](paper/).
+## Model
 
-## Main results targeted
+Let $\mathcal G=(V,E)$ be a connected, undirected graph of bounded degree.
+We fix a starting vertex $\rho$, positive initial local times $(\ell_v)_{v\in V}$
+and a positive Borel measurable function $w$ on $[\ell_*,\infty)$, where
+$\ell_*=\inf_{v\in V}\ell_v$.
 
-| Result | Paper lines | Status |
-| --- | --- | --- |
-| Theorem 1.2(a): finite range of the strongly reinforced VRJP on bounded-degree graphs | 136–139 | **proved** in [Thm12a.lean](NonlinearVRJP/Frozen/Thm12a.lean) |
-| Theorem 1.2(b): a unique vertex with infinite local time; star-shaped localisation | 140–148 | statement frozen (approved), proof open |
-| Theorem 1.3, law of large numbers for the rescaled local times | 153–164 | **proved** in [Thm13LLN.lean](NonlinearVRJP/Frozen/Thm13LLN.lean) |
-| ODE well-posedness for Theorem 1.3 (line 158) | 157–158, 2232–2236 | **proved** (frozen anchor sealed) |
-| Theorem 1.3, Gaussian fluctuations in `D([0,T], ℝ^V)` | 166–167 | design pending (Skorokhod space, Gaussian process) |
-| Corollary 1.4: Gaussian free field limit at fixed times | 174–179 | ODE and variance integral proved, distributional limit open |
+We consider the vertex-reinforced jump process $X=(X_t)_{t\ge0}$ started at $\rho$.
+At time $t$ the process jumps to each neighbour $v$ of $X_t$ at rate
+$w(L(v,t))$, where
 
-See [`docs/STATUS.md`](docs/STATUS.md) for the dated, declaration-level status.
+```math
+L(v,t)=\ell_v+\int_0^t \mathbf 1_{\{X_s=v\}}\,\mathrm ds.
+```
 
-## Proof of finite range
+We write $L(v,\infty)=\lim_{t\to\infty}L(v,t)$ and
+$L(U,t)=\sum_{v\in U}L(v,t)$ for $U\subseteq V$.
 
-We count the vertices visited by the first `N` jumps. At the first visit to a vertex or one of its neighbours, all the clocks based at these vertices are still unused. When the nearby local times are bounded, we have a uniform positive probability of staying in this ball. Otherwise, a previously visited vertex nearby has a large first clock. Summing over vertices, we obtain a bound on the expected number of visited vertices that is uniform in `N`. See [the proof](NonlinearVRJP/Provider/FiniteRange.lean).
+## Theorem 1.2 — Finite range and localisation
 
-## Proof of the law of large numbers
+Suppose that $\mathcal G$ is infinite, that $w$ is non-decreasing and that
 
-For the exponential clock construction of Section 2 we prove uniform convergence in probability on every bounded time interval. We allow any coupling between different values of `n`. First we compare the number of jumps along each directed edge with the integrated rate, including the part of the current clock already used. Using the strong law for the clocks, the Poisson equation on short intervals and Grönwall’s inequality, we prove the limit in line 164. The second moment bound in line 2241 and the Gaussian limit in line 166 remain open.
+```math
+0<\ell_*\le \sup_{v\in V}\ell_v<\infty,\quad
+\int_{\ell_*}^{\infty}\frac{\mathrm du}{w(u)}<\infty.
+```
 
-## Proved auxiliary results
+**(a)** Almost surely, the process visits only finitely many vertices.
 
-| Paper | Lean |
+**(b)** Suppose in addition that $w$ is continuously differentiable and that
+there exist $\beta>1$, $C>0$ and $\lambda_0\in(0,1]$ such that
+
+```math
+w(\lambda t)\le C\lambda^\beta w(t)
+\quad\text{for }0<\lambda\le\lambda_0,\quad \lambda t\ge\ell_*,
+```
+
+and, for each $c>0$,
+
+```math
+\liminf_{t\to\infty}\frac{w(ct)}{w(t)}>0.
+```
+
+Almost surely, there is a unique vertex $v$ with $L(v,\infty)=\infty$.
+Every neighbour of $v$ is visited infinitely often, and every vertex at
+distance at least two from $v$ is visited only finitely often.
+
+## Theorem 1.3 — Law of large numbers and Gaussian fluctuations
+
+Suppose now that $\mathcal G$ is finite and $w(u)=u^\alpha$ with $\alpha>1$.
+For each $n\ge1$, we start the process at $\rho$ with initial local times
+$n\vartheta_v$, where $\vartheta_v>0$ for every $v\in V$. We write
+$\overline L^{(n)}(v,t)=L^{(n)}(v,nt)/n$.
+Let $y=(y_v)_{v\in V}$ solve
+
+```math
+y_v'(t)=\frac{y_v(t)^\alpha}{\sum_{u\in V}y_u(t)^\alpha},\quad
+y_v(0)=\vartheta_v.
+```
+
+For each $T>0$,
+
+```math
+\max_{v\in V}\sup_{0\le t\le T}
+\left|\overline L^{(n)}(v,t)-y_v(t)\right|
+\xrightarrow{\mathbb P}0.
+```
+
+For a positive vector $z$, let $r_z(u,v)$ be the effective resistance between
+$u$ and $v$ when the conductance of an edge $\{i,j\}$ is $z_i^\alpha z_j^\alpha$.
+Let $\mathcal Z$ be the centred Gaussian process pinned at $\rho$ with covariance
+
+```math
+\mathbb E[\mathcal Z_u(t)\mathcal Z_v(s)]
+=\int_0^{s\wedge t}
+\frac{r_{y(a)}(u,\rho)+r_{y(a)}(v,\rho)-r_{y(a)}(u,v)}
+{\sum_{j\in V} y_j(a)^\alpha}\,\mathrm da.
+```
+
+In $D([0,T],\mathbb R^V)$ with the Skorokhod $J_1$ topology,
+
+```math
+n^{(\alpha+1)/2}
+\left(\overline L^{(n)}(v,t)-y_v(t)\right)_{v\in V}
+\Longrightarrow
+\left(-y_v(t)^\alpha\left[
+\mathcal Z_v(t)-
+\frac{\sum_{u\in V}y_u(t)^\alpha\mathcal Z_u(t)}
+{\sum_{u\in V}y_u(t)^\alpha}
+\right]\right)_{v\in V}.
+```
+
+## Corollary 1.4 — Gaussian free field limit
+
+Suppose that $\vartheta_v=\theta>0$ for every $v\in V$.
+Let $N$ be the number of vertices and let $\psi$ be the Gaussian free field
+on $\mathcal G$ pinned at $\rho$, with unit edge conductances.
+For each fixed $t>0$,
+
+```math
+n^{(\alpha+1)/2}
+\left(\overline L^{(n)}(v,t)-\theta-\frac{t}{N}\right)_{v\in V}
+\Longrightarrow
+\left(\theta+\frac{t}{N}\right)^\alpha\sigma(t)
+\left(\psi_v-\frac1N\sum_{u\in V}\psi_u\right)_{v\in V},
+```
+
+where $\sigma(t)\ge0$ and
+
+```math
+\sigma^2(t)=\frac{2}{3\alpha-1}
+\left[\theta^{1-3\alpha}-\left(\theta+\frac{t}{N}\right)^{1-3\alpha}\right].
+```
+
+## Verification
+
+[Lean and manuscript checks](docs/STATUS.md)
+
+We use Lean 4.36.0 with the dependencies pinned in
+[lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json).
+
+### Verification status
+
+We have formalised Theorem 1.2(a) and the law of large numbers in Theorem 1.3
+for the [exponential clock construction](NonlinearVRJP/Construction/Defs.lean).
+The uniqueness assertion in Theorem 1.2(b) and the Gaussian limits remain open.
+The table covers every theorem, proposition and lemma, including the appendices.
+
+| Manuscript statement | Lean status |
 | --- | --- |
-| Lemma B.2 (matrix determinant lemma, Sherman–Morrison) | `NonlinearVRJP.det_add_vecMulVec`, `NonlinearVRJP.inv_add_vecMulVec` |
-| Lemma B.4 (polynomial decay of a perturbed recursion) | `NonlinearVRJP.isBoundedUnder_rpow_mul_of_recursion` |
-| Prop 3.3, analytic step: Grönwall inequality for right Dini derivatives | `NonlinearVRJP.le_exp_neg_mul_of_liminf_slope` |
-| Section 2 construction: adjacency, jump/local-time formulas, monotonicity, conservation, consistency of `L(v, t)` at jump times | `NonlinearVRJP/Construction/Skeleton.lean` |
-| Proposition 2.2 under the assumptions of Theorem 1.2 | `NonlinearVRJP.ae_tendsto_skeleton_time_of_bounded_degree` |
-| Proposition 3.2 at jump times | `NonlinearVRJP.exists_conditional_confinement` |
-| Lemma 5.10(a), finite crossings, and the characterisation of infinite visits | `NonlinearVRJP.ae_bddAbove_jumps_of_totalLocalTime_ne_top`, `NonlinearVRJP.ae_infinite_visits_iff` |
+| [Theorem 1.2(a) · Finite range](paper/main.tex#L139) | **Formalised.** We count first visits and condition on unused clocks to bound the expected number of visited vertices. [Statement](NonlinearVRJP/Frozen/Thm12a.lean#L44) · [Proof](NonlinearVRJP/Provider/FiniteRange.lean#L47) |
+| [Theorem 1.2(b) · Localisation at a unique vertex](paper/main.tex#L140) | **Open.** We prove that the set of vertices of infinite local time is finite and nonempty. We identify the vertices visited infinitely often and reduce uniqueness to excluding pairs at distances one and two. [Infinite local times](NonlinearVRJP/Localisation/InfiniteSet.lean#L32) · [Reduction](NonlinearVRJP/Localisation/Star.lean#L86) |
+| [Theorem 1.3 · Existence and uniqueness for the ODE](paper/main.tex#L157) | **Formalised.** We solve the initial value problem on the non-negative half-line. [Lean](NonlinearVRJP/Frozen/OdeWellPosed.lean#L46) |
+| [Theorem 1.3 · Law of large numbers](paper/main.tex#L164) | **Formalised.** We prove uniform convergence in probability on each bounded time interval. We allow arbitrary dependence between different values of $n$. [Statement](NonlinearVRJP/Frozen/Thm13LLN.lean#L44) · [Proof](NonlinearVRJP/Provider/LocalTimeLLN.lean#L80) |
+| [Theorem 1.3 · Gaussian fluctuations](paper/main.tex#L166) | **Open.** The convergence in distribution in the Skorokhod topology remains to be formalised. |
+| [Corollary 1.4 · Gaussian free field limit](paper/main.tex#L174) | **Open.** For equal initial local times we solve the ODE explicitly and evaluate the covariance integral. The distributional limit remains open. [ODE](NonlinearVRJP/Analysis/EqualInitial.lean#L31) · [Covariance](NonlinearVRJP/Analysis/EqualInitial.lean#L77) |
+| [Section 2 · Exponential clocks and local times](paper/main.tex#L225) | **Formalised.** We construct the jump chain and prove the recursion formulas, monotonicity, conservation and measurability. [Construction](NonlinearVRJP/Construction/Defs.lean) · [Jump times](NonlinearVRJP/Construction/Skeleton.lean) · [Measurability](NonlinearVRJP/Construction/Measurability.lean) |
+| [Proposition 2.1 · Conditional jump rates](paper/main.tex#L271) | **Open.** The identification of the conditional jump law of the clock construction with the rate formulation remains open. |
+| [Proposition 2.2 · Non-explosion](paper/main.tex#L316) | **Formalised under the assumptions of Theorem 1.2.** We prove that the jump times tend to infinity. The general criterion involving the boundary sums remains open. [Lean](NonlinearVRJP/Localisation/NonExplosion.lean#L240) |
+| [Theorem 3.1 · Geometric bound on hitting probabilities](paper/main.tex#L379) | **Partially formalised.** We prove the iteration given the confinement estimates. The geometric tail remains open. We prove finite range separately in Theorem 1.2(a). [Iteration](NonlinearVRJP/Analysis/FiniteRange.lean#L218) |
+| [Proposition 3.2 · Confinement to a ball of radius one](paper/main.tex#L393) | **Formalised.** We prove a uniform positive lower bound on the conditional probability of staying at the starting vertex or its neighbours at all jump times. [Conditional probability](NonlinearVRJP/Localisation/Confinement.lean#L42) · [First entry at a neighbour](NonlinearVRJP/Localisation/EntryPath.lean#L33) |
+| [Proposition 3.3 · Local time of a cut-set](paper/main.tex#L479) | **Partially formalised.** We prove the analytic estimate for the right Dini derivative. The conditional exponential tail remains open. [Analytic estimate](NonlinearVRJP/Analysis/DiniGronwall.lean#L40) |
+| [Proposition 4.1 · Non-convergence of semimartingales](paper/main.tex#L612) | **Cited input, open in Lean.** Raimond and Tarrès, Theorem 2.1.1. We refer to the specialised statement in the manuscript. |
+| [Proposition 4.2 · Formula for the Poisson solution](paper/main.tex#L682) | **Partially formalised.** We prove the Poisson equation for the explicit solution. Its identification with the integral of the semigroup remains open. [Lean](NonlinearVRJP/Poisson/Basic.lean#L204) · [Convention D8](docs/DEVIATIONS.md) |
+| [Proposition 5.1 · Martingale and finite variation terms](paper/main.tex#L882) | **Open.** Both the predictable quadratic variation in part (a) and the integral formula in part (b) remain open. |
+| [Proposition 5.2 · Decomposition of the difference of reciprocal-weight integrals](paper/main.tex#L942) | **Open.** |
+| [Proposition 5.3 · Tree and forest formulas](paper/main.tex#L982) | **Open.** The determinant and cofactor identities for the reduced generator remain open. |
+| [Lemma 5.4 · Bounds for adjacent vertices](paper/main.tex#L996) | **Open.** The bounds on $\kappa$ and its derivative remain open. |
+| [Proposition 5.5 · Relative weights at adjacent vertices](paper/main.tex#L1068) | **Open.** We need to show that the smaller of the two weights divided by the total weight has limit inferior zero. |
+| [Lemma 5.6 · Bounds at distance two](paper/main.tex#L1291) | **Open.** The bounds on $\kappa$ and its derivative under the neighbourhood weight constraint remain open. |
+| [Proposition 5.7 · Occupation proportions at distance two](paper/main.tex#L1374) | **Open.** Under the separation assumption we still need to exclude two positive lower occupation proportions at distance two. |
+| [Theorem 5.8 · Uniqueness on finite graphs](paper/main.tex#L1605) | **Open.** We prove existence of a vertex of infinite local time and uniqueness when it is isolated from all other such vertices within distance two. [Existence](NonlinearVRJP/Localisation/Visits.lean#L121) · [Reduction](NonlinearVRJP/Localisation/Star.lean#L64) |
+| [Proposition 5.9 · Local time relative to the neighbours](paper/main.tex#L1623) | **Formalised.** We prove the lower bound for all sufficiently large real times by comparing incoming and outgoing jumps and summing over successive doublings of neighbourhood local time. [Lean](NonlinearVRJP/Localisation/NeighbourLower.lean#L114) · [Jump counts](NonlinearVRJP/Localisation/OutgoingBalance.lean#L122) · [Increments](NonlinearVRJP/Localisation/WeightedIncrements.lean#L61) |
+| [Claim 1 · Tail bound for the increment between stopping times](paper/main.tex#L1641) | **Open.** Our direct proof of Proposition 5.9 does not use this claim. |
+| [Claim 2 · Recursion for the local time ratio](paper/main.tex#L1693) | **Open.** Our direct proof of Proposition 5.9 does not use this claim. |
+| [Lemma 5.10(a) · Finite crossings](paper/main.tex#L1739) | **Formalised.** We prove that there are only finitely many crossings between vertices of finite local time. [Lean](NonlinearVRJP/Localisation/Visits.lean#L161) |
+| [Lemma 5.10(b) · Distance between clusters and local time within a cluster](paper/main.tex#L1742) | **Formalised.** We prove that each cluster is at distance two from the union of the others whenever there is more than one cluster. Each vertex eventually accounts for a fixed positive fraction of its cluster’s local time. [Distance](NonlinearVRJP/Localisation/ClusterDistance.lean#L43) · [Local times](NonlinearVRJP/Localisation/ClusterLower.lean#L41) |
+| [Lemma 5.10(c) · Crossings from a cluster](paper/main.tex#L1744) | **Formalised.** We prove both bounds on the number of arrivals at a neighbouring vertex of bounded local time, counting jumps strictly before the observation time. [Jump times](NonlinearVRJP/Localisation/ClusterCrossings.lean#L58) · [Real times](NonlinearVRJP/Localisation/ClusterCrossings.lean#L168) |
+| [Lemma 5.10(d) · Weights on the neighbours in a cluster](paper/main.tex#L1748) | **Formalised.** We compare the sum of adjacent weights with the weight of the total cluster local time for all sufficiently large real times. [Lean](NonlinearVRJP/Localisation/ClusterRates.lean#L55) |
+| [Proposition 5.11 · Comparison between distinct clusters](paper/main.tex#L1810) | **Open.** The lower bound on the ratio of the smallest to the largest cluster local time remains open. |
+| [Lemma 6.1 · Quantitative averaging](paper/main.tex#L2205) | **Open.** We prove the qualitative estimate needed for the law of large numbers. The uniform second moment bound of order $n^{-(\alpha+1)}$ remains open. [Qualitative estimate](NonlinearVRJP/Analysis/Averaging.lean#L121) |
+| [Proposition A.1 · Matrix-tree theorem for weighted directed graphs](paper/main.tex#L2349) | **Cited input, open in Lean.** Determinant and cofactor formulas. [Tutte, Sections VI.5–VI.6](paper/main.tex#L2357) |
+| [Lemma B.1 · Exponential of a block upper triangular matrix](paper/main.tex#L2362) | **Open.** |
+| [Lemma B.2 · Sherman–Morrison formula](paper/main.tex#L2380) | **Formalised.** We prove the determinant and inverse identities. [Determinant](NonlinearVRJP/Appendix/ShermanMorrison.lean#L33) · [Inverse](NonlinearVRJP/Appendix/ShermanMorrison.lean#L45) |
+| [Lemma B.3 · Weighted series of exponential variables](paper/main.tex#L2395) | **Open.** The almost sure convergence, exponential moments and mean remain open. |
+| [Lemma B.4 · Polynomial decay for a recursive sequence](paper/main.tex#L2431) | **Formalised.** We interpret the condition on the remainder series as summability. [Lean](NonlinearVRJP/Appendix/RecursiveDecay.lean#L68) · [Source note F4](docs/FINDINGS.md) |
+| [Lemma B.5 · Stieltjes integral estimate](paper/main.tex#L2474) | **Open.** |
+| [Lemma B.6 · Residual exponential clocks](paper/main.tex#L2517) | **Open.** Conditional independence and the residual laws given the minimum and the minimiser remain open. |
+| [Lemma B.7 · Conditional Chernoff bounds](paper/main.tex#L2541) | **Open.** Both inequalities for adapted sequences between two stopping times remain open. |
 
-## Building
+For Lemma 5.10 we call a connected component of the set of vertices of infinite
+local time a cluster. The bounds are uniform over clusters of at most $D$ vertices.
+On a finite graph we may take $D=N$.
 
-Toolchain `leanprover/lean4:v4.36.0`, Mathlib `v4.36.0`, plus
-[google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
-pinned by commit.
+We checked all 63 non-draft Lean modules locally. The sole registered draft is
+[Theorem 1.2(b)](NonlinearVRJP/Frozen/Thm12b.lean). No production module imports it.
+
+[Proof outline](docs/PLAN.md) ·
+[Formalisation conventions](docs/DEVIATIONS.md) · [Source notes](docs/FINDINGS.md)
+
+### Reproducing the checks
+
+Run the following commands from the repository root with the pinned toolchain installed.
 
 ```bash
-lake exe cache get   # Mathlib binary cache, where reachable
-lake build NonlinearVRJP NonlinearVRJP.Frozen.Thm12a NonlinearVRJP.Frozen.OdeWellPosed NonlinearVRJP.Frozen.Thm13LLN
+lake env true
+lake exe cache get
+lake build NonlinearVRJP NonlinearVRJP.Frozen.Thm12a \
+  NonlinearVRJP.Frozen.OdeWellPosed NonlinearVRJP.Frozen.Thm13LLN
 python3 scripts/check_frozen.py
 ```
 
-## Workflow
+The [statement check](scripts/check_frozen.py) verifies the manuscript and
+frozen file hashes and reports any unregistered placeholders or imports of drafts.
 
-Main statements are frozen only after the authors approve the exact Lean text
-(frozen-anchor workflow; see [`CLAUDE.md`](CLAUDE.md)). The records are:
+## License
 
-- [`docs/SOURCE_TRANSCRIPTION.md`](docs/SOURCE_TRANSCRIPTION.md): planning transcription of the results;
-- [`docs/FINDINGS.md`](docs/FINDINGS.md): candidate errors in the paper;
-- [`docs/DEVIATIONS.md`](docs/DEVIATIONS.md): approved conventions and pending proof choices;
-- [`docs/BACKGROUND.md`](docs/BACKGROUND.md): survey of reusable Lean libraries.
+This formalisation is licensed under the [Apache License 2.0](LICENSE).

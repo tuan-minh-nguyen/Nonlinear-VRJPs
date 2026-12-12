@@ -48,10 +48,17 @@ Since $bd e^{-A}<1$, the bound on $H_N$ is uniform in $N$. We conclude by the fi
 | Prop 5.2, decomposition of `R_i − R_j` | 942–959 | 5.1, Poisson | `-` |
 | Prop 5.3 and Lemmas 5.4, 5.6, `κ` bounds | 982–1371 | A.1 | `-` |
 | Props 5.5, 5.7, non-convergence for neighbours and for distance 2 | 1068–1598 | 4.1, 5.2, 5.4, 5.6 | `-` |
-| Prop 5.9, `L(i)/L(𝒩_i)` bounded below | 1623–1732 | B.4 | `-`; B.4 `P` |
-| Lemma 5.10, Prop 5.11, cluster comparison | 1739–2111 | B.5, B.7, 5.9 | 5.10(a) proved, cluster comparison open |
-| Theorem 5.8, finite graph | 1605–2167 | 5.5, 5.7, 5.10, 5.11 | `-` |
+| Prop 5.9, `L(i)/L(𝒩_i)` bounded below | 1623–1732 | clock averages and the first scaling inequality | `P` |
+| Lemma 5.10(a)–(d), crossings and comparisons within each cluster | 1739–1806 | 5.9, clock averages and weight scaling | `P` |
+| Prop 5.11, comparison between distinct clusters | 1810–2111 | 5.10, B.5, B.7 | `-` |
+| Theorem 5.8, finite graph | 1605–2167 | 5.5, 5.7, 5.10, 5.11 | existence proved, uniqueness open |
 | **Theorem 1.2(b)** | 140–148, 2172–2183 | pair exclusions, 1.2(a) | `S`, visit assertions proved on the uniqueness event |
+
+### Local time comparisons
+
+We proved `exists_neighbour_localTime_lower_bound` directly from the clocks. Up to the next doubling of the local time at a vertex, we bound the incoming rate by using twice the current local time at the vertex. The number of departures through the next jump is at most one plus the number of arrivals so far. Using the strong law for every clock sequence, we bound the integrated outgoing rate in `eventually_outgoingRate_le`. Applying the first scaling condition at a neighbour of maximal local time and summing over successive doublings of the neighbourhood sum in `weighted_increments_le`, we rule out a sufficiently small local time ratio at any vertex of infinite local time.
+
+We extend this inequality to real times in `eventually_mul_sum_localTime_le`. By comparison along paths in each cluster we obtain the uniform lower bound of Lemma 5.10(b). Using the crossing limits at neighbouring vertices of finite local time, we prove the real-time bounds in part (c). Applying the second scaling condition, we prove part (d). Proposition 5.11 concerns a different comparison, between distinct clusters.
 
 ## Theorem 1.3, law of large numbers (lines 153–164)
 

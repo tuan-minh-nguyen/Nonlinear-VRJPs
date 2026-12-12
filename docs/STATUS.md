@@ -5,11 +5,15 @@ We proved Theorem 1.2(a) and the law of large numbers in Theorem 1.3, lines 136�
 | Result | Lean declaration | Status |
 | --- | --- | --- |
 | Theorem 1.2(a) | `NonlinearVRJP.finite_range_ae` | Proved |
-| Theorem 1.2(b) | `NonlinearVRJP.exists_unique_vertex_totalLocalTime_eq_top_ae` | Open |
+| Theorem 1.2(b) | `NonlinearVRJP.exists_unique_vertex_totalLocalTime_eq_top_ae` | Partial, uniqueness open |
 | ODE in Theorem 1.3 | `NonlinearVRJP.ode_wellPosed` | Proved |
 | Theorem 1.3, law of large numbers | `NonlinearVRJP.tendsto_rescaled_localTime` | Proved |
 | Theorem 1.3, Gaussian fluctuations | No approved declaration | Open |
 | Corollary 1.4 | No approved declaration for the distributional limit | Open |
+
+The [README](../README.md#verification-status) lists every numbered result in the manuscript, including both appendices.
+
+We checked all 63 non-draft project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 498 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked both newly completed main statements against independently written types.
 
 ## Verification of finite range
 
@@ -42,11 +46,21 @@ For every positive integer `n`, `nullMeasurableSet_rescaled_localTime_deviation`
 
 ## Localisation and fluctuations
 
-We proved non-explosion under the initial-time and weight assumptions of Theorem 1.2, using the first exponential clocks on directed trails. We also proved Lemma 5.10(a) on locally finite graphs. Almost surely a vertex is visited infinitely often exactly when it or a neighbour has infinite local time.
+We proved non-explosion under the assumptions of Theorem 1.2. Using finite range, we proved that the vertices of infinite local time form a finite nonempty set and that a vertex is visited infinitely often exactly when it or a neighbour belongs to this set. Across any partition of this set into two nonempty parts, some pair has distance at most two. See [`ae_finite_nonempty_infinite_localTime`](../NonlinearVRJP/Localisation/InfiniteSet.lean).
 
-For Theorem 1.2(b), `ae_star_of_local_exclusion` proves all the visit conclusions on the event of finite range and no two vertices of infinite local time at distance one or two. The pair exclusions remain open.
+For Proposition 5.9 we proved an eventual lower bound on the ratio of the local time at a vertex of infinite local time to the sum at its neighbours. We work simultaneously at all vertices, both at jump times and for all sufficiently large real times. Our proof compares the integrated rates on incoming and outgoing edges and sums the increments until the local time at the vertex doubles.
 
-For continuous monotone weights, `ae_tendsto_jumps_div_localTime` proves convergence of the number of crossings from a vertex with infinite local time to one with finite local time, divided by the local time at the starting vertex, to the final weight at the destination. We also proved `ae_eventually_incoming_bounds` at jump times. The lower bound there involves the mass of the adjacent vertices in the chosen set. The comparison with the entire cluster in Lemma 5.10(c) still needs the lower bound in part (b).
+| Statement | Checked declarations |
+| --- | --- |
+| Proposition 5.9 | `exists_neighbour_localTime_lower_bound` |
+| Lemma 5.10(a) | `ae_bddAbove_jumps_of_totalLocalTime_ne_top`, `finite_crossings_iff` |
+| Lemma 5.10(b) | `two_le_dist_of_notMem`, `exists_dist_eq_two_of_finite_range`, `exists_cluster_localTime_lower_bound` |
+| Lemma 5.10(c) | `ae_tendsto_jumps_div_localTime`, `exists_cluster_crossing_bounds`, `exists_cluster_crossing_bounds_real` |
+| Lemma 5.10(d) | `exists_cluster_rate_bounds` |
+
+For parts (b)–(d), we take a deterministic upper bound on the number of vertices in a cluster. The number of vertices in the finite graph suffices. In part (c) we count arrivals strictly before the specified real time.
+
+For Theorem 1.2(b), `ae_star_of_local_exclusion` proves uniqueness and the visit conclusions on the event of finite range and no two vertices of infinite local time at distance one or two. We have proved finite range. The comparison between distinct clusters in Proposition 5.11 and the non-convergence arguments in Propositions 5.5 and 5.7 remain open.
 
 For the Gaussian fluctuation theorem and Corollary 1.4, we verified the explicit ODE in the equal-initial-time case and the scalar variance and covariance integrals in `Analysis/EqualInitial.lean`. The distributional limits and the quantitative estimates in lines 2239–2241 remain open.
 

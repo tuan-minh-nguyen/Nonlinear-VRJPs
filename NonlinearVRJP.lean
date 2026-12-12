@@ -21,3 +21,7 @@ public import NonlinearVRJP.Localisation.FirstHit
 public import NonlinearVRJP.Localisation.FirstStarCover
 public import NonlinearVRJP.Localisation.VisitCount
 public import NonlinearVRJP.Localisation.RangeCounting
+public import NonlinearVRJP.Localisation.InfiniteSet
+public import NonlinearVRJP.Localisation.ClusterLower
+public import NonlinearVRJP.Localisation.ClusterCrossings
+public import NonlinearVRJP.Localisation.ClusterRates
