@@ -23,7 +23,7 @@ open SimpleGraph Finset Filter Topology
 
 namespace NonlinearVRJP
 
-private lemma exists_clock_error {x : ℕ → ℝ}
+theorem exists_clock_error {x : ℕ → ℝ}
     (hx : Tendsto (fun m : ℕ ↦ (∑ k ∈ range m, x k) / m) atTop (𝓝 1)) :
     ∃ C : ℝ, ∀ m : ℕ, (m : ℝ) ≤ 2 * (∑ k ∈ range m, x k) + C ∧
       (∑ k ∈ range (m + 1), x k) ≤ 2 * (m : ℝ) + C := by

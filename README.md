@@ -137,7 +137,7 @@ The table covers every theorem, proposition and lemma, including the appendices.
 | Manuscript statement | Lean status |
 | --- | --- |
 | [Theorem 1.2(a) · Finite range](paper/main.tex#L139) | **Formalised.** We count first visits and condition on unused clocks to bound the expected number of visited vertices. [Statement](NonlinearVRJP/Frozen/Thm12a.lean#L44) · [Proof](NonlinearVRJP/Provider/FiniteRange.lean#L47) |
-| [Theorem 1.2(b) · Localisation at a unique vertex](paper/main.tex#L140) | **Open.** We prove that the set of vertices of infinite local time is finite and nonempty. We identify the vertices visited infinitely often and reduce uniqueness to excluding pairs at distances one and two. [Infinite local times](NonlinearVRJP/Localisation/InfiniteSet.lean#L32) · [Reduction](NonlinearVRJP/Localisation/Star.lean#L86) |
+| [Theorem 1.2(b) · Localisation at a unique vertex](paper/main.tex#L140) | **Partially formalised.** We prove that the set of vertices of infinite local time is finite and nonempty. Each of these vertices eventually accounts for a positive fraction of the elapsed time. We identify the vertices visited infinitely often. Uniqueness remains open. [Infinite local times](NonlinearVRJP/Localisation/InfiniteSet.lean#L32) · [Linear growth](NonlinearVRJP/Localisation/ClusterComparison.lean#L114) · [Reduction](NonlinearVRJP/Localisation/Star.lean#L86) |
 | [Theorem 1.3 · Existence and uniqueness for the ODE](paper/main.tex#L157) | **Formalised.** We solve the initial value problem on the non-negative half-line. [Lean](NonlinearVRJP/Frozen/OdeWellPosed.lean#L46) |
 | [Theorem 1.3 · Law of large numbers](paper/main.tex#L164) | **Formalised.** We prove uniform convergence in probability on each bounded time interval. We allow arbitrary dependence between different values of $n$. [Statement](NonlinearVRJP/Frozen/Thm13LLN.lean#L44) · [Proof](NonlinearVRJP/Provider/LocalTimeLLN.lean#L80) |
 | [Theorem 1.3 · Gaussian fluctuations](paper/main.tex#L166) | **Open.** The convergence in distribution in the Skorokhod topology remains to be formalised. |
@@ -157,7 +157,7 @@ The table covers every theorem, proposition and lemma, including the appendices.
 | [Proposition 5.5 · Relative weights at adjacent vertices](paper/main.tex#L1068) | **Open.** We need to show that the smaller of the two weights divided by the total weight has limit inferior zero. |
 | [Lemma 5.6 · Bounds at distance two](paper/main.tex#L1291) | **Open.** The bounds on $\kappa$ and its derivative under the neighbourhood weight constraint remain open. |
 | [Proposition 5.7 · Occupation proportions at distance two](paper/main.tex#L1374) | **Open.** Under the separation assumption we still need to exclude two positive lower occupation proportions at distance two. |
-| [Theorem 5.8 · Uniqueness on finite graphs](paper/main.tex#L1605) | **Open.** We prove existence of a vertex of infinite local time and uniqueness when it is isolated from all other such vertices within distance two. [Existence](NonlinearVRJP/Localisation/Visits.lean#L121) · [Reduction](NonlinearVRJP/Localisation/Star.lean#L64) |
+| [Theorem 5.8 · Uniqueness on finite graphs](paper/main.tex#L1605) | **Partially formalised.** We prove existence and reduce uniqueness to the two probability estimates in Propositions 5.5 and 5.7. Both estimates remain open. [Existence](NonlinearVRJP/Localisation/Visits.lean#L121) · [Relative weights](NonlinearVRJP/Localisation/LinearWeights.lean#L72) · [Reduction](NonlinearVRJP/Localisation/PairAlternatives.lean#L50) |
 | [Proposition 5.9 · Local time relative to the neighbours](paper/main.tex#L1623) | **Formalised.** We prove the lower bound for all sufficiently large real times by comparing incoming and outgoing jumps and summing over successive doublings of neighbourhood local time. [Lean](NonlinearVRJP/Localisation/NeighbourLower.lean#L114) · [Jump counts](NonlinearVRJP/Localisation/OutgoingBalance.lean#L122) · [Increments](NonlinearVRJP/Localisation/WeightedIncrements.lean#L61) |
 | [Claim 1 · Tail bound for the increment between stopping times](paper/main.tex#L1641) | **Open.** Our direct proof of Proposition 5.9 does not use this claim. |
 | [Claim 2 · Recursion for the local time ratio](paper/main.tex#L1693) | **Open.** Our direct proof of Proposition 5.9 does not use this claim. |
@@ -165,7 +165,7 @@ The table covers every theorem, proposition and lemma, including the appendices.
 | [Lemma 5.10(b) · Distance between clusters and local time within a cluster](paper/main.tex#L1742) | **Formalised.** We prove that each cluster is at distance two from the union of the others whenever there is more than one cluster. Each vertex eventually accounts for a fixed positive fraction of its cluster’s local time. [Distance](NonlinearVRJP/Localisation/ClusterDistance.lean#L43) · [Local times](NonlinearVRJP/Localisation/ClusterLower.lean#L41) |
 | [Lemma 5.10(c) · Crossings from a cluster](paper/main.tex#L1744) | **Formalised.** We prove both bounds on the number of arrivals at a neighbouring vertex of bounded local time, counting jumps strictly before the observation time. [Jump times](NonlinearVRJP/Localisation/ClusterCrossings.lean#L58) · [Real times](NonlinearVRJP/Localisation/ClusterCrossings.lean#L168) |
 | [Lemma 5.10(d) · Weights on the neighbours in a cluster](paper/main.tex#L1748) | **Formalised.** We compare the sum of adjacent weights with the weight of the total cluster local time for all sufficiently large real times. [Lean](NonlinearVRJP/Localisation/ClusterRates.lean#L55) |
-| [Proposition 5.11 · Comparison between distinct clusters](paper/main.tex#L1810) | **Open.** The lower bound on the ratio of the smallest to the largest cluster local time remains open. |
+| [Proposition 5.11 · Comparison between distinct clusters](paper/main.tex#L1810) | **Formalised.** We prove that the ratio of the smallest to the largest cluster local time has positive limit inferior. The comparison holds for any two nonempty subsets of the vertices of infinite local time, even when the subsets vary with time. [Lean](NonlinearVRJP/Localisation/ClusterComparison.lean#L114) · [Crossings](NonlinearVRJP/Localisation/CutBalance.lean#L69) · [Returns](NonlinearVRJP/Localisation/ReturnBound.lean#L142) |
 | [Lemma 6.1 · Quantitative averaging](paper/main.tex#L2205) | **Open.** We prove the qualitative estimate needed for the law of large numbers. The uniform second moment bound of order $n^{-(\alpha+1)}$ remains open. [Qualitative estimate](NonlinearVRJP/Analysis/Averaging.lean#L121) |
 | [Proposition A.1 · Matrix-tree theorem for weighted directed graphs](paper/main.tex#L2349) | **Cited input, open in Lean.** Determinant and cofactor formulas. [Tutte, Sections VI.5–VI.6](paper/main.tex#L2357) |
 | [Lemma B.1 · Exponential of a block upper triangular matrix](paper/main.tex#L2362) | **Open.** |
@@ -176,11 +176,11 @@ The table covers every theorem, proposition and lemma, including the appendices.
 | [Lemma B.6 · Residual exponential clocks](paper/main.tex#L2517) | **Open.** Conditional independence and the residual laws given the minimum and the minimiser remain open. |
 | [Lemma B.7 · Conditional Chernoff bounds](paper/main.tex#L2541) | **Open.** Both inequalities for adapted sequences between two stopping times remain open. |
 
-For Lemma 5.10 we call a connected component of the set of vertices of infinite
-local time a cluster. The bounds are uniform over clusters of at most $D$ vertices.
+In Lemma 5.10 and Proposition 5.11 we call a connected component of the set of vertices of infinite
+local time a cluster. In Lemma 5.10 the bounds are uniform over clusters of at most $D$ vertices.
 On a finite graph we may take $D=N$.
 
-We checked all 63 non-draft Lean modules locally. The sole registered draft is
+We checked all 72 non-draft Lean modules locally. The sole registered draft is
 [Theorem 1.2(b)](NonlinearVRJP/Frozen/Thm12b.lean). No production module imports it.
 
 [Proof outline](docs/PLAN.md) ·

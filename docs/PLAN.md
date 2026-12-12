@@ -50,15 +50,21 @@ Since $bd e^{-A}<1$, the bound on $H_N$ is uniform in $N$. We conclude by the fi
 | Props 5.5, 5.7, non-convergence for neighbours and for distance 2 | 1068–1598 | 4.1, 5.2, 5.4, 5.6 | `-` |
 | Prop 5.9, `L(i)/L(𝒩_i)` bounded below | 1623–1732 | clock averages and the first scaling inequality | `P` |
 | Lemma 5.10(a)–(d), crossings and comparisons within each cluster | 1739–1806 | 5.9, clock averages and weight scaling | `P` |
-| Prop 5.11, comparison between distinct clusters | 1810–2111 | 5.10, B.5, B.7 | `-` |
-| Theorem 5.8, finite graph | 1605–2167 | 5.5, 5.7, 5.10, 5.11 | existence proved, uniqueness open |
+| Prop 5.11, comparison between distinct clusters | 1810–2111 | 5.9, crossing limits and return counts | `P` |
+| Theorem 5.8, finite graph | 1605–2167 | 5.5, 5.7, 5.10, 5.11 | reduced to the two probability estimates in 5.5 and 5.7 |
 | **Theorem 1.2(b)** | 140–148, 2172–2183 | pair exclusions, 1.2(a) | `S`, visit assertions proved on the uniqueness event |
 
 ### Local time comparisons
 
 We proved `exists_neighbour_localTime_lower_bound` directly from the clocks. Up to the next doubling of the local time at a vertex, we bound the incoming rate by using twice the current local time at the vertex. The number of departures through the next jump is at most one plus the number of arrivals so far. Using the strong law for every clock sequence, we bound the integrated outgoing rate in `eventually_outgoingRate_le`. Applying the first scaling condition at a neighbour of maximal local time and summing over successive doublings of the neighbourhood sum in `weighted_increments_le`, we rule out a sufficiently small local time ratio at any vertex of infinite local time.
 
-We extend this inequality to real times in `eventually_mul_sum_localTime_le`. By comparison along paths in each cluster we obtain the uniform lower bound of Lemma 5.10(b). Using the crossing limits at neighbouring vertices of finite local time, we prove the real-time bounds in part (c). Applying the second scaling condition, we prove part (d). Proposition 5.11 concerns a different comparison, between distinct clusters.
+We extend this inequality to real times in `eventually_mul_sum_localTime_le`. By comparison along paths in each cluster we obtain the uniform lower bound of Lemma 5.10(b). Using the crossing limits at neighbouring vertices of finite local time, we prove the real-time bounds in part (c). Applying the second scaling condition, we prove part (d). For Proposition 5.11 we compare any two nonempty subsets of the vertices of infinite local time.
+
+Fix a partition of these vertices into two nonempty sets. If some edge joins the two sets, we apply Proposition 5.9. Otherwise, we count the jumps from the first set to the common neighbours of the two sets. Write $F(n)$ for the number of these jumps among the first $n$ jumps. Eventually, over every interval, the number of jumps in the reverse direction differs from the number of forward jumps by at most one.
+
+Starting at jump $m$, we stop when $F(n)$ first reaches $K F(m)$. By the crossing limits, until this jump the local time at each departure vertex is at most a constant times $K F(m)$. If the sum of local times at the neighbours of each common neighbour were sufficiently large compared with $F(m)$, we could bound the number of returns by a constant times $F(m)$ independently of $K$. For large $K$ this contradicts the preceding count. Thus we can compare some pair of vertices across each partition. By finiteness we can compare all pairs simultaneously. Finally we pass from jump times to all sufficiently large real times.
+
+Using conservation of local times over the finite range, we obtain a positive lower bound on the asymptotic proportion of time spent at each vertex of infinite local time. On a finite graph we apply the lower scaling condition to the relative weights. In `ae_unique_or_pair` we prove that failure of uniqueness requires one of the events in Propositions 5.5 and 5.7.
 
 ## Theorem 1.3, law of large numbers (lines 153–164)
 

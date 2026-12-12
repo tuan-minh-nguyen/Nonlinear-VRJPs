@@ -25,3 +25,4 @@ public import NonlinearVRJP.Localisation.InfiniteSet
 public import NonlinearVRJP.Localisation.ClusterLower
 public import NonlinearVRJP.Localisation.ClusterCrossings
 public import NonlinearVRJP.Localisation.ClusterRates
+public import NonlinearVRJP.Localisation.PairAlternatives

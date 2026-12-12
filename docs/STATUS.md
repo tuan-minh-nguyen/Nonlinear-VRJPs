@@ -13,7 +13,7 @@ We proved Theorem 1.2(a) and the law of large numbers in Theorem 1.3, lines 136�
 
 The [README](../README.md#verification-status) lists every numbered result in the manuscript, including both appendices.
 
-We checked all 63 non-draft project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 498 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked both newly completed main statements against independently written types.
+We checked all 72 non-draft project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 554 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked both newly completed main statements against independently written types.
 
 ## Verification of finite range
 
@@ -57,10 +57,12 @@ For Proposition 5.9 we proved an eventual lower bound on the ratio of the local 
 | Lemma 5.10(b) | `two_le_dist_of_notMem`, `exists_dist_eq_two_of_finite_range`, `exists_cluster_localTime_lower_bound` |
 | Lemma 5.10(c) | `ae_tendsto_jumps_div_localTime`, `exists_cluster_crossing_bounds`, `exists_cluster_crossing_bounds_real` |
 | Lemma 5.10(d) | `exists_cluster_rate_bounds` |
+| Proposition 5.11 | `exists_localTime_ratio_of_finite_range`, `ae_cluster_comparison_and_linear_growth` |
+| Theorem 5.8, reduction to Propositions 5.5 and 5.7 | `eventually_linear_of_finite_range`, `liminf_min_weight_div_sum_pos`, `ae_unique_or_pair` |
 
 For parts (b)–(d), we take a deterministic upper bound on the number of vertices in a cluster. The number of vertices in the finite graph suffices. In part (c) we count arrivals strictly before the specified real time.
 
-For Theorem 1.2(b), `ae_star_of_local_exclusion` proves uniqueness and the visit conclusions on the event of finite range and no two vertices of infinite local time at distance one or two. We have proved finite range. The comparison between distinct clusters in Proposition 5.11 and the non-convergence arguments in Propositions 5.5 and 5.7 remain open.
+For Theorem 1.2(b), `ae_star_of_local_exclusion` proves uniqueness and the visit conclusions on the event of finite range and no two vertices of infinite local time at distance one or two. We have proved finite range. Using Proposition 5.11 and conservation of local times on the range of the process, we proved that every vertex of infinite local time eventually accounts for a common positive fraction of the elapsed time. This holds on both finite and infinite graphs of bounded degree. On a finite graph we reduced uniqueness to Propositions 5.5 and 5.7. We still need to prove both non-convergence results and to transfer uniqueness from finite graphs to the infinite graph.
 
 For the Gaussian fluctuation theorem and Corollary 1.4, we verified the explicit ODE in the equal-initial-time case and the scalar variance and covariance integrals in `Analysis/EqualInitial.lean`. The distributional limits and the quantitative estimates in lines 2239–2241 remain open.
 
@@ -86,5 +88,5 @@ For the Gaussian fluctuation theorem and Corollary 1.4, we verified the explicit
 DRAFT_ANCHORS: 1 NonlinearVRJP/Frozen/Thm12b.lean
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
-SEALED_THIS_TURN: 2 NonlinearVRJP.finite_range_ae NonlinearVRJP.tendsto_rescaled_localTime
+SEALED_THIS_TURN: 0
 ```
