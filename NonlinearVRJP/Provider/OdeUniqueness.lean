@@ -36,7 +36,7 @@ namespace NonlinearVRJP.Provider
 variable {V : Type*} [Fintype V] [Nonempty V]
 
 /-- A solution of (gff:ode) on `[0, ∞)` started at `ϑ`. -/
-def IsOdeSolution (ϑ : V → ℝ) (α : ℝ) (y : ℝ → V → ℝ) : Prop :=
+@[expose] def IsOdeSolution (ϑ : V → ℝ) (α : ℝ) (y : ℝ → V → ℝ) : Prop :=
   y 0 = ϑ ∧ ∀ t, 0 ≤ t →
     HasDerivWithinAt y (fun v ↦ y t v ^ α / ∑ u, y t u ^ α) (Set.Ici 0) t
 

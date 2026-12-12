@@ -61,12 +61,15 @@
       "source_lines": "153–164",
       "path": "NonlinearVRJP/Frozen/Thm13LLN.lean",
       "export": "NonlinearVRJP.tendsto_rescaled_localTime",
-      "state": "DRAFT_SORRY",
-      "allowed_body": "by sorry",
+      "state": "PROVED",
+      "allowed_body": "by exact NonlinearVRJP.Provider.tendsto_rescaled_localTime hconn ϑ hϑ α hα ρ y hy0 hy P χ hχ_indep hχ_law T hT ε hε",
       "provider": "NonlinearVRJP.Provider.tendsto_rescaled_localTime",
       "approved": "2026-12-12, author, lean-proposed-statements-v1",
-      "declaration_sha256": "3cf8e17be52f42bba078c9271c6d14cfc06d52a6f4a9469354d2e3a4806ca86d",
-      "file_sha256": "317bd94d99e289409b7e4baa255af9a8546ca211cf4a45276b15819a7133fc06"
+      "declaration_sha256": "ef558e222e1764b45491b83acce3e52bf409ed371c8c07db78728e1b2a7854b0",
+      "file_sha256": "7fe25eac8ccb1e2bdac7cff3f16532a544fedf650a7b6ccd88982dee0b5c8c6b",
+      "approved_draft_sha256": "3cf8e17be52f42bba078c9271c6d14cfc06d52a6f4a9469354d2e3a4806ca86d",
+      "statement_sha256": "79eba070d3d1cd8ffc8071d51ef2fa9edefa371efaeb97715aff50907d9f3035",
+      "sealed": "2026-12-12. The approved statement is unchanged. We replaced the proof body and imported the provider."
     }
   ]
 }
