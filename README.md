@@ -122,7 +122,7 @@ where $\sigma(t)\ge0$ and
 
 ## Verification
 
-[Lean and manuscript checks](docs/STATUS.md)
+[![Lean and manuscript checks](https://github.com/tuan-minh-nguyen/Nonlinear-VRJPs/actions/workflows/lean-checks.yml/badge.svg?branch=main)](https://github.com/tuan-minh-nguyen/Nonlinear-VRJPs/actions/workflows/lean-checks.yml)
 
 We use Lean 4.36.0 with the dependencies pinned in
 [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json).
@@ -186,7 +186,7 @@ On a finite graph we may take $D=N$.
 We checked all 320 Lean modules locally and replayed the proofs. The four registered theorems have proofs.
 We have also verified the two distributional limits. We await approval of their statements before registration.
 
-[Proof outline](docs/PLAN.md) ·
+[Detailed verification report](docs/STATUS.md) · [Proof outline](docs/PLAN.md) ·
 [Formalisation conventions](docs/DEVIATIONS.md) · [Source notes](docs/FINDINGS.md)
 
 ### Reproducing the checks
