@@ -156,7 +156,7 @@ private lemma skeleton_time_increment (v : V) {m n : ℕ} (hmn : m ≤ n) :
   exact h
 
 include hw hm hc hχ in
-private lemma first_clock_le (n : ℕ) :
+lemma first_clock_le (n : ℕ) :
     let s := skeleton hG w ℓ ρ χ
     let e : G.Dart := ⟨((s n).pos, (s (n + 1)).pos), adj_skeleton_pos_succ hG w ℓ ρ χ n⟩
     χ e 0 ≤ w ((s (n + 1)).localTime e.snd) * ((s (n + 1)).localTime e.fst - ℓ e.fst) := by

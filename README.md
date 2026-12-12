@@ -11,7 +11,7 @@ The pinned LaTeX source and bibliography are in [`paper/`](paper/).
 
 | Result | Paper lines | Status |
 | --- | --- | --- |
-| Theorem 1.2(a): finite range of the strongly reinforced VRJP on bounded-degree graphs | 136–139 | statement frozen (approved), proof open |
+| Theorem 1.2(a): finite range of the strongly reinforced VRJP on bounded-degree graphs | 136–139 | **proved** in [Thm12a.lean](NonlinearVRJP/Frozen/Thm12a.lean) |
 | Theorem 1.2(b): a unique vertex with infinite local time; star-shaped localisation | 140–148 | statement frozen (approved), proof open |
 | Theorem 1.3, law of large numbers for the rescaled local times | 153–164 | **proved** in [Thm13LLN.lean](NonlinearVRJP/Frozen/Thm13LLN.lean) |
 | ODE well-posedness for Theorem 1.3 (line 158) | 157–158, 2232–2236 | **proved** (frozen anchor sealed) |
@@ -19,6 +19,10 @@ The pinned LaTeX source and bibliography are in [`paper/`](paper/).
 | Corollary 1.4: Gaussian free field limit at fixed times | 174–179 | ODE and variance integral proved, distributional limit open |
 
 See [`docs/STATUS.md`](docs/STATUS.md) for the dated, declaration-level status.
+
+## Proof of finite range
+
+We count the vertices visited by the first `N` jumps. At the first visit to a vertex or one of its neighbours, all the clocks based at these vertices are still unused. When the nearby local times are bounded, we have a uniform positive probability of staying in this ball. Otherwise, a previously visited vertex nearby has a large first clock. Summing over vertices, we obtain a bound on the expected number of visited vertices that is uniform in `N`. See [the proof](NonlinearVRJP/Provider/FiniteRange.lean).
 
 ## Proof of the law of large numbers
 
@@ -33,6 +37,7 @@ For the exponential clock construction of Section 2 we prove uniform convergence
 | Prop 3.3, analytic step: Grönwall inequality for right Dini derivatives | `NonlinearVRJP.le_exp_neg_mul_of_liminf_slope` |
 | Section 2 construction: adjacency, jump/local-time formulas, monotonicity, conservation, consistency of `L(v, t)` at jump times | `NonlinearVRJP/Construction/Skeleton.lean` |
 | Proposition 2.2 under the assumptions of Theorem 1.2 | `NonlinearVRJP.ae_tendsto_skeleton_time_of_bounded_degree` |
+| Proposition 3.2 at jump times | `NonlinearVRJP.exists_conditional_confinement` |
 | Lemma 5.10(a), finite crossings, and the characterisation of infinite visits | `NonlinearVRJP.ae_bddAbove_jumps_of_totalLocalTime_ne_top`, `NonlinearVRJP.ae_infinite_visits_iff` |
 
 ## Building
@@ -43,7 +48,7 @@ pinned by commit.
 
 ```bash
 lake exe cache get   # Mathlib binary cache, where reachable
-lake build NonlinearVRJP NonlinearVRJP.Frozen.OdeWellPosed NonlinearVRJP.Frozen.Thm13LLN
+lake build NonlinearVRJP NonlinearVRJP.Frozen.Thm12a NonlinearVRJP.Frozen.OdeWellPosed NonlinearVRJP.Frozen.Thm13LLN
 python3 scripts/check_frozen.py
 ```
 

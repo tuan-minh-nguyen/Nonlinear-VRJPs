@@ -15,3 +15,9 @@ public import NonlinearVRJP.Localisation.Star
 public import NonlinearVRJP.Localisation.NonExplosion
 public import NonlinearVRJP.Analysis.DeviationEvent
 public import NonlinearVRJP.Localisation.CrossingLimits
+public import NonlinearVRJP.Localisation.Confinement
+public import NonlinearVRJP.Localisation.EntryPath
+public import NonlinearVRJP.Localisation.FirstHit
+public import NonlinearVRJP.Localisation.FirstStarCover
+public import NonlinearVRJP.Localisation.VisitCount
+public import NonlinearVRJP.Localisation.RangeCounting

@@ -1,15 +1,21 @@
 # Verification status, 12 December 2026
 
-We proved the law of large numbers in Theorem 1.3, line 164 of `paper/main.tex`, with the approved exponential clock construction. We retain every binder of the approved statement. The clock arrays may have arbitrary dependence across different scales. See [the proof outline](PLAN.md) and [the Lean proof](../NonlinearVRJP/Provider/LocalTimeLLN.lean).
+We proved Theorem 1.2(a) and the law of large numbers in Theorem 1.3, lines 136–139 and 164 of `paper/main.tex`, with the approved exponential clock construction. We retain every binder of the approved statement. The clock arrays may have arbitrary dependence across different scales. See [the proof outline](PLAN.md), [the finite range proof](../NonlinearVRJP/Provider/FiniteRange.lean) and [the law of large numbers](../NonlinearVRJP/Provider/LocalTimeLLN.lean).
 
 | Result | Lean declaration | Status |
 | --- | --- | --- |
-| Theorem 1.2(a) | `NonlinearVRJP.finite_range_ae` | Open |
+| Theorem 1.2(a) | `NonlinearVRJP.finite_range_ae` | Proved |
 | Theorem 1.2(b) | `NonlinearVRJP.exists_unique_vertex_totalLocalTime_eq_top_ae` | Open |
 | ODE in Theorem 1.3 | `NonlinearVRJP.ode_wellPosed` | Proved |
 | Theorem 1.3, law of large numbers | `NonlinearVRJP.tendsto_rescaled_localTime` | Proved |
 | Theorem 1.3, Gaussian fluctuations | No approved declaration | Open |
 | Corollary 1.4 | No approved declaration for the distributional limit | Open |
+
+## Verification of finite range
+
+We checked the approved statement against lines 95–116, 125–129 and 136–139, using conventions D1–D4. Its SHA-256 digest from `theorem` to just before the proof assignment is `9d35120087818254e3567680e86e6c9501f6348bcb2e62af09c8957fa2292a76`. The original file digest is recorded in [the manifest](../frozen/manifest.json). We derive countability of the graph from connectedness and local finiteness. We require neither differentiability nor either scaling condition in part (b). The proof of `Provider.finite_range_ae` depends only on `propext`, `Classical.choice` and `Quot.sound`.
+
+For Proposition 3.2, `exists_conditional_confinement` proves a uniform positive lower bound on the conditional probability of staying within distance one of the starting vertex at every jump. With measurable clocks the conditioning σ-algebra is precisely that of line 395. For clocks measurable up to null sets, we take its intersection with the ambient σ-algebra. We also proved the corresponding estimate on first entry at a neighbour. Using this estimate and the counting argument in [the proof outline](PLAN.md), we prove finite range without the geometric tail estimate of Theorem 3.1. The cut-set bound in Proposition 3.3 and the geometric tail estimate remain open.
 
 ## Verification of the law of large numbers
 
@@ -38,7 +44,7 @@ For every positive integer `n`, `nullMeasurableSet_rescaled_localTime_deviation`
 
 We proved non-explosion under the initial-time and weight assumptions of Theorem 1.2, using the first exponential clocks on directed trails. We also proved Lemma 5.10(a) on locally finite graphs. Almost surely a vertex is visited infinitely often exactly when it or a neighbour has infinite local time.
 
-For Theorem 1.2(a), `finite_range_ae_of_confinement` proves the iteration and the reduction from the three probability estimates at lines 558–576. The bounds on the cut-set local times, the outward jump and subsequent confinement still require proofs. For Theorem 1.2(b), `ae_star_of_local_exclusion` proves all the visit conclusions on the event of finite range and no two vertices of infinite local time at distance one or two. The pair exclusions remain open.
+For Theorem 1.2(b), `ae_star_of_local_exclusion` proves all the visit conclusions on the event of finite range and no two vertices of infinite local time at distance one or two. The pair exclusions remain open.
 
 For continuous monotone weights, `ae_tendsto_jumps_div_localTime` proves convergence of the number of crossings from a vertex with infinite local time to one with finite local time, divided by the local time at the starting vertex, to the final weight at the destination. We also proved `ae_eventually_incoming_bounds` at jump times. The lower bound there involves the mass of the adjacent vertices in the chosen set. The comparison with the entire cluster in Lemma 5.10(c) still needs the lower bound in part (b).
 
@@ -63,8 +69,8 @@ For the Gaussian fluctuation theorem and Corollary 1.4, we verified the explicit
 ## Repository checks
 
 ```text
-DRAFT_ANCHORS: 2 NonlinearVRJP/Frozen/Thm12a.lean NonlinearVRJP/Frozen/Thm12b.lean
+DRAFT_ANCHORS: 1 NonlinearVRJP/Frozen/Thm12b.lean
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
-SEALED_THIS_TURN: 1 NonlinearVRJP.tendsto_rescaled_localTime
+SEALED_THIS_TURN: 2 NonlinearVRJP.finite_range_ae NonlinearVRJP.tendsto_rescaled_localTime
 ```

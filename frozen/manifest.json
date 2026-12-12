@@ -20,12 +20,15 @@
       "source_lines": "136–139",
       "path": "NonlinearVRJP/Frozen/Thm12a.lean",
       "export": "NonlinearVRJP.finite_range_ae",
-      "state": "DRAFT_SORRY",
-      "allowed_body": "by sorry",
+      "state": "PROVED",
+      "allowed_body": "by exact NonlinearVRJP.Provider.finite_range_ae hconn hdeg ℓ hℓ w hw hℓ_inf hℓ_sup hw_int hw_mono ρ P χ hχ_indep hχ_law",
       "provider": "NonlinearVRJP.Provider.finite_range_ae",
       "approved": "2026-12-12, author, lean-proposed-statements-v1",
-      "declaration_sha256": "ec96f5c86386b01a083c1a0aafa5f6649141fa2222e2247c4a1392401b08947a",
-      "file_sha256": "f37c9ba17eafdcdcaee014c07ba9d3ec403ac4bf50a5b39f957c2f0336d89fdc"
+      "declaration_sha256": "9eb505ae28aeacfd4f530ae911fc4c68cc9f43e21968e04cc118acd40facfbf4",
+      "file_sha256": "b0724b5574754cd15de8ce0cf5f7821707361e169951ff5840e29f7710bb5e57",
+      "approved_draft_sha256": "f37c9ba17eafdcdcaee014c07ba9d3ec403ac4bf50a5b39f957c2f0336d89fdc",
+      "statement_sha256": "9d35120087818254e3567680e86e6c9501f6348bcb2e62af09c8957fa2292a76",
+      "sealed": "2026-12-12. The approved statement is unchanged. We replaced the proof body and imported the provider."
     },
     {
       "id": "Thm12b",
