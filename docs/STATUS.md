@@ -5,7 +5,7 @@ We proved Theorem 1.2(a) and the law of large numbers in Theorem 1.3, lines 136�
 | Result | Lean declaration | Status |
 | --- | --- | --- |
 | Theorem 1.2(a) | `NonlinearVRJP.finite_range_ae` | Proved |
-| Theorem 1.2(b) | `NonlinearVRJP.exists_unique_vertex_totalLocalTime_eq_top_ae` | Partial, uniqueness open |
+| Theorem 1.2(b) | `NonlinearVRJP.exists_unique_vertex_totalLocalTime_eq_top_ae` | Reduced to Proposition 4.1 with $\Psi=0$, uniqueness open |
 | ODE in Theorem 1.3 | `NonlinearVRJP.ode_wellPosed` | Proved |
 | Theorem 1.3, law of large numbers | `NonlinearVRJP.tendsto_rescaled_localTime` | Proved |
 | Theorem 1.3, Gaussian fluctuations | No approved declaration | Open |
@@ -13,7 +13,13 @@ We proved Theorem 1.2(a) and the law of large numbers in Theorem 1.3, lines 136�
 
 The [README](../README.md#verification-status) lists every numbered result in the manuscript, including both appendices.
 
-We checked all 159 non-draft project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 1438 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked the finite range and law of large numbers statements against independently written types.
+We checked all 192 non-draft project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 1814 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked the finite range and law of large numbers statements against independently written types.
+
+## Scaling exponent in Theorem 1.2(b)
+
+In [the frozen draft](../NonlinearVRJP/Frozen/Thm12b.lean#L51) Lean infers a natural number for the untyped exponent $\beta$. In [lines 140–144 of the manuscript](../paper/main.tex#L140) we allow any real $\beta>1$. The distinction matters for $w(t)=t^{3/2}$. We may take $\beta=3/2$ and $C=1$. For integer $\beta\ge2$ the ratio $\lambda^{3/2-\beta}$ is unbounded as $\lambda$ decreases to zero.
+
+We proved [the reduction](../NonlinearVRJP/Localisation/Nonconvergence.lean#L121) for real exponents. We checked it separately against both the frozen draft and the version with a real exponent, retaining the alternative of a positive-probability convergence event in each check. The frozen declaration is unchanged. A versioned correction requires author approval.
 
 ## Conditional jump law
 
@@ -65,13 +71,16 @@ For Proposition 5.9 we proved an eventual lower bound on the ratio of the local 
 | Proposition 4.2, finite graph identities for the explicit solution | `gen_poissonQ`, `poissonQ_gen`, `sum_poissonQ`, `sum_invariant_mul_poissonQ` |
 | Proposition 5.1(a), paths and moments | `ae_isCadlag_compensatedPhi`, `exists_bound_compensatedPhi`, `memLp_compensatedPhi_at_time` |
 | Proposition 5.1(a), carré du champ | `gen_phi_sq_sub_two_mul_gen_phi`, `bracketIntegrand_eq` |
+| Proposition 5.1(a), martingale and predictable quadratic variation | `integral_jump_compensation`, `integral_pairProcess_holding`, `martingale_compensatedPhi_bracket` |
 | Proposition 5.1(b), explicit solution | `phiPartial_eq_sum`, `intervalIntegrable_phiPartial`, `phiDrift_eq_integral` |
 | Proposition 5.2, explicit solution | `integral_occupation`, `reciprocalTime_sub_eq`, `ae_reciprocalTime_sub_eq` |
 | Lemma 5.4 | `abs_kappa_le_of_adj`, `le_abs_kappa`, `abs_derivWithin_kappaCurve_le_of_adj` |
 | Proposition 5.5, convergence and tail bounds | `ae_pair_limit_of_liminf_pos`, `eventually_bracketTail_of_adj`, `abs_phiPartial_le_of_adj` |
 | Lemma 5.6 | `abs_kappa_le_of_dist_eq_two`, `le_sum_abs_kappa_of_dist_eq_two`, `abs_derivWithin_kappaCurve_le_of_dist_eq_two` |
 | Proposition 5.7, convergence and tail bounds | `ae_pair_limit_of_liminf_pos`, `eventually_integral_exitRate_le`, `exists_bracketTail_of_dist_eq_two`, `ae_pair_bracket_tails` |
-| Propositions 5.5 and 5.7, time change, variation and stopping times | `exists_timeChange_ae_pair_estimates`, `ae_pair_variation_and_jumps`, `condExp_sq_jumpAt_stoppingTime` |
+| Propositions 5.5 and 5.7, measurability | `measurableSet_pair_ratios`, `measurableSet_separated`, `stronglyAdapted_phiDrift`, `adapted_jump_bounds` |
+| Propositions 5.5 and 5.7, time change, variation and stopping times | `exists_timeChange_ae_pair_bracket`, `ae_phiDrift_paths`, `ae_pair_variation_and_jumps_nnreal`, `condExp_sq_jumpAt_stoppingTime_right` |
+| Propositions 5.5 and 5.7, hypotheses of Proposition 4.1 | `ZeroDriftConditions.centred`, `exists_timeChange_pair_conditions` |
 | Proposition 5.9 | `exists_neighbour_localTime_lower_bound` |
 | Lemma 5.10(a) | `ae_bddAbove_jumps_of_totalLocalTime_ne_top`, `finite_crossings_iff` |
 | Lemma 5.10(b) | `two_le_dist_of_notMem`, `exists_dist_eq_two_of_finite_range`, `exists_cluster_localTime_lower_bound` |
@@ -79,13 +88,16 @@ For Proposition 5.9 we proved an eventual lower bound on the ratio of the local 
 | Lemma 5.10(d) | `exists_cluster_rate_bounds` |
 | Proposition 5.11 | `exists_localTime_ratio_of_finite_range`, `ae_cluster_comparison_and_linear_growth` |
 | Theorem 1.2(b), restriction to finite balls | `skeleton_induce`, `totalLocalTime_induce`, `ae_star_or_ball_pair` |
-| Theorem 5.8, reduction to Propositions 5.5 and 5.7 | `eventually_linear_of_finite_range`, `liminf_min_weight_div_sum_pos`, `ae_unique_or_pair` |
+| Theorem 5.8, reduction to Proposition 4.1 | `ae_unique_or_pair`, `ae_no_pair_or_convergence`, `ae_unique_or_convergence` |
+| Theorem 1.2(b), reduction to Proposition 4.1 | `clock_law_completion`, `ae_star_or_convergence` |
 
 For Lemma 5.10(b)–(d), we take a deterministic upper bound on the number of vertices in a cluster. The number of vertices in the finite graph suffices. In part (c) we count arrivals strictly before the specified real time.
 
-We work with the explicit Poisson solution in Propositions 5.1 and 5.2. The semigroup integral in Proposition 4.2 and the author ruling on [D8](DEVIATIONS.md) remain outstanding. We have verified the drift integral and the pathwise decomposition. We have yet to prove that the compensated process is a local martingale with the stated predictable quadratic variation. For both distances we prove integrability on the tail and the two-sided bounds for the integral of $\Lambda_{ij}$ on the respective events. The constants may depend on the sample path. We choose one deterministic time change for both distances. We prove the total variation estimate and the conditional jump inequalities at stopping times. At distance two these last estimates hold without stopping the process at the first violation of an occupation bound.
+In Propositions 5.1 and 5.2 we work with the explicit Poisson solution. The semigroup integral in Proposition 4.2 and the author ruling on [D8](DEVIATIONS.md) remain outstanding. In [Proposition 5.1(a)](../NonlinearVRJP/Poisson/Martingale.lean#L96) we prove the two martingale identities and identify the predictable quadratic variation in the completed right-continuous filtration of the position. We also prove the drift formula and the pathwise decomposition.
 
-For Theorem 1.2(b), `ae_star_of_local_exclusion` proves uniqueness and the visit conclusions on the event of finite range and no two vertices of infinite local time at distance one or two. We have proved finite range. Using Proposition 5.11 and conservation of local times on the range of the process, we proved that every vertex of infinite local time eventually accounts for a common positive fraction of the elapsed time. This holds on both finite and infinite graphs of bounded degree. On a finite graph we reduced uniqueness to Propositions 5.5 and 5.7. On a graph of bounded degree we prove that almost surely either all three conclusions of Theorem 1.2(b) hold or one of the pair events occurs for the restricted clocks in every sufficiently large ball. We still need to prove the two non-convergence results on finite graphs.
+For Propositions 5.5 and 5.7 we verify the [hypotheses of Proposition 4.1](../NonlinearVRJP/Poisson/ZeroDrift.lean#L37) with $\Psi=0$ and [convergence on each pair event](../NonlinearVRJP/Poisson/PairConditions.lean#L83). The same deterministic time change works at both distances. We prove the estimates at distance two on the original process.
+
+We prove the [finite-graph reduction](../NonlinearVRJP/Localisation/Nonconvergence.lean#L104) and the [reduction for graphs of bounded degree](../NonlinearVRJP/Localisation/Nonconvergence.lean#L121) on arbitrary probability spaces. In each case, failure of the almost sure conclusion requires an event of positive probability on the completed space on which the centred process converges to zero under the zero-drift hypotheses. The remaining step is to exclude this alternative by [Raimond and Tarrès, Theorem 2.1.1, as cited in Proposition 4.1](../paper/main.tex#L612). We have neither proved nor assumed this external theorem in Lean.
 
 For the Gaussian fluctuation theorem and Corollary 1.4, we verified the explicit ODE in the equal-initial-time case and the scalar variance and covariance integrals in `Analysis/EqualInitial.lean`. The distributional limits and the quantitative estimates in lines 2239–2241 remain open.
 

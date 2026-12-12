@@ -63,20 +63,20 @@ Since $bd e^{-A}<1$, the bound on $H_N$ is uniform in $N$. We conclude by the fi
 
 | Node | Lines | Needs | Status |
 | --- | --- | --- | --- |
-| Prop 4.1, Raimond–Tarrès non-convergence | 612–658 | | `X` (must be proved: continuous-time semimartingales) |
+| Prop 4.1, Raimond–Tarrès non-convergence | 612–658 | | `X`, the case $\Psi=0$ suffices for 1.2(b) |
 | Poisson equation via explicit `Q` (D8) | 664–814 | | `P` for the VRJP generator, D8 ruling pending |
 | Prop A.1, weighted directed matrix-tree theorem | 2349–2357 | | `-` |
-| Prop 5.1(a), martingale and predictable quadratic variation | 882–924 | conditional jump law | càdlàg paths, moment bounds and carré du champ proved, martingale and bracket open |
+| Prop 5.1(a), martingale and predictable quadratic variation | 882–924 | conditional jump law | `P` for the explicit solution |
 | Prop 5.1(b), drift integral | 888–893, 925–934 | derivatives of the explicit Poisson solution | `P` for the explicit solution |
 | Prop 5.2, decomposition of `R_i − R_j` | 942–959 | occupation formula, explicit Poisson solution | `P` for the explicit solution |
 | Prop 5.3, tree and forest formulas | 982–995 | A.1 | `-` |
 | Lemmas 5.4 and 5.6, bounds on κ | 996–1067, 1291–1373 | maximum principle and differentiation of the Dirichlet solution | `P` |
-| Props 5.5 and 5.7, pairs at distances one and two | 1068–1290, 1374–1598 | 4.1, 5.1, 5.2, 5.4, 5.6 | convergence, integral estimates, variation and conditional jump bounds proved, probability estimates open |
+| Props 5.5 and 5.7, pairs at distances one and two | 1068–1290, 1374–1598 | 4.1, 5.1, 5.2, 5.4, 5.6 | hypotheses of 4.1 and convergence proved, nullity open |
 | Prop 5.9, `L(i)/L(𝒩_i)` bounded below | 1623–1732 | clock averages and the first scaling inequality | `P` |
 | Lemma 5.10(a)–(d), crossings and comparisons within each cluster | 1739–1806 | 5.9, clock averages and weight scaling | `P` |
 | Prop 5.11, comparison between distinct clusters | 1810–2111 | 5.9, crossing limits and return counts | `P` |
-| Theorem 5.8, finite graph | 1605–2167 | 5.5, 5.7, 5.10, 5.11 | reduced to the two probability estimates in 5.5 and 5.7 |
-| **Theorem 1.2(b)** | 140–148, 2172–2183 | pair exclusions, 1.2(a) | `S`, reduced to the two pair events in finite balls |
+| Theorem 5.8, finite graph | 1605–2167 | 5.5, 5.7, 5.10, 5.11 | reduced to 4.1 with $\Psi=0$ |
+| **Theorem 1.2(b)** | 140–148, 2172–2183 | pair exclusions, 1.2(a) | `S`, reduced to 4.1 with $\Psi=0$ on the completed space |
 
 ### Poisson equation and the two pair estimates
 
@@ -92,6 +92,16 @@ $$
 
 By the maximum principle the maximum is attained at $i$ and the minimum at $j$. For adjacent vertices we bound the difference at the endpoints using the equation at $i$. At distance two we compare both endpoints with a common neighbour. To estimate the derivative with respect to $z_k$, we vary only $r_k$. Applying the maximum principle to the difference of the two solutions off $k$, we control the change of $u_k-u_h$. We then pass to the derivative, including the right derivative at the lower endpoint. This proof of Lemmas 5.4 and 5.6 is independent of Proposition 5.3.
 
+For Proposition 5.1(a), we condition on the jump history. In [SignedCompensation.lean](../NonlinearVRJP/Construction/SignedCompensation.lean#L43) we integrate a function of the history, the next jump time and the traversed edge against the conditional jump law. We replace this expectation by the integral up to the next jump with the appropriate rate. In [PairCompensation.lean](../NonlinearVRJP/Poisson/PairCompensation.lean#L51) we sum over the directed edges. For each holding interval we prove that the expected increments vanish when tested against any event observable at the earlier time.
+
+In [Martingale.lean](../NonlinearVRJP/Poisson/Martingale.lean#L96) we sum up to the $n$th jump. By non-explosion and the deterministic bounds on compact time intervals, we can let $n$ tend to infinity. In the completed right-continuous filtration of the position we prove the martingale property of both $M_{ij}$ and
+
+$$
+M_{ij}(t)^2-\int_0^t\Lambda_{ij}(u)\,du.
+$$
+
+We choose a continuous nondecreasing predictable version of the integral, starting at zero. Outside one null set the formula for its increments holds for all pairs of times.
+
 Along a path we integrate the spatial part of the generator by changing variables on each holding interval. In [Decomposition.lean](../NonlinearVRJP/Poisson/Decomposition.lean) we prove the identity in Proposition 5.2 and the drift formula in Proposition 5.1(b). In [PairLimit.lean](../NonlinearVRJP/Poisson/PairLimit.lean) we prove the limit in lines 1091–1105 and 1415–1421 on the respective events.
 
 In [SeparatedTail.lean](../NonlinearVRJP/Poisson/SeparatedTail.lean#L120) we prove both estimates on a single event of probability one. On the event in Proposition 5.5 we take $p=3$. On the event in Proposition 5.7, including separation of the vertices of infinite local time, we take $p=2$. For each pair on the corresponding event there are positive constants $b,B$, possibly depending on the path, such that for all sufficiently large $t$ we have
@@ -102,7 +112,7 @@ b\int_{t+\sum_v\ell_v}^{\infty}\frac{du}{w(u)^p}
 \le B\int_{t+\sum_v\ell_v}^{\infty}\frac{du}{w(u)^p}.
 $$
 
-At distance two we first bound the [integrated exit rate](../NonlinearVRJP/Poisson/ExitIntegral.lean#L35) by a constant times $1+t$. We apply the strong law to the exponential clocks at jump times and interpolate on each holding interval. Using this bound on [successive intervals](../NonlinearVRJP/Poisson/LinearIntegral.lean#L31) with endpoints $u$ and $2u$, we prove integrability and the upper estimate. For the lower estimate we integrate over the times spent at $i$. The identification of this integral with the predictable quadratic variation and the probabilistic non-convergence arguments remain open.
+At distance two we first bound the [integrated exit rate](../NonlinearVRJP/Poisson/ExitIntegral.lean#L35) by a constant times $1+t$. We apply the strong law to the exponential clocks at jump times and interpolate on each holding interval. Using this bound on [successive intervals](../NonlinearVRJP/Poisson/LinearIntegral.lean#L31) with endpoints $u$ and $2u$, we prove integrability and the upper estimate. For the lower estimate we integrate over the times spent at $i$. In [PairBracket.lean](../NonlinearVRJP/Poisson/PairBracket.lean#L75) we prove the existence of the finite limit of the predictable bracket on each event and verify both bracket estimates of Proposition 4.1.
 
 ### Estimates for the non-convergence argument
 
@@ -114,7 +124,9 @@ $$
 \frac{r_k(u)}{r_k(t)}\le C_k\frac{U(u)}{U(t)}.
 $$
 
-Using the occupation formula, we integrate the derivative of $-1/w$ with respect to local time at each vertex. In [PairVariation.lean](../NonlinearVRJP/Poisson/PairVariation.lean) we prove that the total variation of $A_{ij}$ on $(t,\infty)$ is $o(\sqrt{R_p(t)})$ on the respective events. For every $s\ge t$ we bound the absolute jump of $M_{ij}$ by $1/(r_i(t)r_j(t))$ at distance one and by $2/(w(\ell_*)\min(r_i(t),r_j(t)))$ at distance two. The squares of these bounds are $o(R_p(t))$. In [JumpFiltration.lean](../NonlinearVRJP/Poisson/JumpFiltration.lean) we derive the conditional second moment inequalities for stopping times. We work with the original process at distance two.
+Using the occupation formula, we integrate the derivative of $-1/w$ with respect to local time at each vertex. In [PairVariation.lean](../NonlinearVRJP/Poisson/PairVariation.lean) we prove that the total variation of $A_{ij}$ on $(t,\infty)$ is $o(\sqrt{R_p(t)})$ on the respective events. For every $s\ge t$ we bound the absolute jump of $M_{ij}$ by $1/(r_i(t)r_j(t))$ at distance one and by $2/(w(\ell_*)\min(r_i(t),r_j(t)))$ at distance two. The squares of these bounds are $o(R_p(t))$. In [JumpStopping.lean](../NonlinearVRJP/Poisson/JumpStopping.lean#L110) we prove the conditional second moment inequalities for stopping times in the filtration of Proposition 5.1. We work with the original process at distance two.
+
+In [PairConditions.lean](../NonlinearVRJP/Poisson/PairConditions.lean#L83) we verify all the hypotheses together for $\Psi=0$. We take $Z=M_{ij}+A_{ij}-\varrho_{ij}$, where $\varrho_{ij}$ is the deterministic limit in lines 1091–1105. We prove that $Z$ converges to zero on each of the two events. We still need the non-convergence assertion of [Proposition 4.1](../paper/main.tex#L612) to exclude convergence on an event of positive probability.
 
 ### Local time comparisons
 
@@ -131,6 +143,8 @@ Using conservation of local times over the finite range, we obtain a positive lo
 ### Restriction to finite balls
 
 In [InducedPath.lean](../NonlinearVRJP/Localisation/InducedPath.lean) we restrict the same clock array to an induced subgraph. If the original path stays in the subgraph, the unique minimising neighbour remains available at every jump. We prove equality of all jump times, visited vertices and local times on the subgraph. By finite range, almost surely the path stays in every sufficiently large ball centred at the initial vertex. In [BallTransfer.lean](../NonlinearVRJP/Localisation/BallTransfer.lean#L121) we prove that failure of the conclusions of Theorem 1.2(b) requires a pair event in each such ball, outside a single null set.
+
+In [ClockCompletion.lean](../NonlinearVRJP/Construction/ClockCompletion.lean#L31) we retain independence and the marginal laws on completing the probability space. We can therefore start with the original clock array in Theorem 1.2(b). In [Nonconvergence.lean](../NonlinearVRJP/Localisation/Nonconvergence.lean#L121) we prove that either all three conclusions hold almost surely or there is an event of positive probability on which a centred process satisfying the zero-drift hypotheses of Proposition 4.1 converges to zero almost surely. The second alternative concerns real processes alone. We have yet to rule it out in Lean.
 
 ## Theorem 1.3, law of large numbers (lines 153–164)
 
