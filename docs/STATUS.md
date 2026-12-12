@@ -13,7 +13,7 @@ We proved both parts of Theorem 1.2, both limits in Theorem 1.3 and Corollary 1.
 
 The [README](../README.md#verification-status) lists every numbered result in the manuscript, including both appendices.
 
-We checked all 278 project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 2285 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked the finite range, localisation and law of large numbers statements against independently written types. We checked the two proposed Gaussian statements separately. Neither has been registered.
+We checked all 301 project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 2442 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked the finite range, localisation and law of large numbers statements against independently written types. We checked the two proposed Gaussian statements separately. Neither has been registered.
 
 ## Scaling exponent in Theorem 1.2(b)
 
@@ -35,7 +35,7 @@ We assume bounded degrees, initial local times bounded above and bounded away fr
 
 We checked the approved statement against lines 95–116, 125–129 and 136–139, using conventions D1–D4. Its SHA-256 digest from `theorem` to just before the proof assignment is `9d35120087818254e3567680e86e6c9501f6348bcb2e62af09c8957fa2292a76`. The original file digest is recorded in [the manifest](../frozen/manifest.json). We derive countability of the graph from connectedness and local finiteness. We require neither differentiability nor either scaling condition in part (b). The proof of `Provider.finite_range_ae` depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
-For Proposition 3.2, `exists_conditional_confinement` proves a uniform positive lower bound on the conditional probability of staying within distance one of the starting vertex at every jump. With measurable clocks the conditioning σ-algebra is precisely that of line 395. For clocks measurable up to null sets, we take its intersection with the ambient σ-algebra. We also proved the corresponding estimate on first entry at a neighbour. Using this estimate and the counting argument in [the proof outline](PLAN.md), we prove finite range without the geometric tail estimate of Theorem 3.1. The cut-set bound in Proposition 3.3 and the geometric tail estimate remain open.
+For Proposition 3.2, `exists_conditional_confinement` proves a uniform positive lower bound on the conditional probability of staying within distance one of the starting vertex at every jump. With measurable clocks the conditioning σ-algebra is precisely that of line 395. For clocks measurable up to null sets, we take its intersection with the ambient σ-algebra. We also proved the corresponding estimate on first entry at a neighbour. Counting first visits by distance, we prove the [geometric bound in Theorem 3.1](../NonlinearVRJP/Provider/GeometricRange.lean#L232) and deduce finite range. Separately, we prove the [conditional tail in Proposition 3.3](../NonlinearVRJP/Localisation/CutLocalTime.lean#L74) and strict positivity of the denominator.
 
 ## Verification of the law of large numbers
 
@@ -95,7 +95,7 @@ For Proposition 5.9 we proved an eventual lower bound on the ratio of the local 
 
 For Lemma 5.10(b)–(d), we take a deterministic upper bound on the number of vertices in a cluster. The number of vertices in the finite graph suffices. In part (c) we count arrivals strictly before the specified real time.
 
-In Propositions 5.1 and 5.2 we work with the explicit Poisson solution. The semigroup integral in Proposition 4.2 and the author ruling on [D8](DEVIATIONS.md) remain outstanding. In [Proposition 5.1(a)](../NonlinearVRJP/Poisson/Martingale.lean#L96) we prove the two martingale identities and identify the predictable quadratic variation in the completed right-continuous filtration of the position. We also prove the drift formula and the pathwise decomposition.
+In Propositions 5.1 and 5.2 we work with the explicit Poisson solution. We have verified [its equality to the semigroup integral](../NonlinearVRJP/Poisson/PoissonIntegral.lean#L78) and proved Proposition 4.2 for all finite irreducible chains. In [Proposition 5.1(a)](../NonlinearVRJP/Poisson/Martingale.lean#L96) we prove the two martingale identities and identify the predictable quadratic variation in the completed right-continuous filtration of the position. We also prove the drift formula and the pathwise decomposition.
 
 For Propositions 5.5 and 5.7 we verify the [hypotheses of Proposition 4.1](../NonlinearVRJP/Poisson/ZeroDrift.lean#L41) with $\Psi=0$ and [convergence on each pair event](../NonlinearVRJP/Poisson/PairConditions.lean#L85). The same deterministic time change works at both distances. We prove the estimates at distance two on the original process.
 
@@ -122,6 +122,10 @@ For Corollary 1.4 we construct the pinned vector, prove the density in [line 171
 
 | Paper | Lean declaration | File |
 | --- | --- | --- |
+| Theorem 3.1 | Provider.prob_position_outwardBoundary_le_geometric | [Hitting probabilities](../NonlinearVRJP/Provider/GeometricRange.lean#L232) |
+| Proposition 3.3 | conditional_cut_localTime | [Cut-set occupation](../NonlinearVRJP/Localisation/CutLocalTime.lean#L74) |
+| Proposition 4.2 | Poisson.poissonIntegral_apply, Poisson.poissonIntegral_diag, Poisson.poissonQ_eq_integral | [Semigroup integral](../NonlinearVRJP/Poisson/PoissonIntegral.lean#L47) |
+| Lemma 6.1 | quantitative_averaging | [Second moment](../NonlinearVRJP/Analysis/QuantitativeAveraging.lean#L35) |
 | Proposition 5.3 | Poisson.det_reduced, Poisson.cofactor_reduced | [Degree weights](../NonlinearVRJP/Poisson/ForestWeight.lean#L56) |
 | Proposition A.1 | DirectedForest.det_delete, DirectedForest.cofactor_delete | [Directed spanning forests](../NonlinearVRJP/Appendix/MatrixTree.lean#L93) |
 | Lemma B.1 | exp_fromBlocks_upper, exp_fromBlocks_zero_upper | [Block exponential](../NonlinearVRJP/Appendix/BlockExponential.lean#L89) |

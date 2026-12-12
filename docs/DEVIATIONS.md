@@ -2,7 +2,7 @@
 
 Deliberate differences between the Lean formalization and `paper/main.tex`.
 Each needs an author ruling before any declaration that depends on it is frozen.
-D1–D7 were approved on 2026-12-12 together with the v1 statements. D8 (a proof route only) is still pending.
+D1–D7 were approved on 2026-12-12 together with the v1 statements. We have proved the identification in D8. We record no new author ruling.
 
 | ID | Location | Difference | Reason | Ruling |
 | --- | --- | --- | --- | --- |
@@ -13,4 +13,4 @@ D1–D7 were approved on 2026-12-12 together with the v1 statements. D8 (a proof
 | D5 | 144 | `liminf_{t→∞} w(ct)/w(t) > 0` is encoded as `∃ ε > 0, ∀ᶠ t in atTop, ε ≤ w(ct)/w(t)`. | Mathlib's real `liminf` of an unbounded sequence returns a junk value, so `0 < liminf` would be wrong when the ratio tends to `+∞`. | APPROVED 2026-12-12 (author approved the v1 statements that embody it) |
 | D6 | 147 | Uniqueness is read as applying to "`L(v, ∞) = ∞`" alone. The neighbour and distance-2 properties are then asserted for that vertex. | Matches Theorem 5.8 (1605–1607) and the proof at 2172–2183. | APPROVED 2026-12-12 (author approved the v1 statements that embody it) |
 | D7 | 157–158 | `y` is universally quantified as any solution of the ODE on `[0, ∞)` (derivative within `[0, ∞)`). Existence and uniqueness is a separate frozen theorem. | Avoids defining `y` by choice before its `∃!` theorem is proved (frozen-anchor rule for characterised definitions). | APPROVED 2026-12-12 (author approved the v1 statements that embody it) |
-| D8 | 664–680, 682–814 (Prop 4.2), 2362–2378 (Lemma B.1) | Proof route: `Q(z)` is defined by the explicit formula `Q_ij = π_j(π^{(j)} − e_i^{(j)})(H^{(j)})^{-1}1ᵀ` of Proposition 4.2, and the Poisson equation `I − Π = HQ = QH` is proved by linear algebra. The integral `∫_0^∞(Π − e^{tH})dt` and Lemma B.1 are not formalized. | `Q`, `φ_{ij}` and `κ` occur only inside proofs, never in a main statement. Downstream uses (Props 5.1, 5.2, Section 6) need only the Poisson equation and the formula. | PENDING |
+| D8 | 664–680, 682–814 (Prop 4.2), 2362–2378 (Lemma B.1) | Proof route: `Q(z)` is defined by the explicit formula `Q_ij = π_j(π^{(j)} − e_i^{(j)})(H^{(j)})^{-1}1ᵀ` of Proposition 4.2, and the Poisson equation `I − Π = HQ = QH` is proved by linear algebra. We also prove [the integral representation](../NonlinearVRJP/Poisson/PoissonIntegral.lean#L78) and [Lemma B.1](../NonlinearVRJP/Appendix/BlockExponential.lean#L89). | `Q`, `φ_{ij}` and `κ` occur only inside proofs, never in a main statement. Downstream uses (Props 5.1, 5.2, Section 6) need only the Poisson equation and the formula. | Equality verified in Lean. No additional assumption. |

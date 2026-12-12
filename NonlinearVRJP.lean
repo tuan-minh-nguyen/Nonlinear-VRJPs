@@ -1,5 +1,9 @@
 module
 
+public import NonlinearVRJP.Localisation.CutLocalTime
+public import NonlinearVRJP.Provider.GeometricRange
+public import NonlinearVRJP.Poisson.PoissonIntegral
+public import NonlinearVRJP.Analysis.QuantitativeAveraging
 public import NonlinearVRJP.Appendix.BlockExponential
 public import NonlinearVRJP.Appendix.Chernoff
 public import NonlinearVRJP.Appendix.Stieltjes

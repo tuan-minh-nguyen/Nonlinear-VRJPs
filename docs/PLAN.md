@@ -21,8 +21,8 @@ Status codes:
 | Lemma B.3, law of `S_∞` (exponential arrival times) | 2395–2429 | | `P` |
 | Prop 3.2, stay in `ℬ_1(v)` with probability `≥ p(M)` given `𝒢_v` | 393–468 | independent edge clocks | `P` at jump times |
 | Prop 3.3 analytic step (Dini-derivative Gronwall) | 516–531 | | `P` (`le_exp_neg_mul_of_liminf_slope`) |
-| Prop 3.3, cut-set tail `e^{−w(ℓ_*)u}` | 479–533 | 2.1, analytic step | `-` |
-| Theorem 3.1, `P(T_{3k} < ∞) ≤ γ^k` | 379–590 | 3.2, 3.3, outward step | iteration proved, probability bounds open |
+| Prop 3.3, cut-set tail `e^{−w(ℓ_*)u}` | 479–533 | jump compensation and first entry | `P` |
+| Theorem 3.1, `P(T_{3k} < ∞) ≤ γ^k` | 379–590 | first visits and confinement | Proved in continuous time |
 | **Theorem 1.2(a)** | 136–139 | first visits and counting | `P` |
 
 ### The next jump
@@ -55,16 +55,30 @@ Let $d$ bound the degrees, let $c$ and $I$ be lower and upper bounds on the init
 * When all these local times are at most $M$, we impose conditions on the unused clocks of the smaller ball. With probability at least $p>0$, uniform in $v$, the walk remains in the ball. We can enter at a neighbour of $v$. See `exists_entryEvent_probability` and `confinement_of_entryEvent`. On any path, at most $b$ vertices can be centres of eventual confinement.
 * If the bound fails, we have already visited some $y$ at distance at most two from $v$ with a first outgoing clock above $A$. Each $y$ can be counted at most $b$ times. Whether we reach $y$ by jump $N$ is independent of the clocks based at $y$. See `first_star_cover`, `exists_measurable_visit` and `prob_inter_badVertex_le`.
 
-Summing in `finite_range_of_counting`, we obtain
-$$H_N \le 1+b/p+bd e^{-A} H_N.$$
-Since $bd e^{-A}<1$, the bound on $H_N$ is uniform in $N$. We conclude by the first Borel–Cantelli lemma. We assemble the proof in `Provider.finite_range_of_bounds` and apply it to the approved statement in `Frozen/Thm12a.lean`.
+Let $H_N(k)$ be the expected number of distinct vertices visited by jump $N$ at distance at least $2k$ from $\rho$. We write $\delta=d e^{-A}$. Counting first visits, we obtain $H_N(0)\le 1+b/p+b\delta H_N(0)$. Since $b\delta<1$, we have a bound uniform in $N$. For a successful confinement at distance at least $2k+2$, the path must already have visited some vertex at distance $2k$ by jump $N$. Counting only such centres in [the same argument](../NonlinearVRJP/Localisation/GeometricCounting.lean#L124), we obtain
+
+$$
+H_N(k+1)\le \frac bp\big(H_N(k)-H_N(k+1)\big)+ b\delta H_N(k).
+$$
+
+Iterating and letting $N$ tend to infinity, we obtain a bound $C\theta^k$ with $\theta<1$. For small $k$ we also have a uniform positive probability of staying within distance one of $\rho$. Combining these estimates, we prove [Theorem 3.1](../NonlinearVRJP/Provider/GeometricRange.lean#L232) with no multiplicative constant. We then prove [Theorem 1.2(a)](../NonlinearVRJP/Provider/FiniteRange.lean#L47).
+
+### Occupation of a cut-set
+
+For [Proposition 3.3](../paper/main.tex#L479), write $U$ for the increase of the cut-set local time and $R_N(a)$ for the probability of entry by jump $N$ with $U>a$ at entry. At each vertex of the cut-set we fix one neighbour in the upper set. Up to the first entry the rate of jumping to that neighbour is at least $w(\ell_*)$. By [jump compensation](../NonlinearVRJP/Localisation/CutStep.lean#L94) on each holding interval, we bound the expected time spent in the cut-set with $a<U\le b$. Summing over vertices and jumps, we obtain
+
+$$
+(1+w(\ell_*)(b-a))R_N(b)\le R_N(a).
+$$
+
+Taking equal subdivisions of $[0,u]$, we prove the [exponential bound](../NonlinearVRJP/Localisation/CutTail.lean#L162). We let $N$ tend to infinity and divide by the [positive probability of entry](../NonlinearVRJP/Localisation/CutPositive.lean#L100). We identify the [first entry in continuous time](../NonlinearVRJP/Localisation/CutLocalTime.lean#L74) with the corresponding jump.
 
 ## Theorem 1.2(b): localisation (lines 140–148)
 
 | Node | Lines | Needs | Status |
 | --- | --- | --- | --- |
 | Prop 4.1, Raimond–Tarrès non-convergence | 612–658 | | Proved for $\Psi=0$ under the bounds verified in Section 5. General case open. |
-| Poisson equation via explicit `Q` (D8) | 664–814 | | `P` for the VRJP generator, D8 ruling pending |
+| Prop 4.2, Poisson equation and semigroup integral | 664–814 | contraction and maximum principle | Proved for every finite irreducible generator |
 | Prop A.1, weighted directed matrix-tree theorem | 2349–2357 | | `P` |
 | Prop 5.1(a), martingale and predictable quadratic variation | 882–924 | conditional jump law | `P` for the explicit solution |
 | Prop 5.1(b), drift integral | 888–893, 925–934 | derivatives of the explicit Poisson solution | `P` for the explicit solution |
@@ -80,7 +94,7 @@ Since $bd e^{-A}<1$, the bound on $H_N$ is uniform in $N$. We conclude by the fi
 
 ### Poisson equation and the two pair estimates
 
-For the finite graph let $r_v=w(z_v)$, where $z_v$ is the local time at $v$, and put $W=\sum_v r_v$. In [Identities.lean](../NonlinearVRJP/Poisson/Identities.lean) we prove $HQ=QH=I-\Pi$ and $Q\mathbf 1=0$ for the explicit formula in Proposition 4.2. We also verify $\pi Q=0$. The identification with the semigroup integral is still open.
+For the finite graph let $r_v=w(z_v)$, where $z_v$ is the local time at $v$, and put $W=\sum_v r_v$. In [Identities.lean](../NonlinearVRJP/Poisson/Identities.lean) we prove $HQ=QH=I-\Pi$ and $Q\mathbf 1=0$ for the explicit formula in Proposition 4.2. We also verify $\pi Q=0$. For a general finite irreducible generator $H$, we prove [strict positivity](../NonlinearVRJP/Poisson/Transition.lean#L133) of $e^H$ and choose $m>0$ with $e^H\ge m\Pi$ entrywise. Using the row sums, we bound the operator norm of $e^H-m\Pi$ by $1-m$. Iterating, we prove [exponential convergence](../NonlinearVRJP/Poisson/Semigroup.lean#L97). Integrating the derivative of $e^{tH}$, we verify both Poisson equations. By the [maximum principle](../NonlinearVRJP/Poisson/DirichletInverse.lean) we can invert the reduced generator. Solving the reduced system for the differences $Q_{jj}-Q_{ij}$ and using $\pi Q=0$, we obtain [the entry formula and its identification for the VRJP](../NonlinearVRJP/Poisson/PoissonIntegral.lean#L47).
 
 For fixed vertices $i,j$ we divide the difference of the two Dirichlet solutions in lines 877–878 by $W$. Writing $u$ for the resulting function, we have
 
@@ -168,7 +182,9 @@ We prove the qualitative limit for the clock construction of Section 2 by the fo
 | Stability | Using Grönwall’s inequality, we bound the uniform error by a constant times the integral error. | `exists_bound_of_ode_residual`, `tendsto_measure_rescaled_localTime_of_residual` |
 | Theorem 1.3, line 164 | We combine the estimates for the actual clock arrays. | `Provider.tendsto_rescaled_localTime`, `tendsto_rescaled_localTime` |
 
-## Remaining results in Section 6
+## Quantitative averaging
+
+For [Lemma 6.1](../NonlinearVRJP/Analysis/QuantitativeAveraging.lean#L35) we prove a [uniform second moment bound](../NonlinearVRJP/Analysis/QuantitativeMax.lean#L126) for the transformed differences using Doob's maximal inequality. By conservation of total local time and the mean value theorem, we control the deviations from the ODE. Using the Lipschitz bound for the invariant probabilities, we then bound the [integrated differences](../NonlinearVRJP/Analysis/QuantitativeResidual.lean#L80) between the occupation indicators and the invariant probabilities. For each observable we integrate by parts along the rescaled path. We take the supremum of the squared error over $[0,T]$ and use continuity to check measurability on a countable dense set. We obtain the rate $n^{-(\alpha+1)}$ uniformly in the clock array.
 
 ## Fluctuations on a finite graph
 
@@ -204,7 +220,7 @@ By the [maximal inequality](../NonlinearVRJP/Analysis/BracketMaximal.lean#L139) 
 \mathbb P\left(\sup_{0\le t\le T}|Z_{n,i}(t)|>C_T/r_n+L\right)\le C_T/L^2.
 ```
 
-We first choose $L$ large and then let $n$ tend to infinity. Taking a union over the finite vertex set, we prove [uniform convergence of the recovery error in probability](../NonlinearVRJP/Analysis/LocalTimeRecovery.lean#L32). The quantitative bound in Lemma 6.1 remains a separate question.
+We first choose $L$ large and then let $n$ tend to infinity. Taking a union over the finite vertex set, we prove [uniform convergence of the recovery error in probability](../NonlinearVRJP/Analysis/LocalTimeRecovery.lean#L32). We prove the quantitative bound of Lemma 6.1 separately.
 
 ### Finite-dimensional convergence
 

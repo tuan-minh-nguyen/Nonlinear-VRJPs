@@ -58,7 +58,7 @@ private theorem sum_prob_le_of_multiplicity {P : Measure Ω} [IsProbabilityMeasu
       exact_mod_cast h
     _ = b := by simp
 
-private theorem sum_related_le (D S : Finset V) (R : V → V → Prop) [DecidableRel R]
+theorem sum_related_le (D S : Finset V) (R : V → V → Prop) [DecidableRel R]
     {b : ℕ} (hR : ∀ y (T : Finset V), (∀ v ∈ T, R v y) → T.card ≤ b)
     (f : V → ℝ) (hf : ∀ y, 0 ≤ f y) :
     (∑ v ∈ S, ∑ y ∈ D with R v y, f y) ≤ b * ∑ y ∈ D, f y := by

@@ -30,7 +30,7 @@ We have applied none of the following suggestions to the manuscript. We record t
 | [F2 · Abstract](../paper/main.tex#L72) | Write “the initial local times are proportional to $n$”. | We remove the repeated words and correct the adjective. |
 | [F3 · Introduction](../paper/main.tex#L86) | Write “whose covariance matrix depends on the geometry of the graph”. | Theorem 1.3 covers every finite connected graph. |
 | [F4 · Lemma B.4](../paper/main.tex#L2431) | Specify that the series of remainders converges to a finite real number if this is the intended assumption. Alternatively, state that its partial sums are bounded above. | We use convergence in [the Lean proof](../NonlinearVRJP/Appendix/RecursiveDecay.lean#L68). We need only an upper bound for the partial sums in the logarithmic estimate. |
-| [D8 · Proposition 4.2](../paper/main.tex#L682) | Retain the explicit Poisson solution for the localisation proof. Treat its identification with the semigroup integral separately. | We prove the [Poisson identities](../NonlinearVRJP/Poisson/Identities.lean) by finite-dimensional linear algebra. We have proved [Lemma B.1](../NonlinearVRJP/Appendix/BlockExponential.lean#L89). The integral representation for a general irreducible chain remains open. |
+| [D8 · Proposition 4.2](../paper/main.tex#L682) | Retain the explicit Poisson solution for the localisation proof. Treat its identification with the semigroup integral separately. | We prove the [Poisson identities](../NonlinearVRJP/Poisson/Identities.lean) by finite-dimensional linear algebra. We have proved [Lemma B.1](../NonlinearVRJP/Appendix/BlockExponential.lean#L89) and the [integral representation](../NonlinearVRJP/Poisson/PoissonIntegral.lean#L47) for a general finite irreducible chain. |
 
 ## Two observations from the auxiliary proofs
 
@@ -57,7 +57,7 @@ For [Proposition 4.1](../paper/main.tex#L612), which cites Raimond and Tarrès, 
 
 ## Optional proof revision for Section 6
 
-**For review, 12 December 2026.** We can present a proof of the [covariation limit](../paper/main.tex#L2286) and the [recovery estimate](../paper/main.tex#L2306) which needs only qualitative averaging and a maximal probability bound. We suggest retaining Lemma 6.1 as a separate quantitative result if its rate is of independent interest. We have left its statement and proof unchanged.
+**For review, 12 December 2026.** We can present a proof of the [covariation limit](../paper/main.tex#L2286) and the [recovery estimate](../paper/main.tex#L2306) which needs only qualitative averaging and a maximal probability bound. We suggest retaining Lemma 6.1 as a separate quantitative result if its rate is of independent interest. We have independently proved [the full second moment estimate](../NonlinearVRJP/Analysis/QuantitativeAveraging.lean#L35) and left the manuscript unchanged.
 
 In [the Lean argument](PLAN.md#fluctuations-on-a-finite-graph) we work on a fixed time interval. We compare two vertices where the deviations from the ODE have opposite signs. By the mean value theorem and conservation of total local time, we bound the scaled deviations by a constant times the norm of the transformed differences. We then apply a maximal inequality to the approximating martingales. We have also proved the [Gaussian functional limit](../NonlinearVRJP/Provider/Fluctuations.lean#L37). We can retain the citation to Rebolledo, Proposition II.1, in [line 2289](../paper/main.tex#L2289). For Lean we prove the required case directly by characteristic functions and fourth moments.
 
