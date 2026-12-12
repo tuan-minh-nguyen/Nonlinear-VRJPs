@@ -26,7 +26,8 @@ namespace NonlinearVRJP
 variable {V Ω Ω' : Type*} [Fintype V] [MeasurableSpace Ω] [MeasurableSpace Ω']
   {P : Measure Ω} {Q : Measure Ω'} {X : Ω → V → ℝ} {Y : Ω' → V → ℝ}
 
-private lemma gaussian_linear_moments (hX : HasGaussianLaw X P)
+/-- We compute the mean and variance of a linear combination of a centred Gaussian vector. -/
+lemma gaussian_linear_moments (hX : HasGaussianLaw X P)
     (hx : ∀ i, (∫ ω, X ω i ∂P) = 0) (a : V → ℝ) :
     (∫ ω, ∑ i, a i * X ω i ∂P) = 0 ∧
     Var[fun ω ↦ ∑ i, a i * X ω i; P] =

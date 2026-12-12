@@ -30,9 +30,9 @@ variable {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} [IsProbability
 
 /-- We integrate the terminal martingale on each first crossing event. -/
 private lemma bound_first_crossing {ι : Type*} (t : ι → ℝ≥0) (ht : ∀ i, t i ≤ T)
-    {E : ℝ≥0 → Set Ω} (hE : ∀ u, MeasurableSet[ℱ u] (E u))
+    {E : ℝ≥0 → Set Ω} (hE : ∀ i, MeasurableSet[ℱ (t i)] (E (t i)))
     {Y : ℝ≥0 → Ω → ℝ} (hY : Martingale Y ℱ P) {b : ℝ}
-    (hcross : ∀ u ≤ T, ∀ᵐ ω ∂P, ω ∈ E u → b ≤ Y u ω) (s : Finset ι) :
+    (hcross : ∀ i, ∀ᵐ ω ∂P, ω ∈ E (t i) → b ≤ Y (t i) ω) (s : Finset ι) :
     P.real (⋃ i ∈ s, E (t i)) * b ≤ ∫ ω in ⋃ i ∈ s, E (t i), Y T ω ∂P := by
   classical
   induction s using Finset.induction_on_max_value t with
@@ -41,8 +41,8 @@ private lemma bound_first_crossing {ι : Type*} (t : ι → ℝ≥0) (ht : ∀ i
     let D := ⋃ j ∈ s, E (t j)
     let F := E (t i) \ D
     have hD : MeasurableSet[ℱ (t i)] D :=
-      MeasurableSet.biUnion s.countable_toSet fun j hj ↦ ℱ.mono (hmax j hj) _ (hE _)
-    have hF : MeasurableSet[ℱ (t i)] F := MeasurableSet.diff (hE _) hD
+      MeasurableSet.biUnion s.countable_toSet fun j hj ↦ ℱ.mono (hmax j hj) _ (hE j)
+    have hF : MeasurableSet[ℱ (t i)] F := MeasurableSet.diff (hE i) hD
     have hF' : MeasurableSet F := ℱ.le _ _ hF
     have hdis : Disjoint D F := disjoint_sdiff_right
     have he : (⋃ j ∈ insert i s, E (t j)) = D ∪ F := by
@@ -53,7 +53,7 @@ private lemma bound_first_crossing {ι : Type*} (t : ι → ℝ≥0) (ht : ∀ i
     have hle : P.real F * b ≤ ∫ ω in F, Y T ω ∂P := by
       rw [← hY.setIntegral_eq (ht i) hF, ← smul_eq_mul, ← setIntegral_const]
       refine integral_mono_ae (integrable_const b) (hY.integrable _).integrableOn ?_
-      filter_upwards [ae_restrict_mem hF', ae_restrict_of_ae (hcross _ (ht i))] with ω hω h
+      filter_upwards [ae_restrict_mem hF', ae_restrict_of_ae (hcross i)] with ω hω h
       exact h hω.1
     rw [he, measureReal_union hdis hF' (measure_ne_top P D) (measure_ne_top P F),
       add_mul, setIntegral_union hdis hF'
@@ -62,9 +62,9 @@ private lemma bound_first_crossing {ι : Type*} (t : ι → ℝ≥0) (ht : ∀ i
 
 private lemma bound_countable_crossing {ι : Type*} [Countable ι]
     (t : ι → ℝ≥0) (ht : ∀ i, t i ≤ T)
-    {E : ℝ≥0 → Set Ω} (hE : ∀ u, MeasurableSet[ℱ u] (E u))
+    {E : ℝ≥0 → Set Ω} (hE : ∀ i, MeasurableSet[ℱ (t i)] (E (t i)))
     {Y : ℝ≥0 → Ω → ℝ} (hY : Martingale Y ℱ P) {b : ℝ} (hb : 0 < b)
-    (hcross : ∀ u ≤ T, ∀ᵐ ω ∂P, ω ∈ E u → b ≤ Y u ω)
+    (hcross : ∀ i, ∀ᵐ ω ∂P, ω ∈ E (t i) → b ≤ Y (t i) ω)
     (hn : 0 ≤ᵐ[P] Y T) :
     P.real (⋃ i, E (t i)) ≤ (∫ ω, Y T ω ∂P) / b := by
   classical
@@ -92,29 +92,46 @@ omit [IsProbabilityMeasure P] in
 /-- We add the terminal time to the dense set, since a crossing may first
 occur at T. -/
 private lemma exists_countable_crossing (hp : ∀ᵐ ω ∂P, IsCadlag (fun t ↦ M t ω))
-    (T : ℝ≥0) (L : ℝ) :
-    ∃ D : Set ℝ≥0, D.Countable ∧ (∀ t ∈ D, t ≤ T) ∧
-      {ω | ∃ t : ℝ≥0, t ≤ T ∧ L < |M t ω|} =ᵐ[P] ⋃ t : D, {ω | L < |M t ω|} := by
+    {S : ℝ≥0} (hST : S ≤ T) (L : ℝ) :
+    ∃ D : Set ℝ≥0, D.Countable ∧ (∀ t ∈ D, t ∈ Icc S T) ∧
+      {ω | ∃ t ∈ Icc S T, L < |M t ω|} =ᵐ[P] ⋃ t : D, {ω | L < |M t ω|} := by
   obtain ⟨D, hD, hd⟩ := TopologicalSpace.exists_countable_dense ℝ≥0
-  let I := insert T (D ∩ Iic T)
-  have hI (t : ℝ≥0) (ht : t ∈ I) : t ≤ T := by
+  let I := insert T (D ∩ Icc S T)
+  have hI (t : ℝ≥0) (ht : t ∈ I) : t ∈ Icc S T := by
     rcases ht with rfl | ht
-    · exact le_rfl
+    · exact ⟨hST, le_rfl⟩
     · exact ht.2
   refine ⟨I, (hD.mono inter_subset_left).insert T, hI, ?_⟩
   filter_upwards [hp] with ω hω
   simp only [mem_ofPred_eq, mem_iUnion]
   constructor
-  · rintro ⟨t, ht, h⟩
+  · rintro ⟨t, ⟨hs, ht⟩, h⟩
     rcases ht.eq_or_lt with rfl | ht
     · exact ⟨⟨t, mem_insert _ _⟩, h⟩
     have he : ∀ᶠ u in 𝓝[>] t, L < |M u ω| := (hω.1 t).abs.tendsto.eventually (Ioi_mem_nhds h)
     obtain ⟨v, hv, hv'⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp he
     obtain ⟨u, hu, hu₁, hu₂⟩ := hd.exists_between (lt_min ht hv)
     obtain ⟨huT, huv⟩ := lt_min_iff.mp hu₂
-    exact ⟨⟨u, Or.inr ⟨hu, huT.le⟩⟩, hv' ⟨hu₁, huv⟩⟩
+    exact ⟨⟨u, Or.inr ⟨hu, hs.trans hu₁.le, huT.le⟩⟩, hv' ⟨hu₁, huv⟩⟩
   · rintro ⟨t, h⟩
     exact ⟨t, hI t t.2, h⟩
+
+/-- Suppose that Y is a martingale with nonnegative terminal value. If Y is at least
+b whenever |M| exceeds L, we can bound the crossing probability on any closed interval. -/
+theorem measureReal_exists_lt_abs_of_martingale
+    {S : ℝ≥0} (hST : S ≤ T) (hp : ∀ᵐ ω ∂P, IsCadlag (fun t ↦ M t ω))
+    (hm : ∀ t ∈ Icc S T, StronglyMeasurable[ℱ t] (M t))
+    {Y : ℝ≥0 → Ω → ℝ} (hY : Martingale Y ℱ P) {b : ℝ} (hb : 0 < b)
+    (hcross : ∀ t ∈ Icc S T, ∀ᵐ ω ∂P, L < |M t ω| → b ≤ Y t ω)
+    (hn : 0 ≤ᵐ[P] Y T) :
+    P.real {ω | ∃ t ∈ Icc S T, L < |M t ω|} ≤ (∫ ω, Y T ω ∂P) / b := by
+  obtain ⟨D, hD, ht, hE⟩ := exists_countable_crossing hp hST L
+  let : Countable D := hD.to_subtype
+  rw [measureReal_congr hE]
+  refine bound_countable_crossing (fun t : D ↦ t.val) (fun t ↦ (ht t t.2).2)
+    (E := fun t ↦ {ω | L < |M t ω|}) ?_ hY hb (fun t ↦ hcross t (ht t t.2)) hn
+  exact fun t ↦ measurableSet_lt measurable_const
+    (continuous_abs.measurable.comp (hm t (ht t t.2)).measurable)
 
 /-- For a càdlàg martingale M starting at zero with M² − A a martingale,
 we bound the probability that |M| exceeds L up to T. We only require that
@@ -128,11 +145,7 @@ theorem measureReal_exists_lt_abs_of_bracket
     P.real {ω | ∃ t : ℝ≥0, t ≤ T ∧ L < |M t ω|} ≤ C / L ^ 2 := by
   let Y := fun t ω ↦ M t ω ^ 2 - A t ω + C
   have hY : Martingale Y ℱ P := hma.add (martingale_const ℱ P C)
-  let E := fun t ↦ {ω | L < |M t ω|}
-  have hE (t) : MeasurableSet[ℱ t] (E t) :=
-    measurableSet_lt measurable_const
-      (continuous_abs.measurable.comp (hm.stronglyMeasurable t).measurable)
-  have hcross (t : ℝ≥0) (ht : t ≤ T) : ∀ᵐ ω ∂P, ω ∈ E t → L ^ 2 ≤ Y t ω := by
+  have hcross (t : ℝ≥0) (ht : t ≤ T) : ∀ᵐ ω ∂P, L < |M t ω| → L ^ 2 ≤ Y t ω := by
     filter_upwards [hb] with ω hω
     intro he
     have hs := pow_le_pow_left₀ hL.le (show L ≤ |M t ω| from le_of_lt he) 2
@@ -153,10 +166,8 @@ theorem measureReal_exists_lt_abs_of_bracket
         filter_upwards [h0, ha0] with ω hω hω'
         simp [Y, hω, hω']
       _ = C := by simp
-  obtain ⟨D, hD, ht, hE'⟩ := exists_countable_crossing hp T L
-  let : Countable D := hD.to_subtype
-  rw [measureReal_congr hE', ← hmean]
-  exact bound_countable_crossing (fun t : D ↦ t.val) (fun t ↦ ht t t.2) hE hY
-    (pow_pos hL 2) hcross hn
+  have h := measureReal_exists_lt_abs_of_martingale (bot_le : (0 : ℝ≥0) ≤ T) hp
+    (fun t _ ↦ hm.stronglyMeasurable t) hY (pow_pos hL 2) (fun t ht ↦ hcross t ht.2) hn
+  simpa only [mem_Icc, bot_le, true_and, hmean] using h
 
 end NonlinearVRJP

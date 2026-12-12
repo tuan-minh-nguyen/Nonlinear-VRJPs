@@ -198,7 +198,7 @@ For the norm $E_n(t)$ of the error in [line 2306](../paper/main.tex#L2306), we p
 r_n E_n(t)\le B_T\|Z_n(t)\|^2.
 ```
 
-By the [maximal inequality](../NonlinearVRJP/Analysis/BracketMaximal.lean#L122) and the bracket bound, for every vertex $i$ and $L>0$ we have
+By the [maximal inequality](../NonlinearVRJP/Analysis/BracketMaximal.lean#L139) and the bracket bound, for every vertex $i$ and $L>0$ we have
 
 ```math
 \mathbb P\left(\sup_{0\le t\le T}|Z_{n,i}(t)|>C_T/r_n+L\right)\le C_T/L^2.
@@ -206,6 +206,24 @@ By the [maximal inequality](../NonlinearVRJP/Analysis/BracketMaximal.lean#L122) 
 
 We first choose $L$ large and then let $n$ tend to infinity. Taking a union over the finite vertex set, we prove [uniform convergence of the recovery error in probability](../NonlinearVRJP/Analysis/LocalTimeRecovery.lean#L32). The quantitative bound in Lemma 6.1 remains a separate question.
 
-### Remaining limit argument
+### Finite-dimensional convergence
 
-The main open step is [the functional central limit theorem](../paper/main.tex#L2289) cited from Rebolledo, Proposition II.1, followed by [the continuous mapping and Slutsky arguments](../paper/main.tex#L2307) for which the manuscript cites Billingsley. For Corollary 1.4 we compute the [full covariance integral](../NonlinearVRJP/Analysis/Resistance.lean#L125). At a fixed time, given the centred Gaussian vectors with the specified covariances, we prove [equality in law after the transformation in Theorem 1.3](../NonlinearVRJP/Analysis/EqualField.lean#L37). We have yet to prove convergence of the transformed walks to this law.
+We prove directly the part of [Rebolledo, Proposition II.1, cited in line 2289](../paper/main.tex#L2289) that we need for the walk. For observation times $t_i$ and real coefficients $w_i$, we consider the [stopped sum](../NonlinearVRJP/Limit/Projection.lean#L113) $Y(t)=\sum_i w_i M_{n,i}(t\wedge t_i)$. We write $A$ for its predictable quadratic variation. Using the two martingales $Y$ and $Y^2-A$, we cancel the terms of first and second order in the [Taylor expansion](../NonlinearVRJP/Limit/Exponential.lean) of $\exp(\mathrm iY+A/2)$. On sufficiently short deterministic intervals, both increments are uniformly small. We choose the interval length separately for each $n$. Summing the [bounds for the remainders](../NonlinearVRJP/Limit/Characteristic.lean#L225), we prove convergence of the characteristic function at every frequency.
+
+We prove that the [covariance matrix is positive semidefinite](../NonlinearVRJP/Limit/GaussianExistence.lean#L30) and construct the joint Gaussian law, allowing singular matrices. Using Lévy’s continuity theorem, we obtain the [joint limit](../NonlinearVRJP/Limit/LocalTime.lean#L46) at all the prescribed times.
+
+### Tightness and convergence on path space
+
+For a single martingale $M$ and $h=t-s$, we prove a [fourth moment bound](../NonlinearVRJP/Limit/FourthMoment.lean#L133) with $K$ independent of $n$,
+
+$$
+\mathbb E[(M(t)-M(s))^4]\le 8K^2 h^2+12(K/r_n)^2Kh.
+$$
+
+We apply a maximal inequality on overlapping intervals and [bound the oscillations](../NonlinearVRJP/Limit/MartingaleModulus.lean#L61). For large $n$ we transfer this bound to the transformed paths $Z_n$ by uniform approximation. For the finitely many remaining scales we apply the Lipschitz estimate. By [Arzelà–Ascoli](../NonlinearVRJP/Limit/Tight.lean#L70) we obtain tightness. Using [Prokhorov’s theorem and uniqueness of the finite-dimensional distributions](../NonlinearVRJP/Limit/PathLimit.lean#L71), we prove convergence in law on continuous paths with the uniform topology.
+
+We verify continuity of the path transformation in [line 166](../paper/main.tex#L166). Using [Slutsky’s theorem](../NonlinearVRJP/Limit/PathRecovery.lean#L57) and the uniform recovery estimate, we obtain the local time limit. We prove continuity of the inclusion into [Skorokhod space](../NonlinearVRJP/Limit/Skorokhod.lean#L120) by taking the identity time change. See [Billingsley, 1999, cited in line 2307](../paper/main.tex#L2307). We combine these arguments [on the original clock space](../NonlinearVRJP/Provider/Fluctuations.lean#L37).
+
+### Equal initial local times
+
+We compute the [covariance integral](../NonlinearVRJP/Analysis/Resistance.lean#L125). By rescaling a positive-time Gaussian sample, we construct a [centred Gaussian field pinned at the starting vertex](../NonlinearVRJP/Limit/FieldExistence.lean#L32) with the resistance covariance in line 173. We prove the [fixed-time convergence](../NonlinearVRJP/Limit/EqualLocalTime.lean#L72) for this field. We assert no joint representation at several times by a single copy of the field.
