@@ -16,7 +16,7 @@ Status codes:
 | --- | --- | --- | --- |
 | Construction (Section 2) | 225–266 | | definitions frozen, basic lemmas and measurability `P` |
 | Lemma B.6, residual clocks | 2517–2539 | independent exponential clocks | Proved for all Borel sets |
-| Prop 2.1, conditional transition law | 271–311 | B.6, translation of one active clock | Proved at all jump numbers. The infinitesimal law at arbitrary observation times is open. |
+| Prop 2.1, conditional transition law | 271–311 | B.6, translation of one active clock | Proved at jump times and deterministic times under the assumptions of Theorem 1.2. |
 | Prop 2.2, non-explosion | 316–372 | first clocks along directed trails | `P` under the assumptions of Theorem 1.2 |
 | Lemma B.3, law of `S_∞` (Poisson marking, Campbell) | 2395–2429 | | `-` |
 | Prop 3.2, stay in `ℬ_1(v)` with probability `≥ p(M)` given `𝒢_v` | 393–468 | independent edge clocks | `P` at jump times |
@@ -30,6 +30,22 @@ Status codes:
 In [ResidualPos.lean](../NonlinearVRJP/Construction/ResidualPos.lean) we exclude ties at every jump. Suppose a residual first vanishes at jump number $n$. We replace the corresponding clock by a larger integer. Up to that jump we preserve the holding times. From the new residual and the integer we can recover the old clock. This event has probability zero by independence and the absence of atoms. We take a countable union over the jump number, directed edge, clock index and integer.
 
 In [ResidualSurvival.lean](../NonlinearVRJP/Construction/ResidualSurvival.lean) we partition by the number of traversals of each directed edge. At a fixed count, subtracting a positive amount $a$ smaller than the active residual preserves the entire observed history. Using the exponential density, we obtain a factor $e^{-a}$ in the probability of the survival event. Iterating over any finite set of edges, we prove conditional independence of the residuals. We apply [Lemma B.6](../NonlinearVRJP/Construction/RaceMinimum.lean) to the outgoing residuals. Given the history at jump number $n$ with current vertex $v$, we write $r_j=w(L(j,\tau_n))$ for $j\sim v$ and $r=\sum_{j\sim v}r_j$. In [NextJump.lean](../NonlinearVRJP/Construction/NextJump.lean) we prove that the conditional law of the holding time and destination $j$ is the exponential law of rate $r$ multiplied by $r_j/r$.
+
+### Conditional transition rates at a fixed time
+
+Fix $t\ge 0$ and let $A$ be an event in $\mathcal F_t=\sigma(X_s:0\le s\le t)$. We partition $A$ according to the last jump number $n$ at time $t$. On $\{\tau_n\le t<\tau_{n+1}\}$, we can express membership in $A$ in terms of the [history through jump $n$](../NonlinearVRJP/Construction/ObservedHistory.lean#L74). We integrate the [survival probability](../NonlinearVRJP/Construction/SurvivalLaw.lean#L83) up to $t$ and, after the next jump, the [survival probability](../NonlinearVRJP/Construction/SecondInterval.lean#L65) up to $t+h$.
+
+Let $d$ bound the degrees and $I$ bound the initial local times from above. For $0\le h\le 1$, we bound the total jump rate up to $t+h$ by $M=d w(I+t+1)$. Fix $v$ and a neighbour $j$. Write $D_h$ for the event that $X_t=v$ and exactly one jump occurs in $(t,t+h]$, from $v$ to $j$. Write $B_h$ for the event of at least two jumps in this interval. With $W=\mathbf1_{\{X_t=v\}}w(L(j,t))$, we prove the [first estimate](../NonlinearVRJP/Construction/ObservedLimit.lean#L51) and the [second estimate](../NonlinearVRJP/Construction/TransitionRate.lean#L136) below.
+
+```math
+\begin{aligned}
+h(1-2Mh)\int_A W\,\mathrm d\mathbb P
+&\le \mathbb P(D_h\cap A)\le h\int_A W\,\mathrm d\mathbb P,\\
+\mathbb P(B_h\cap A)&\le 2M^2 h^2\mathbb P(A).
+\end{aligned}
+```
+
+We recover the [local times](../NonlinearVRJP/Construction/ObservedWeight.lean) from rational observations of the position. Using the estimates for every $A$, we choose [versions of the conditional probabilities](../NonlinearVRJP/Construction/ConditionalTransition.lean) satisfying the bounds simultaneously for all $0<h\le1$ outside a single null set for each fixed $t,v,j$. Dividing by $h$ and taking the right limit, we obtain $W$ and $0$, respectively.
 
 ### Counting first visits
 

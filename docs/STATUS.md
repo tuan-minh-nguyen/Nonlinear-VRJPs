@@ -13,13 +13,17 @@ We proved Theorem 1.2(a) and the law of large numbers in Theorem 1.3, lines 136�
 
 The [README](../README.md#verification-status) lists every numbered result in the manuscript, including both appendices.
 
-We checked all 143 non-draft project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 1274 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked the finite range and law of large numbers statements against independently written types.
+We checked all 159 non-draft project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 1438 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked the finite range and law of large numbers statements against independently written types.
 
 ## Conditional jump law
 
 In [Lemma B.6](../NonlinearVRJP/Construction/RaceMinimum.lean#L81) we prove the joint law of the minimum, its minimiser and all remaining residuals for arbitrary Borel sets. In [Proposition 2.1](../NonlinearVRJP/Construction/PositionLaw.lean#L30) we verify the initial position, càdlàg paths, nearest-neighbour jumps and the occupation formula under the boundedness hypotheses of Theorem 1.2. We also prove that the jump times increase strictly.
 
-For each jump number we condition on all observed jump times, positions, local times and traversal counts. In [ResidualSurvival.lean](../NonlinearVRJP/Construction/ResidualSurvival.lean#L132) we prove the product exponential law for every finite family of active residual clocks. In [NextJump.lean](../NonlinearVRJP/Construction/NextJump.lean#L46) we prove the conditional distribution of the next holding time and destination. We also prove the [infinitesimal transition rate at time zero](../NonlinearVRJP/Construction/RaceSecondJump.lean#L142). The conditional infinitesimal estimate at an arbitrary observation time is open.
+For each jump number we condition on all observed jump times, positions, local times and traversal counts. In [ResidualSurvival.lean](../NonlinearVRJP/Construction/ResidualSurvival.lean#L132) we prove the product exponential law for every finite family of active residual clocks. In [NextJump.lean](../NonlinearVRJP/Construction/NextJump.lean#L46) we prove the conditional distribution of the next holding time and destination.
+
+For every fixed $t\ge0$, we prove the two [transition estimates](PLAN.md#conditional-transition-rates-at-a-fixed-time) of lines 99–106 on [all events observable by time $t$](../NonlinearVRJP/Construction/ObservedLimit.lean#L82). In [ConditionalTransition.lean](../NonlinearVRJP/Construction/ConditionalTransition.lean#L71) we choose measurable versions of the conditional probabilities and prove both almost sure right limits. Here we require the position history to be measurable, which we prove on a [complete probability space](../NonlinearVRJP/Construction/ConditionalTransition.lean#L53). The integral estimates hold also for clocks measurable only up to null sets.
+
+We assume bounded degrees, initial local times bounded above and bounded away from zero, and positive nondecreasing reinforcement. We do not require reciprocal integrability for these estimates. The broader formulation of Section 2 for locally bounded Borel reinforcement before explosion remains open.
 
 ## Verification of finite range
 

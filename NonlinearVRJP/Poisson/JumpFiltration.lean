@@ -6,7 +6,7 @@ module
 
 public import NonlinearVRJP.Poisson.JumpConditional
 public import Mathlib.Probability.Process.Stopping
-import Mathlib.MeasureTheory.Integral.Prod
+import NonlinearVRJP.Construction.ObservedWeight
 
 /-!
 # The local times in the filtration of the position
@@ -22,54 +22,6 @@ public section
 open Filter MeasureTheory ProbabilityTheory Set SimpleGraph
 
 namespace NonlinearVRJP
-
-/-- We recover an occupation integral from rational observations. A path
-constant on a right neighbourhood of each time u visits v at u precisely
-when it visits v at all rational times in some open interval (u,q). -/
-private lemma exists_measurable_occupation {V Ω : Type*} [DecidableEq V] [MeasurableSpace Ω]
-    {X : ℝ → Ω → V} {v : V} {t : ℝ} (ht : 0 ≤ t)
-    (hX : ∀ u ∈ Ioo 0 t, MeasurableSet {ω | X u ω = v}) :
-    ∃ J : Ω → ℝ, StronglyMeasurable J ∧ ∀ ω,
-      (∀ u ∈ Ioo 0 t, ∃ a > u, ∀ r ∈ Ioo u a, X r ω = X u ω) →
-      J ω = ∫ u in (0 : ℝ)..t, if X u ω = v then (1 : ℝ) else 0 := by
-  let D := ⋃ q : ℚ, ⋃ (_ : (q : ℝ) < t),
-    (Iio (q : ℝ) ×ˢ (univ : Set Ω)) ∩
-      ⋂ r : ℚ, ⋂ (_ : (r : ℝ) ∈ Ioo 0 (q : ℝ)),
-        (Ici (r : ℝ) ×ˢ univ) ∪ (univ ×ˢ {ω | X r ω = v})
-  have hD : MeasurableSet D := by
-    refine MeasurableSet.iUnion fun q ↦ MeasurableSet.iUnion fun hq ↦ ?_
-    refine (measurableSet_Iio.prod MeasurableSet.univ).inter
-      (MeasurableSet.iInter fun r ↦ MeasurableSet.iInter fun hr ↦ ?_)
-    exact (measurableSet_Ici.prod MeasurableSet.univ).union (MeasurableSet.univ.prod
-      (hX _ ⟨hr.1, hr.2.trans hq⟩))
-  let F := D.indicator (fun _ ↦ (1 : ℝ))
-  have hF : StronglyMeasurable F := stronglyMeasurable_const.indicator hD
-  refine ⟨fun ω ↦ ∫ u in (0 : ℝ)..t, F (u,ω), ?_, ?_⟩
-  · simp_rw [intervalIntegral.integral_of_le ht]
-    exact hF.integral_prod_left'
-  intro ω hω
-  refine intervalIntegral.integral_congr_Ioo_of_le ht ?_
-  intro u hu
-  obtain ⟨a, ha, hloc⟩ := hω u hu
-  have he : (u,ω) ∈ D ↔ X u ω = v := by
-    constructor
-    · intro h
-      obtain ⟨q, -, hq, hq'⟩ := mem_iUnion₂.mp h
-      obtain ⟨r, hr, hr'⟩ := exists_rat_btwn (lt_min ha (show u < (q : ℝ) from hq.1))
-      have hmem := mem_iInter₂.mp hq' r ⟨hu.1.trans hr, (lt_min_iff.mp hr').2⟩
-      have hrv := hmem.resolve_left (fun h' ↦ hr.not_ge h'.1)
-      exact (hloc _ ⟨hr, (lt_min_iff.mp hr').1⟩).symm.trans hrv.2
-    · intro h
-      obtain ⟨q, hq, hq'⟩ := exists_rat_btwn (lt_min ha hu.2)
-      refine mem_iUnion₂.mpr ⟨q, (lt_min_iff.mp hq').2, ⟨hq, mem_univ _⟩,
-        mem_iInter₂.mpr fun r hr ↦ ?_⟩
-      rcases le_or_gt (r : ℝ) u with hr' | hr'
-      · exact Or.inl ⟨hr', mem_univ _⟩
-      exact Or.inr ⟨mem_univ _, (hloc _ ⟨hr', hr.2.trans (lt_min_iff.mp hq').1⟩).trans h⟩
-  change F (u,ω) = _
-  by_cases h : X u ω = v
-  · exact (indicator_of_mem (he.mpr h) _).trans (ite_eq_left h).symm
-  exact (indicator_of_notMem (mt he.mp h) _).trans (ite_eq_right h).symm
 
 variable {V Ω : Type*} [Fintype V] [DecidableEq V] [Nontrivial V]
   {G : SimpleGraph V} [G.LocallyFinite] [DecidableRel G.Adj]
@@ -96,19 +48,9 @@ theorem aestronglyMeasurable_localTime_of_position
     (hX : ∀ u : ℝ, 0 ≤ u → ∀ v : V, MeasurableSet[ℱ u] {ω : Ω | X u ω = v})
     (v : V) (ht : 0 ≤ t) :
     AEStronglyMeasurable[ℱ t] (fun ω ↦ L ω v t) P := by
-  obtain ⟨J, hJ, he⟩ := @exists_measurable_occupation V Ω _ (ℱ t) X v t ht
+  exact aestronglyMeasurable_localTime_of_observation hconn hw hm hc ρ χ hind hlaw
+    (Set.finite_range fun u ↦ G.degree u).bddAbove (Set.finite_range ℓ).bddAbove v ht
     (fun u hu ↦ ℱ.mono hu.2.le _ (hX u hu.1.le v))
-  refine ((stronglyMeasurable_const (b := ℓ v)).add hJ).aestronglyMeasurable.congr ?_
-  filter_upwards [ae_clock_regular hconn P χ hind hlaw,
-    ae_tendsto_skeleton_time_of_finite hconn hw hm hc ρ P χ hind hlaw] with ω hω htω
-  have hloc (u) (hu : u ∈ Ioo 0 t) : ∃ a > u, ∀ r ∈ Ioo u a, X r ω = X u ω := by
-    obtain ⟨n, hl, hr⟩ := exists_holding_interval_right rfl htω hu.1.le
-    refine ⟨_, hr, fun r h ↦ ?_⟩
-    exact (position_between_jumps hw hc hω.1 (hl.trans h.1.le) h.2).trans
-      (position_between_jumps hw hc hω.1 hl hr).symm
-  change ℓ v + J ω = _
-  have h := integral_occupation hw hc hω.1 htω v ht (continuousOn_const (c := (1 : ℝ)))
-  rw [he ω hloc, h, intervalIntegral.integral_const, smul_eq_mul, mul_one, add_sub_cancel]
 
 omit [DecidableRel G.Adj] in
 /-- In the complete filtration of Proposition 4.1 the actual local

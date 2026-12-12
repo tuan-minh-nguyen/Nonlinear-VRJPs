@@ -38,4 +38,4 @@ public import NonlinearVRJP.Poisson.CompactMoments
 public import NonlinearVRJP.Poisson.JumpFiltration
 public import NonlinearVRJP.Poisson.TailTime
 public import NonlinearVRJP.Poisson.PairVariation
-public import NonlinearVRJP.Construction.NextJump
+public import NonlinearVRJP.Construction.ConditionalTransition
