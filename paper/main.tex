@@ -68,8 +68,8 @@
 \begin{document}
 
 \begin{abstract}
-   We study asymptotic behaviours of a non-linear vertex-reinforced jump process defined on an arbitrary infinite graph with bounded degree. The process jumps to nearest neighbors, with the jump rate to a neighboring vertex is a  function $w$ of the local time accumulated at that vertex.  We prove that if the reinforcement function $w$ is reciprocally integrable and non-decreasing, then the process visits only a finite number of vertices.
-   In the case where $w$ is regularly varying with index $\alpha>1$, we show that the process eventually gets stuck on a star-shaped subgraph and there is exactly one vertex with unbounded local time. We also establish a scaling limit theorem for vertex-reinforced jump processes on a finite graph with reinforcement function $w(t)=t^{\alpha}$, for some fixed $\alpha>1$, in which the initial local times local times are propositional to $n$, as $n\to\infty$. It turns out that despite the eventual localisation, the limiting fluctuation is in terms of a gradient Gaussian free field, which encodes the geometry of the original graph.
+   We study asymptotic behaviours of a non-linear vertex-reinforced jump process defined on an arbitrary infinite graph with bounded degree. The process jumps to nearest neighbours, with the jump rate to a neighbouring vertex is a  function $w$ of the local time accumulated at that vertex.  We prove that if the reinforcement function $w$ is reciprocally integrable and non-decreasing, then the process visits only a finite number of vertices.
+   In the case where $w$ is regularly varying with index $\alpha>1$, we show that the process eventually gets stuck on a star-shaped subgraph and there is exactly one vertex with unbounded local time. We also establish a scaling limit theorem for vertex-reinforced jump processes on a finite graph with reinforcement function $w(t)=t^{\alpha}$, for some fixed $\alpha>1$, in which the initial local times are proportional to $n$, as $n\to\infty$. It turns out that despite the eventual localisation, the limiting fluctuation is in terms of a gradient Gaussian free field, which encodes the geometry of the original graph.
 \end{abstract}
 
 \maketitle
@@ -79,16 +79,19 @@
 
 
 \section{Introduction}\label{se:main}
+%The vertex-reinforced jump process (VRJP) is a continuous-time process defined on a locally finite graph. It jumps to nearest neighbours, with the jump rate to a neighbouring vertex depending on the local time accumulated at that vertex. The case in which the jump rate depends linearly on the local time was conceived by Wendelin Werner and first studied in \cite{DV2002}. This model plays a central role in the study of reinforced random walks. It is linked to the supersymmetric hyperbolic sigma model $\mathbb{H}^{2|2}$ (see \cite{ST2015}), which allows one to transfer results from statistical mechanics and thereby obtain recurrence and transience criteria for reinforced random walks.
+%On infinite graphs, the time-changed linear VRJP admits a random environment representation in terms of a random Schr\"odinger operator~\cite{SZ2019}. A variant of the reversed linear VRJP also appears in the inversion of the second Ray--Knight identity, which relates local times to the Gaussian free field~\cite{ST2016}.
 
-The vertex-reinforced jump process (VRJP) is a continuous-time process defined on a locally finite graph. It jumps to nearest neighbors, with the jump rate to a neighboring vertex depending on the local time accumulated at that vertex. The case in which the jump rate depends linearly on the local time was conceived by Wendelin Werner and first studied in \cite{DV2002}. This model plays a central role in the study of reinforced random walks. It is linked to the supersymmetric hyperbolic sigma model $\mathbb{H}^{2|2}$ (see \cite{ST2015}), which allows one to transfer results from statistical mechanics and thereby obtain recurrence and transience criteria for reinforced random walks. On infinite graphs, the time-changed linear VRJP admits a random environment representation in terms of a random Schr\"odinger operator~\cite{SZ2019}. A variant of the reversed linear VRJP also appears in the inversion of the second Ray--Knight identity, which relates local times to the Gaussian free field~\cite{ST2016}.
+The vertex-reinforced jump process (VRJP) is a continuous-time self-interacting random walk on a graph. It jumps to nearest neighbours at rates that depend on the local times accumulated at those vertices, and it is therefore more likely to stay at places where it has already spent a lot of time. The case of linear reinforcement was conceived by Wendelin Werner and first studied by Davis and Volkov \cite{DV2002,DV2004}. The linear VRJP is closely related to the edge-reinforced random walk (ERRW) introduced by Coppersmith and Diaconis \cite{1}. Sabot and Tarrès \cite{ST2015} showed that the ERRW can be represented in terms of a VRJP with independent gamma conductances, and that the linear VRJP on a finite graph is a mixture of time-changed Markov jump processes. They computed the mixing law and interpreted it in terms of the supersymmetric hyperbolic sigma model $\mathbb{H}^{2|2}$ introduced by Zirnbauer \cite{Zirnbauer1991}, a lattice field model which is expected to reflect the Anderson localisation and delocalisation transition for real symmetric band matrices \cite{DS2010,DSZ2010}.
+An extension of this model describes the asymptotic local times of the VRJP on a logarithmic scale as well as the rescaled fluctuations of its local times \cite{MRT2019}. Through this connection, the localisation and quasi-diffusion results for $\mathbb{H}^{2|2}$ \cite{DS2010,DSZ2010} imply that the VRJP and the ERRW are positive recurrent on graphs of bounded degree for large reinforcement, and that they are transient on $\mathbb{Z}^d$, $d\ge3$, for small reinforcement \cite{ST2015,DST2015}. On infinite graphs, the time-changed linear VRJP is a mixture of Markov jump processes involving the Green function of a random Schr\"odinger operator \cite{SZ2019}. Bauerschmidt, Helmuth and Swan \cite{BHS2019} related the VRJP to hyperbolic sigma models through a Dynkin isomorphism, an analogue of the relations between the Gaussian free field and the local times of simple random walk. A variant of the reversed linear VRJP appears in the inversion of the second Ray--Knight identity, which relates local times to the Gaussian free field \cite{ST2016}.
 
 In this paper, we consider a general version of the VRJP in which the jump rate to a vertex is a non-linear function of its local time. More specifically, we take this function to be superlinear. We investigate how strong reinforcement affects the long-time behaviour of the VRJP and the fluctuations of its local times. On infinite graphs of bounded degree, we establish conditions under which the process visits only finitely many vertices and eventually localises on a star-shaped subgraph. This extends the three-vertex localisation result on~$\mathbb{Z}$ in~\cite{CNV2022}.
-We also consider VRJPs on a finite connected graph with large initial local times. We observe that the rescaled local times converge to a deterministic trajectory solving a system of ODEs, and relate their fluctuations to a gradient Gaussian free field, whose  covariance matrix depending strongly on the geometry of the original tree. As an application, one can reconstruct the graph Laplacian by measuring the local times of the VRJP over a long run. We discuss this application and its advantage over the graph reconstruction using simple random walks, in which the later has been well-studied in literature~\cite{WSBT2009, BKLRT06, HMMT2018}.
+We also consider superlinear VRJPs on a finite connected graph with large initial local times. We observe that the rescaled local times converge to a deterministic trajectory solving a system of ODEs, and relate their fluctuations to a gradient Gaussian free field, whose  covariance matrix depending strongly on the geometry of the original graph. %As an application, one can reconstruct the graph Laplacian by measuring the local times of the VRJP over a long run. We discuss this application and its advantage over the graph reconstruction using simple random walks, in which the latter has been well-studied in literature~\cite{WSBT2009, BKLRT06, HMMT2018}.
 
 
 %Our first result connects this class of processes with the standard gradient Gaussian free field.
 
-%. We consider non-linear VRJP on a finite connected graph. As the initial local times tend to infinity, the rescaled occupation profile converges to a deterministic trajectory that depends only on the initial profile and is the same for all connected graphs on the same vertex set. The fluctuations converge to a Gaussian process whose covariance is determined by the effective resistances of the evolving weighted graph. When the initial local times are equal, the limiting fluctuations at each fixed positive time have the law of a scaled GFF with unit edge weights and zero spatial average. Our second result is that the class of non-linear VRJP we consider localizes. On a finite graph, or on an infinite graph of bounded degree, only one vertex accumulates unbounded occupation time. This vertex is random. Every neighbour of this vertex is visited infinitely often, yet the total time spent on those visits remains finite. All other vertices are visited only finitely often. This is a substantial generalization of the results in \cite{CNV2022}, as discussed in the literature review in Section~\ref{sect:litrev}.
+%. We consider non-linear VRJP on a finite connected graph. As the initial local times tend to infinity, the rescaled occupation profile converges to a deterministic trajectory that depends only on the initial profile and is the same for all connected graphs on the same vertex set. The fluctuations converge to a Gaussian process whose covariance is determined by the effective resistances of the evolving weighted graph. When the initial local times are equal, the limiting fluctuations at each fixed positive time have the law of a scaled GFF with unit edge weights and zero spatial average. Our second result is that the class of non-linear VRJP we consider localises. On a finite graph, or on an infinite graph of bounded degree, only one vertex accumulates unbounded occupation time. This vertex is random. Every neighbour of this vertex is visited infinitely often, yet the total time spent on those visits remains finite. All other vertices are visited only finitely often. This is a substantial generalization of the results in \cite{CNV2022}, as discussed in the literature review in Section~\ref{sect:litrev}.
 
 
 \subsection{Description of the model and the main result}
@@ -98,7 +101,7 @@ where $\deg(v)$ stands for the degree of vertex $v$.
 Fix a collection of positive real numbers $\ell=(\ell_v)_{v \in V}$ and set $\ell_*:=\inf_{v\in V }\ell_v$. Let $w:[\ell_*,\infty)\to (0,\infty)$ be a Borel measurable function. Denote by $\R_+$ the set of non-negative real numbers. We consider a continuous-time stochastic process ${\bf X} = (X_t)_{t\in\R_+}$, so-called \textbf{vertex-reinforced jump process} (VRJP)  with initial local times $\ell$ and reinforcement function $w$, denoted by VRJP($\ell, w$), which is defined as follows.
 \begin{enumerate}
 \item[i.] It is a c\`adl\`ag process which takes values on $V$ and it jumps to nearest-neighbour vertices.
-\item[ii.] For each time $t>0$, conditionally on the past  $\mathcal{F}_t = \sigma\{X_{s},s\le t\}$, the probability that  exactly one jump occurs  during  the time interval $(t,t+h]$, and is  towards a neighbour $v$ of $X_t$  is given by
+\item[ii.] Let $(\mathcal{F}_t)_{t\in \R_+}$ be the natural filtration of $\X$, completed and made right-continuous. For each time $t>0$, conditionally on  $\mathcal{F}_t$, the probability that  exactly one jump occurs  during  the time interval $(t,t+h]$, and is  towards a neighbour $v$ of $X_t$  is given by
 \begin{equation*} \label{eq:smint}
 w\left(\ell_v+\int_0^t \1_{\{X_s=v\}}\text{d}s \right)\cdot h+o(h).
 \end{equation*}
@@ -156,8 +159,8 @@ Define the rescaled local times by
 $$\overline{L}^{(n)}(v,t):= \frac{L^{(n)}(v, n t)}{n}\quad\text{for } t\in\R_+, v\in V. $$
 Let $y=(y_v)_{v\in V}$ be the unique solution of the following system of ODEs:
 \begin{equation}\label{gff:ode}y_v'(t)=\frac{y_v(t)^\alpha}{\sum_{u\in V}y_u(t)^\alpha},\quad y_v(0)=\vartheta_v\quad\text{for }v\in V,\ t\ge0.\end{equation}
-For $z\in(0,\infty)^V$, we assign to each edge $\{u,v\}\in E$ a conductance $z_u^\alpha z_v^\alpha$, and for $i, j\in V$, let $r_z(i,j)$ be the effective resistance between $i$ and $j$ corresponding to these conductances. Let $\mathcal{Z}:= (\mathcal{Z}_v(t))_{v\in V, t\in \R_+}$ be a centred Gaussian process, such that $\mathcal{Z}_\rho(t)=0$, and
-\begin{align}\label{eq:cov}\E[\mathcal{Z}_u(t) \mathcal{Z}_v(s)]=\int_0^{s\wedge t}\frac{r_{y(t)}(u,\rho)+r_{y(t)}(v,\rho)-r_{y(t)}(u,v)}{\sum_{j\in V}y_j(t)^\alpha}\rmd t\quad\text{for }u,v\in V \text{ and }s,t\in \R_+.\end{align}
+For $z\in(0,\infty)^V$, we assign to each edge $\{u,v\}\in E$ a conductance $z_u^\alpha z_v^\alpha$, and for $i, j\in V$, let $r_z(i,j)$ be the effective resistance between $i$ and $j$ corresponding to these conductances (see, e.g., \cite[Chapter~2]{LyonsPeres2016}). Let $\mathcal{Z}:= (\mathcal{Z}_v(t))_{v\in V, t\in \R_+}$ be a centred Gaussian process, such that $\mathcal{Z}_\rho(t)=0$, and
+\begin{align}\label{eq:cov}\E[\mathcal{Z}_i(t)\mathcal{Z}_j(s)]=\int_0^{s\wedge t}\frac{r_{y(u)}(i,\rho)+r_{y(u)}(j,\rho)-r_{y(u)}(i,j)}{\sum_{k\in V}y_k(u)^\alpha}\rmd u\quad\text{for }i,j\in V\text{ and }s,t\in\R_+.\end{align}
 For $T>0$, let $D([0,T],\R^V)$ denote the space of c\`adl\`ag functions from $[0,T]$ to $\R^V$, equipped with the Skorokhod $J_1$ topology.
 \begin{theorem}\label{thm.gff}
 For every $T>0$, we have
@@ -167,7 +170,7 @@ and
 as $n\rightarrow\infty$ in $D([0,T],\R^V)$.
 \end{theorem}
 
-Now consider the case $\vartheta_v=\theta$ for all $v\in V$. For positive conductances $(a_{uv})_{\{u,v\}\in E}$, we define the Gaussian free field pinned at $\rho$ by the density
+Now consider the case $\vartheta_v=\theta$ for all $v\in V$. For positive conductances $(a_{uv})_{\{u,v\}\in E}$, we define the gradient Gaussian free field on $\mathcal G$, normalised to vanish at $\rho$, as the random field on $V$ whose law is the probability measure
 \begin{equation}\label{gff:field}C\exp\left\{-\frac12\sum_{\{u,v\}\in E}a_{uv}(z_u-z_v)^2\right\}\prod_{u\in V\setminus\{\rho\}}\rmd z_u\quad\text{on }\{z\in\R^V:z_\rho=0\},\end{equation}
 where $C>0$ is the normalising constant; see \cite[Section~4.1]{Sheffield2007}. Let $\psi=(\psi_v)_{v\in V}$ denote this field when $a_{uv}=1$ for every edge $\{u,v\}\in E$, and for $i,j\in V$, let $r_{\mathcal G}(i,j)$ denote the effective resistance between $i$ and $j$ corresponding to these unit conductances. Then
 \begin{equation}\label{gff:fieldcov}\E[\psi_u\psi_v]=\frac{r_{\mathcal G}(u,\rho)+r_{\mathcal G}(v,\rho)-r_{\mathcal G}(u,v)}2\quad\text{for }u,v\in V.\end{equation}
@@ -181,25 +184,25 @@ as $n\rightarrow\infty$, where $\sigma(t)\ge0$ is defined by
 \subsection{Literature review}
 Random processes with reinforcement form a fundamental class of random walks in which the walker prefers returning to sites they have previously visited rather than exploring unfamiliar ones. One of the most intriguing aspects of these processes is localisation, i.e. the phenomenon in which the walker eventually gets trapped in a finite region when the reinforcement increases fast enough.
 
-This research field started with the seminal work of Coppersmith and  Diaconis \cite{1}. They introduced a discrete-time random walk model so-called \textit{Edge-Reinforced Random Walk} (ERRW). In this model, the probability that the walk crosses at time $n$ an edge $e$ incident to the position of the walk is proportional to the number of crossings to $e$ by time $n$. Davis \cite{Davis1990} obtained  results for  ERRW with non-linear reinforcement. He proved that the strongly ERRW on $\mathbb{Z}$ eventually localizes on a single edge. This result was later extended by Sellke \cite{Sellke2008} to any bipartite graph with bounded degree (e.g. $\mathbb{Z}^2$). Sellke also conjectured that the localisation on a single edge occurs on arbitrary graphs with bounded degree. This conjecture was settled  by Cotar and Thacker in \cite{CT2017}. See also \cite{LT2007} and \cite{LT2008}.
+This research field started with the seminal work of Coppersmith and  Diaconis \cite{1}. They introduced a discrete-time random walk model so-called \textit{Edge-Reinforced Random Walk} (ERRW). In this model, the probability that the walk crosses at time $n$ an edge $e$ incident to the position of the walk is proportional to the number of crossings to $e$ by time $n$. Davis \cite{Davis1990} obtained  results for  ERRW with non-linear reinforcement. He proved that the strongly ERRW on $\mathbb{Z}$ eventually localises on a single edge. This result was later extended by Sellke \cite{Sellke2008} to any bipartite graph with bounded degree (e.g. $\mathbb{Z}^2$). Sellke also conjectured that the localisation on a single edge occurs on arbitrary graphs with bounded degree. This conjecture was settled  by Cotar and Thacker in \cite{CT2017}. See also \cite{LT2007} and \cite{LT2008}.
 
 Another process with reinforcement, namely
-Vertex-Reinforced Random Walk (VRRW), was introduced by Pemantle \cite{P1992}. In this model, the probability that the walk at time $n$ visit a vertex $x$ incident to the position of the walk is proportional to the number of visits to $x$ by time $n$. Remarkably, Tarrès \cite{Tarres2004} proved that linear VRRW on $\mathbb Z$ eventually localizes on exactly five consecutive vertices. Criteria for the localisation on 4 or 5 sites were further studied in \cite{BSS2014} and \cite{Schapira2021}.
+\textit{Vertex-Reinforced Random Walk} (VRRW), was introduced by Pemantle \cite{P1992}. In this model, the probability that the walk at time $n$ visit a vertex $x$ incident to the position of the walk is proportional to the number of visits to $x$ by time $n$. Remarkably, Tarrès \cite{Tarres2004} proved that linear VRRW on $\mathbb Z$ eventually localises on exactly five consecutive vertices. Criteria for the localisation on 4 or 5 sites were further studied in \cite{BSS2014} and \cite{Schapira2021}.
 Volkov \cite{Volkov2001} showed that linear VRRW defined on an infinite graph with bounded degree eventually gets stuck in a finite subgraph with positive probability. A criterion for the localisation on exactly 2 vertices of VRRW with super-linear reinforcement defined on a general graph with bounded degree was given by Cotar and Thacker in \cite{CT2017}. Additionally, phase transitions for the localisation range of strongly VRRW defined on complete graphs were shown by Benaim, Raimond and Schapira in \cite{BRS2013}.
 
-VRJP was originally conceived by Wendelin Werner as a continuous-time counterpart of VRRW. This model was first studied by Davis and Volkov \cite{DV2002, DV2004}. In particular, it was shown in \cite{DV2004} that linear VRJP on any finite graph spends an unbounded amount of time at all vertices while the vector of all the normalized local times converges almost surely to a non-trivial limit. In \cite{ST2015}, Sabot and Tarrès proved that linear VRJP on any finite graph is actually a mixture of time-changed Markov jump processes and the mixing measure is the partition function of a super-symmetric hyperbolic sigma model called $\mathbb{H}^{2|2}$. In particular, they showed that the centered local times of the process converges in distribution to a multivariate inverse Gaussian law.
+VRJP was originally conceived by Wendelin Werner as a continuous-time counterpart of VRRW. This model was first studied by Davis and Volkov \cite{DV2002, DV2004}. In particular, it was shown in \cite{DV2004} that linear VRJP on any finite graph spends an unbounded amount of time at all vertices while the vector of all the normalized local times converges almost surely to a non-trivial limit. In \cite{ST2015}, Sabot and Tarrès proved that linear VRJP on any finite graph is actually a mixture of time-changed Markov jump processes. They also computed the exact limiting measure of the centred occupation time measure of VRJP, and interpreted it as a supersymmetric hyperbolic sigma model $\mathbb{H}^{2|2}$ in quantum field theory, introduced by Zirnbauer \cite{Zirnbauer1991}.
 Notably, the existence of a recurrent phase was shown by Sabot and Tarrès \cite{ST2015} and also by Angel, Crawford and
 Kozma \cite{ACK2014} using different approaches. Using the connection between linear VRJP and linear ERRW, the existence of a transient phase of linear ERRW on $\Z^d$ with $d\ge 3$ was proved by Disertori, Sabot and Tarrès \cite{DST2015}; the recurrence on $\Z^2$ for any initial constant weights was shown by Sabot and
-Zeng \cite{SZ2019}; and the uniqueness of the phase transition was recently demonstrated by Poudevigne \cite{P2022}.
+Zeng \cite{SZ2019}; and the uniqueness of the phase transition was recently demonstrated by Poudevigne \cite{P2022}. Kozma and Peled \cite{KP2021} and, independently, Sabot \cite{Sabot2019} proved polynomial decay of the mixing field of the VRJP in two dimensions; combined with the results of Sabot and Zeng \cite{SZ2019}, this implies that the two-dimensional VRJP with any constant weights is almost surely recurrent.
 
 %The connections between linear VRJP, linear ERRW, and random walks in random environment, as well as their applications, have been investigated in several papers, including \cite{ST2015}, \cite{SZ2019}, \cite{DS2010}, and \cite{MRT2019}.
 
 Recent papers \cite{NR2021,CNV2022} focused on VRJP with non-linear reinforcement.
-In particular, it was shown in \cite{CNV2022} that strongly VRJP defined on $\mathbb{Z}$ with initial weights 1 eventually gets stuck on exactly 3 consecutive vertices while weakly VRJP is recurrent and all its local times are unbounded. The present paper generalizes the results in \cite{NR2021} and \cite{CNV2022} to general graphs.
-As mentioned earlier, studying  random processes with reinforcement on general graphs is typically challenging and requires innovative techniques. Our core idea for the proof of Theorem \ref{thm:main}, as outlined below, mainly relies on a martingale approach extended from the one in \cite{CNV2022} together with a novel combinatorial representation of a solution to Poisson equation associated to VRJP.
+In particular, it was shown in \cite{CNV2022} that strongly VRJP defined on $\mathbb{Z}$ with initial weights 1 eventually gets stuck on exactly 3 consecutive vertices while weakly VRJP is recurrent and all its local times are unbounded. The present paper generalises the results in \cite{NR2021} and \cite{CNV2022} to general graphs.
+Studying  random processes with reinforcement on general graphs is typically challenging and requires innovative techniques. Our core idea for the proof of Theorem \ref{thm:main}, as outlined below, mainly relies on a martingale approach extended from the one in \cite{CNV2022} together with a novel combinatorial representation of a solution to Poisson equation associated to VRJP.
 
 \subsection{Strategy of the proof and outline of the paper} We  provide a strong construction of the VRJP in Section \ref{Se:strongconstr}  and show that the process  does not have infinitely many jumps in a bounded time interval (i.e. it is non-explosive)  under a mild condition for initial local times. We prove, in Section \ref{sec:finrang}, that under Assumption \ref{assump}, the range of the process is almost surely finite. Consequently, the problem is reduced to  establishing the localisation of VRJP defined on finite graphs.
-In Section \ref{sec:nonconv}, we introduce  preliminary results on martingales and Markov chains, which are necessary for the proof of Theorem \ref{thm:main}.
+In Section \ref{sec:prelim}, we introduce  preliminary results on martingales and Markov chains, which are necessary for the proof of Theorem \ref{thm:main}.
 In Section \ref{sec:f.graph}, we show that strongly VRJP defined on a finite graph eventually gets stuck on a star-shaped subgraph. To demonstrate this, we compare the local times relative to any pair of vertices $i$ and $j$ at distance at most two from each other. More specifically, we consider the following process
 $$Y_{ij}(t):=\int_{\ell_i}^{L(i,t)}\frac{\rmd u}{w(u)}-\int_{\ell_j}^{L(j,t)}\frac{\rmd u}{w(u)}.$$
 This process is a semimartingale which can be decomposed into a sum of a martingale and a finite variation process.  By solving a Poisson equation associated to VRJP and using the matrix-tree theorem for weighted directed graphs, we obtain bounds for the martingale part as well as the finite variation part. Using these bounds, we establish a non-convergence result for $(Y_{ij}(t))_{t\in\R_+}$. In particular, we obtain that almost surely
@@ -215,12 +218,18 @@ In Section~\ref{sec:gff}, we use the same solution to the Poisson equation descr
 We first establish an averaging estimate for the rescaled Markov process $(X_{nt}^{(n)},\overline L^{(n)}(t))_{t\ge0}$.
 Using this estimate, we prove the convergence in probability of the rescaled local times $\overline L^{(n)}$ to the unique solution $y=(y_j)_{j\in V}$ of the system of ODEs \eqref{gff:ode}, uniformly on every bounded time interval, as stated in \eqref{gff:lln}.
 For the fluctuations, we first use reversibility to express the limits of the predictable quadratic covariations in terms of effective resistances and then apply the martingale functional central limit theorem to prove convergence of the rescaled martingale parts to the Gaussian process $\mathcal Z$ with covariance \eqref{eq:cov}.
-Finally, we apply Taylor's formula to $s\mapsto\int_{\vartheta_i}^s\rmd u/w(u)$ at $s=y_i(t)$ for each $i\in V$ and use conservation of the total local time to establish \eqref{Gauss.lim}. For the case of equal initial local times with $\vartheta_i=\theta$ for all $i\in V$, we obtain the explicit solution $y_i(t)=\theta+t/|V|$ to \eqref{gff:ode} and then simplify the limiting distribution in terms of the Gaussian free field, as stated in Corollary~\ref{gff:equal}.
+Finally, we apply Taylor's formula to $s\mapsto\int_{\vartheta_i}^s\rmd u/w(u)$ at $s=y_i(t)$ for each $i\in V$ and use conservation of the total local time to establish \eqref{Gauss.lim}. For the case of equal initial local times with $\vartheta_i=\theta$ for all $i\in V$, we obtain the explicit solution $y_i(t)=\theta+t/|V|$ to \eqref{gff:ode} and then simplify the limiting distribution in terms of the gradient Gaussian free field, as stated in Corollary~\ref{gff:equal}.
 
 
 
 \subsection*{AI disclosure}
-The first two versions of this manuscript posted on arXiv in 2024 were prepared without the assistance of any AI tools. In the latest version, the second author used ChatGPT Education (GPT 5.6 Sol) for light copyediting and proofreading; the second author used ChatGPT for Academic Researchers (GPT 6.2 Astra) to restructure the introduction. The authors have carefully reviewed any content suggested by AI and remain solely responsible for all mathematical content, proofs, and results.
+The first two versions of this manuscript posted on arXiv in 2024 were prepared without the assistance of any AI tools. For the present version, the second author used ChatGPT Education (GPT 5.6 Sol) and Claude (Opus 5.5) for copyediting and proofreading; the first author used ChatGPT for Academic Researchers (GPT 6.2 Astra) to polish the introduction. The authors have carefully reviewed any content suggested by AI and remain solely responsible for all mathematical content, proofs, and results.
+
+\subsection*{Data Availability Statement}
+The formal verification of the main results in this paper was carried out in the Lean 4 theorem prover via Open Math OS (SAIR Foundation). The complete Lean source code is publicly available on GitHub at
+\begin{center}
+\url{https://github.com/tuan-minh-nguyen/Nonlinear-VRJPs}.
+\end{center}
 
 \section{Construction of vertex-reinforced jump process}\label{Se:strongconstr}
  Fix a collection of positive initial local times $\ell=(\ell_v)_{v\in V}$ and a locally bounded Borel measurable reinforcement function $w:(0,\infty)\to (0,\infty)$. Let $\vec{E}=\{(u,v), (v,u) : u, v\in V \text{ and } u\sim v\}$, that is the set of all directed edges induced by $E$. To any directed edge $e\in \vec{E}$, assign a Poisson process $\mathcal{P}(e)$ with rate one. We assume that the Poisson processes are independent. Denote by $(\chi^{e}_n)_{n \ge 1}$ the inter-arrival times for the process  $\mathcal{P}(e)$, i.e. $(\chi^{
@@ -592,7 +601,7 @@ This completes the proof of the theorem.
 
 
 
-\section{Some preliminary results on martingales and Markov chains}
+\section{Some preliminary results on martingales and Markov chains}\label{sec:prelim}
 
 \subsection{Non-convergence theorem for semimartingales}\label{sec:nonconv}
 For a càdlàg real-valued process $Z=(Z_t)_{t\in \R_+}$, the \textit{total variation} on an interval $(s,t]$ is denoted $\mathbf{V}(Z,(s,t])$ and defined by
@@ -2185,22 +2194,22 @@ Combining  \eqref{prob.inq1} and \eqref{prob.inq2}, we have $$\P(\Xi\cap \{\wide
 \section{Gaussian free field fluctuation}\label{sec:gff}
 
 In this section, we prove Theorem~\ref{thm.gff} and Corollary~\ref{gff:equal}. Let $\mathcal G=(V,E)$ be a finite connected graph and fix $\vartheta\in (0,\infty)^V$. Let $\X^{(n)}$ be a $\VRJP(n\vartheta,w)$ on $\mathcal G$,
-starting from a fixed vertex $\rho$, with local times  $(L^{(n)}(v,t))_{t\in \R_+, v\in V}$. We assume throughout this subsection that $w(t)=t^{\alpha}$ with some fixed $\alpha>1$.
+starting from a fixed vertex $\rho$, with local times  $(L^{(n)}(v,t))_{t\in \R_+, v\in V}$. We assume throughout this section that $w(t)=t^{\alpha}$ with some fixed $\alpha>1$.
 
-Recall from Section~\ref{sec:f.graph} that for each $z\in (0,\infty)^{V}$ and $k\in V$, the matrices $H(z)$ and $Q(z)$ are given by \eqref{def:H} and \eqref{sol.Q}, the vector $\pi(z)$ is given by \eqref{def:pi}, and the functions $\varphi_{i,j}(k,z)$ is defined by \eqref{def.phi} for $i, j\in V$.
+Recall from Section~\ref{sec:f.graph} that for each $z\in (0,\infty)^{V}$ and $k\in V$, the matrices $H(z)$ and $Q(z)$ are given by \eqref{def:H} and \eqref{sol.Q}, the vector $\pi(z)$ is given by \eqref{def:pi}, and the function $\varphi_{i,j}(k,z)$ is defined by \eqref{def.phi} for $i, j\in V$.
 %Recall that for each $y\in(0,\infty)^V$,
 %\begin{equation}\label{gff:H}H(y)f(k)=\sum_{h\sim k}y_h^\alpha[f(h)-f(k)],\quad\pi_k(y)=\frac{y_k^\alpha}{\sum_{j\in V}y_j^\alpha}\quad\text{for }k\in V.\end{equation}
 %$$ \pi_k(y)y_h^\alpha=\pi_h(y)y_k^\alpha\quad\text{for }k\sim h,\quad\pi(y)H(y)=0. $$
 For fixed $z\in (0,\infty)^{V}$, let $\mathcal{E}_z$ be the Dirichlet form defined such that, for $f,g:V\to\R$,
-\begin{equation}\label{gff:energy}\mathcal E_z(f,g):=-\sum_{k\in V}z_k^\alpha f(k)H(z)g(k)=\sum_{\{k,h\}\in E}z_k^\alpha z_h^\alpha[f(k)-f(h)][g(k)-g(h)].\end{equation}
+\begin{equation}\label{gff:energy} \mathcal{E}_z(f,g):=-\sum_{k\in V}z_k^\alpha f(k)\,(H(z)g)(k)=\sum_{\{k,h\}\in E}z_k^\alpha z_h^\alpha[f(k)-f(h)][g(k)-g(h)].\end{equation}
 Recall that $r_z(i,j)$ denotes the effective  resistance between vertices $i,j$ corresponding to the conductances $(z_k^\alpha z_h^\alpha)_{\{k,h\}\in E}$. For distinct $i,j\in V$, let $u:V\rightarrow\R$ satisfy
 \begin{equation}\label{gff:resistance}\sum_{h\sim k}z_k^\alpha z_h^\alpha[u(k)-u(h)]=\1_{\{k=i\}}-\1_{\{k=j\}}\quad\text{for }k\in V.\end{equation}
-The solution is unique up to an additive constant, and we have $r_z(i,j)=u(i)-u(j)$.
+The solution is unique up to an additive constant, and we have $r_z(i,j)=u(i)-u(j)$. We also set $r_z(i,i):=0$.
 
-The infinitesimal generator of the Markov process $(X_{nt}^{(n)},\overline L^{(n)}(t))_{t\ge0}$ acts on functions $g:V\times(0,\infty)^V\rightarrow\R$ that are continuously differentiable in the second variable by
+Let $\overline L^{(n)}(t):=(\overline L^{(n)}(v,t))_{v\in V}$, where we recall that $\overline L^{(n)}(v,t):=n^{-1} L^{(n)}(v,t)$ for $t\in \R_+, v\in V$.  The infinitesimal generator of the Markov process $(X_{nt}^{(n)},\overline L^{(n)}(t))_{t\ge0}$ acts on functions $g:V\times(0,\infty)^V\rightarrow\R$ that are continuously differentiable in the second variable by
 \begin{equation}\label{gff:generator}(\mathcal L_ng)(k,z)=\frac{\partial g}{\partial z_k}(k,z)+n^{\alpha+1}(H(z)g(\cdot,z))(k).\end{equation}
-Fix $T>0$. For each $t\in [0, T]$, the rescaled local times $\overline L^n(t)$ belongs to the compact set
-$$ \mathcal K_T:=\left\{y\in\R^V:y_i\ge\vartheta_i\text{ for }i\in V,\ \sum_{i\in V}y_i\le\sum_{i\in V}\vartheta_i+T\right\}\subset(0,\infty)^V.$$
+Fix $T>0$. Since $\overline L^{(n)}(i,t)\ge\vartheta_i$ and $\sum_{i\in V}\overline L^{(n)}(i,t)=\sum_{i\in V}\vartheta_i+t$, for each $t\in[0,T]$ the vector $\overline L^{(n)}(t)$ belongs to the compact set
+$$ \mathcal K_T:=\left\{z\in\R^V:z_i\ge\vartheta_i\text{ for }i\in V,\ \sum_{i\in V}z_i\le\sum_{i\in V}\vartheta_i+T\right\}\subset(0,\infty)^V.$$
 
 \begin{lemma}\label{gff:average}
 Let $f:V\times(0,\infty)^V\rightarrow\R$ be continuously differentiable in the second variable on a neighbourhood of $\mathcal K_T$.
@@ -2215,15 +2224,18 @@ By \eqref{eq.Poisson}, we have
 \begin{equation}\label{gff:poisson}(H(z)h(\cdot,z))(k)=f(k,z)-\sum_{j\in V}\pi_j(z)f(j,z)\quad\text{for }k\in V.\end{equation}
 Using the smoothness of $Q$ and the regularity of $f$, we obtain
 $$\max_{k\in V}\sup_{z\in\mathcal K_T}\left(|h(k,z)|+\sum_{j\in V}\left|\frac{\partial h}{\partial z_j}(k,z)\right|\right)<\infty.$$
-Applying Dynkin's formula as in the proof of Proposition~\ref{mart.M}, with generator \eqref{gff:generator}, we obtain a square-integrable martingale $M^{(n)}$, starting at zero, with respect to the natural filtration of $(X_{nt}^{(n)})_{t\ge0}$.
-Using \eqref{gff:poisson}, we have
+By Dynkin's formula, as in the proof of Proposition~\ref{mart.M}, with the generator $\mathcal L_n$ given by \eqref{gff:generator}, the process
+$$M^{(n)}(t):=h(X_{nt}^{(n)},\overline L^{(n)}(t))-h(\rho,\vartheta)-\int_0^t(\mathcal L_nh)(X_{ns}^{(n)},\overline L^{(n)}(s))\rmd s\quad\text{for } t\in[0,T],$$
+is a square-integrable martingale, starting at zero, with respect to the natural filtration of $(X_{nt}^{(n)})_{t\ge0}$.
+By \eqref{gff:generator} and \eqref{gff:poisson}, we note that
+$$(\mathcal L_nh)(k,z)=\frac{\partial h}{\partial z_k}(k,z)+n^{\alpha+1}\big(f(k,z)-\sum_{j\in V}\pi_j(z)f(j,z)\big).$$ Hence
 \begin{equation}\label{gff:avgrepr}
 \begin{aligned}&\int_0^t\left[f(X_{ns}^{(n)},\overline L^{(n)}(s))-\sum_{k\in V}\pi_k(\overline L^{(n)}(s))f(k,\overline L^{(n)}(s))\right]\rmd s\\
 \quad &=n^{-(\alpha+1)}\left[h(X_{nt}^{(n)},\overline L^{(n)}(t))-h(\rho,\vartheta)-\int_0^t\left.\frac{\partial h}{\partial z_k}(k,z)\right|_{k=X_{ns}^{(n)},\,z=\overline L^{(n)}(s)}\rmd s-M^{(n)}(t)\right].\end{aligned}
 \end{equation}
-As in the proof of Proposition~\ref{mart.M}, using the carré du champ identity (see \cite{BGL2014}), we obtain
+As in the proof of Proposition~\ref{mart.M}, using the carré du champ identity, we obtain
 $$\langle M^{(n)}\rangle_T=n^{\alpha+1}\int_0^T\sum_{j\sim X_{ns}^{(n)}}\overline L^{(n)}(j,s)^\alpha[h(j,\overline L^{(n)}(s))-h(X_{ns}^{(n)},\overline L^{(n)}(s))]^2\rmd s\le C_Tn^{\alpha+1}.$$
-By Doob's maximal inequality (see \cite{Protter2004}), we have
+By Doob's maximal inequality, we have
 $$\E\left[\sup_{0\le t\le T}|M^{(n)}(t)|^2\right]\le4\E[\langle M^{(n)}\rangle_T]\le C_Tn^{\alpha+1}.$$
 Combining this bound, \eqref{gff:avgrepr} and the uniform bounds on $h$ and its first derivatives, we obtain \eqref{gff:averaging}.
 \end{proof}
@@ -2231,15 +2243,19 @@ Combining this bound, \eqref{gff:avgrepr} and the uniform bounds on $h$ and its 
 \begin{proof}[Proof of Theorem~\ref{thm.gff}]
 The vector field in \eqref{gff:ode} is smooth on $(0,\infty)^V$.
 Along any solution, we have
-$$y_i'(t)>0,\quad\sum_{i\in V}y_i(t)=\sum_{i\in V}\vartheta_i+t.$$
+$$y_i'(t)>0\quad\text{and}\quad\sum_{i\in V}y_i(t)=\sum_{i\in V}\vartheta_i+t.$$
 Hence, for each $T>0$, the solution remains in $\mathcal K_T$ throughout its interval of existence in $[0,T]$.
 By the existence and uniqueness theorem for ordinary differential equations, we obtain a unique solution for all $t\ge0$.
 
 Applying Lemma~\ref{gff:average} to $f(k,z)=\1_{\{k=i\}}$, we obtain
 \begin{equation}\label{gff:odeapprox}\E\left[\sup_{0\le t\le T}\left|\overline L^{(n)}(i,t)-\vartheta_i-\int_0^t\pi_i(\overline L^{(n)}(s))\rmd s\right|^2\right]\le C_Tn^{-(\alpha+1)}.\end{equation}
-Since $\pi$ is Lipschitz on $\mathcal K_T$, applying Gronwall's inequality to \eqref{gff:ode} and \eqref{gff:odeapprox}, we obtain
-\begin{equation}\label{gff:llnrate}\E\left[\max_{i\in V}\sup_{0\le t\le T}|\overline L^{(n)}(i,t)-y_i(t)|^2\right]\le C_Tn^{-(\alpha+1)}.\end{equation}
-In particular, we have \eqref{gff:lln}.
+Set
+$$\Delta_n(t):=\max_{i\in V}\sup_{0\le s\le t}|\overline L^{(n)}(i,s)-y_i(s)|,\quad \mathcal R_n:=\max_{i\in V}\sup_{0\le t\le T}\left|\overline L^{(n)}(i,t)-\vartheta_i-\int_0^t\pi_i(\overline L^{(n)}(s))\rmd s\right|.$$
+Since $\mathcal K_T$ is convex and $\pi$ is smooth on a neighbourhood of $\mathcal K_T$, there is $K_T>0$ such that $|\pi_i(z)-\pi_i(z')|\le K_T\max_{v\in V}|z_v-z'_v|$ for all $z,z'\in\mathcal K_T$ and $i\in V$. Using \eqref{gff:ode}, we thus notice that
+$$\Delta_n(t)\le\mathcal R_n+K_T\int_0^t\Delta_n(s)\rmd s\quad \text{for every } t\in[0,T].$$
+Applying Gronwall's inequality, we obtain $\Delta_n(T)\le e^{K_TT}\mathcal R_n$. Since $\E[\mathcal R_n^2]\le|V|C_Tn^{-(\alpha+1)}$ by \eqref{gff:odeapprox}, we therefore have
+\begin{equation}\label{gff:llnrate}\E\left[\max_{i\in V}\sup_{0\le t\le T}|\overline L^{(n)}(i,t)-y_i(t)|^2\right]\le  |V| C_Te^{2K_TT}n^{-(\alpha+1)}.\end{equation}
+In particular, we obtain \eqref{gff:lln}.
 
 We define
 $$\Phi(x):=\int_x^\infty\frac{\rmd u}{w(u)}=\frac{x^{1-\alpha}}{\alpha-1}\quad\text{for }x>0.$$
@@ -2253,7 +2269,7 @@ We write $\mathcal Z^{(n)}=(\mathcal Z_i^{(n)}(t))_{i\in V,\ t\in[0,T]}$.
 In particular, $\mathcal Z_\rho^{(n)}(t)=0$.
 We also define
 \begin{equation}\label{gff:f}f_i(k,z):=\frac{\1_{\{k=i\}}}{z_i^\alpha}-\frac{\1_{\{k=\rho\}}}{z_\rho^\alpha}\quad\text{for }i,k\in V,\ z\in(0,\infty)^V.\end{equation}
-By \eqref{def.phi} and \eqref{eq.Poisson}, we have
+By \eqref{def.phi} and \eqref{eq.Poisson}, and since $\pi_i(z)/z_i^\alpha=\pi_\rho(z)/z_\rho^\alpha=\big(\sum_{v\in V}z_v^\alpha\big)^{-1}$, we have
 \begin{equation}\label{gff:phi}(H(z)\phi_{i,\rho}(\cdot,z))(k)=\frac{\1_{\{k=i\}}-\pi_i(z)}{z_i^\alpha}-\frac{\1_{\{k=\rho\}}-\pi_\rho(z)}{z_\rho^\alpha}=f_i(k,z).\end{equation}
 Since $\Phi'(x)=-x^{-\alpha}$, by the definition of the rescaled local times, we have
 \begin{equation}\label{gff:obs}\mathcal Z_i^{(n)}(t)=-n^{(\alpha+1)/2}\int_0^tf_i(X_{ns}^{(n)},\overline L^{(n)}(s))\rmd s.\end{equation}
@@ -2271,11 +2287,13 @@ As in the proof of Proposition~\ref{mart.M}, the predictable quadratic covariati
 
 Multiplying \eqref{gff:phi} by $-z_k^\alpha$, we obtain
 \begin{equation}\label{gff:laplacian}\sum_{h\sim k}z_k^\alpha z_h^\alpha[\phi_{i,\rho}(k,z)-\phi_{i,\rho}(h,z)]=\1_{\{k=\rho\}}-\1_{\{k=i\}}\quad\text{for }k\in V.\end{equation}
-By \eqref{gff:resistance}, \eqref{gff:laplacian} and the summation by parts identity following \eqref{gff:energy}, we have
-$$\mathcal E_z(\phi_{i,\rho}(\cdot,z),\phi_{i,\rho}(\cdot,z))=\phi_{i,\rho}(\rho,z)-\phi_{i,\rho}(i,z)=r_z(i,\rho).$$
+By the first identity in \eqref{gff:energy} and \eqref{gff:laplacian}, we have
+$$\mathcal E_z(\phi_{i,\rho}(\cdot,z),\phi_{i,\rho}(\cdot,z))=\sum_{k\in V}\phi_{i,\rho}(k,z)\big(\1_{\{k=\rho\}}-\1_{\{k=i\}}\big)=\phi_{i,\rho}(\rho,z)-\phi_{i,\rho}(i,z).$$
+Moreover, by \eqref{gff:laplacian}, $\varphi_{i,\rho}(\cdot, z)$ satisfies \eqref{gff:resistance} with $(i,j)$ replaced by $(\rho,i)$, and thus $\phi_{i,\rho}(\rho,z)-\phi_{i,\rho}(i,z)=r_z(\rho,i)=r_z(i,\rho)$. Hence
+$$\mathcal E_z(\phi_{i,\rho}(\cdot,z),\phi_{i,\rho}(\cdot,z))=r_z(i,\rho).$$
 Applying the same identities to $\phi_{i,\rho}(\cdot,z)-\phi_{j,\rho}(\cdot,z)$, we obtain
 $$\mathcal E_z(\phi_{i,\rho}(\cdot,z)-\phi_{j,\rho}(\cdot,z),\phi_{i,\rho}(\cdot,z)-\phi_{j,\rho}(\cdot,z))=r_z(i,j).$$
-By polarization, we therefore have
+Using the fact that $2\mathcal E_z(f,g)=\mathcal E_z(f,f)+\mathcal E_z(g,g)-\mathcal E_z(f-g,f-g)$, we therefore have
 \begin{equation}\label{gff:energyid}2\mathcal E_z(\phi_{i,\rho}(\cdot,z),\phi_{j,\rho}(\cdot,z))=r_z(i,\rho)+r_z(j,\rho)-r_z(i,j).\end{equation}
 Notice that
 \begin{equation}\label{gff:avgbracket}\sum_{k\in V}\pi_k(z)\sum_{h\sim k}z_h^\alpha[\phi_{i,\rho}(h,z)-\phi_{i,\rho}(k,z)][\phi_{j,\rho}(h,z)-\phi_{j,\rho}(k,z)]=\frac{2\mathcal E_z(\phi_{i,\rho}(\cdot,z),\phi_{j,\rho}(\cdot,z))}{\sum_{k\in V}z_k^\alpha}.\end{equation}
@@ -2286,10 +2304,10 @@ Combining \eqref{gff:bracket}, \eqref{gff:avgbracket}, \eqref{gff:energyid} and 
 \begin{align}\label{gff:bracketlimit}\sup_{0\le t\le T}\left|n^{-(\alpha+1)}\langle M_i^{(n)},M_j^{(n)}\rangle_t-\int_0^t\frac{r_{y(u)}(i,\rho)+r_{y(u)}(j,\rho)-r_{y(u)}(i,j)}{\sum_{k\in V}y_k(u)^\alpha}\rmd u\right|\stackrel{\P}{\rightarrow}0\quad\text{as }n\rightarrow\infty.\end{align}
 Since the functions $\phi_{i,\rho}$ are bounded on $V\times\mathcal K_T$, we also have
 $$\max_{i\in V}\sup_{0<t\le T}n^{-(\alpha+1)/2}|M_i^{(n)}(t)-M_i^{(n)}(t-)|\le C_Tn^{-(\alpha+1)/2}\rightarrow0\quad\text{as }n\rightarrow\infty.$$
-By the martingale functional central limit theorem \cite[Proposition~II.1]{Rebolledo1980}, applied to linear combinations of the coordinate martingales stopped at deterministic times, we obtain convergence of the finite-dimensional distributions to those of $\mathcal Z$.
-Applying the same result to each coordinate, we obtain tightness with continuous limits, and hence
+By the martingale functional central limit theorem \cite[Proposition~II.1]{Rebolledo1980}, applied to the real-valued martingales $n^{-(\alpha+1)/2}\sum_{l=1}^m\sum_{i\in V}a_{l,i}M_i^{(n)}(\cdot\wedge t_l)$ for $m\in\N$, $0\le t_1<\cdots<t_m\le T$ and $a_{l,i}\in\R$, and by the Cram\'er--Wold theorem, we have $$\big(n^{-(\alpha+1)/2}M_i^{(n)}(t_l)\big)_{1\le l\le m,\,i\in V}\stackrel{d}{\rightarrow}\big(\mathcal Z_i(t_l)\big)_{1\le l\le m,\,i\in V}\quad\text{as $n\rightarrow\infty$}.$$
+Applying the same theorem to the real-valued martingale $n^{-(\alpha+1)/2}M_i^{(n)}$ for each fixed $i\in V$, we obtain that this process is tight in $D([0,T],\R)$ with all limit points continuous, and hence
 $$n^{-(\alpha+1)/2}(M_i^{(n)}(t))_{i\in V,\ t\in[0,T]}\stackrel{d}{\rightarrow}\mathcal Z\quad\text{as }n\rightarrow\infty\text{ in }D([0,T],\R^V).$$
-Using \eqref{gff:martapprox}, we conclude that $\mathcal Z^{(n)}\stackrel{d}{\rightarrow}\mathcal Z$ in the same space.
+Combining this with \eqref{gff:martapprox}, we conclude that $\mathcal Z^{(n)}\stackrel{d}{\rightarrow}\mathcal Z$ in $D([0,T],\R^V)$.
 
 We next recover the fluctuations of the rescaled local times.
 Since $\Phi''$ is bounded on each interval $[\vartheta_i,\vartheta_i+T]$, by Taylor's formula and \eqref{gff:detdifference}, we have
@@ -2299,20 +2317,20 @@ Since $\Phi''$ is bounded on each interval $[\vartheta_i,\vartheta_i+T]$, by Tay
 \quad &\le C_Tn^{(\alpha+1)/2}\max_{i\in V}\sup_{0\le t\le T}|\overline L^{(n)}(i,t)-y_i(t)|^2.
 \end{aligned}
 \end{equation}
-By \eqref{gff:llnrate}, the right-hand side converges to zero in $L^1$.
-Moreover, by conservation of the total local time and \eqref{gff:ode}, we have
+By \eqref{gff:llnrate}, the right-hand side converges to zero in $L^1$ as $n\to\infty$.
+Moreover, we note that $\sum_{i\in V}L^{(n)}(i,nt)=n\sum_{i\in V}\vartheta_i+nt$, and \eqref{gff:ode}, we also have $\sum_{i\in V}y_i(t)=\sum_{i\in V}\vartheta_i+t$. Hence
 $$\sum_{i\in V}[\overline L^{(n)}(i,t)-y_i(t)]=0\quad\text{for }t\ge0.$$
 Using \eqref{gff:meanvalue} and this identity, together with the uniform upper and lower bounds on $y_i(t)$ for $0\le t\le T$, we obtain
-\begin{equation}\label{gff:Videntity}\max_{i\in V}\sup_{0\le t\le T}\left|n^{(\alpha+1)/2}(\overline L^{(n)}(i,t)-y_i(t))+y_i(t)^\alpha\left[\mathcal Z_i^{(n)}(t)-\frac{\sum_{j\in V}y_j(t)^\alpha\mathcal Z_j^{(n)}(t)}{\sum_{j\in V}y_j(t)^\alpha}\right]\right|\stackrel{\P}{\longrightarrow}0.\end{equation}
-Since $\mathcal Z$ has continuous paths, applying the continuous mapping theorem and Slutsky's theorem to \eqref{gff:Videntity}, we obtain \eqref{Gauss.lim}; see \cite{Billingsley1999}.
+\begin{equation}\label{gff:Videntity}\max_{i\in V}\sup_{0\le t\le T}\left|n^{(\alpha+1)/2}(\overline L^{(n)}(i,t)-y_i(t))+y_i(t)^\alpha\left[\mathcal Z_i^{(n)}(t)-\frac{\sum_{j\in V}y_j(t)^\alpha\mathcal Z_j^{(n)}(t)}{\sum_{j\in V}y_j(t)^\alpha}\right]\right|\stackrel{\P}{\longrightarrow}0\end{equation}
+as $n\to\infty$. Since $\mathcal Z$ has continuous paths, applying the continuous mapping theorem (see, e.g., \cite{Billingsley1999}) to \eqref{gff:Videntity}, we obtain \eqref{Gauss.lim}.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{gff:equal}]
 Assume that $\vartheta_i=\theta$ for every $i\in V$.
 We notice that
-$$y_i(t)=\theta+\frac{t}{|V|}\quad\text{for }i\in V,\ t\ge0.$$
+$$y_i(t)=\theta+\frac{t}{|V|}\quad\text{for }i\in V,\ t\ge0,$$
 is the unique solution to the system of ODEs \eqref{gff:ode}.
-Using \eqref{gff:resistance} and the fact that all conductances are multiplied by $(\theta+t/|V|)^{2\alpha}$ relative to the unit conductances, we have
+Using \eqref{gff:resistance} with   conductances $y_k(t)^\alpha y_h(t)^\alpha=(\theta+t/|V|)^{2\alpha}$ for every edge $\{k,h\}\in E$, we notice that
 $$r_{y(t)}(i,j)=\left(\theta+\frac{t}{|V|}\right)^{-2\alpha}r_{\mathcal G}(i,j)\quad\text{for }i,j\in V,\ t\ge0.$$
 Using \eqref{eq:cov} and \eqref{gff:fieldcov}, we obtain
 $$\E[\mathcal Z_i(s)\mathcal Z_j(t)]=\frac{2\E[\psi_i\psi_j]}{|V|}\int_0^{s\wedge t}\left(\theta+\frac{u}{|V|}\right)^{-3\alpha}\rmd u=\sigma^2(s\wedge t)\E[\psi_i\psi_j].$$

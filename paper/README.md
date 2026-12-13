@@ -2,7 +2,7 @@
 
 **Paper.** A. Collevecchio and T.-M. Nguyen, *Strongly vertex-reinforced jump
 process on graphs with bounded degree* (latest revision, LaTeX source supplied
-by the second author on 2026-12-12).
+by the second author on 2026-12-13).
 
 | File | Role |
 | --- | --- |
@@ -15,12 +15,12 @@ The formalization cites `paper/main.tex` by line number at the commit that adds 
 
 | File | SHA-256 |
 | --- | --- |
-| `main.tex` (this repository) | `7b64afd0d5030604dbfdd5f76dd85e8f3b6e338337c53cee0429da6ba414b72b` |
-| `main.tex` (as supplied) | `c13d04d4d0e0a6de00bde4763d038c7685db03c61aef2472d202471d94336722` |
-| `mybib.bib` (unchanged) | `f1d549a53854cfee95cc0fff7857f9db95b5890932ae5c26c20947579388d0b6` |
+| `main.tex` (this repository) | `c49446a14798383f5dab12f63270ebbd668394da814f3dcb0d38d7d9ddfd0e5e` |
+| `main.tex` (as supplied) | `0f65027e7bbef146ce2f9462a5a96bf5fcd2982e1e8e1ba9dad618018f7871ac` |
+| `mybib.bib` | `61cf2d90289d4abf1cbc734a452f5b4694ee5d384a3e26df1d5c6d68b2250f00` |
 
 The only difference between the supplied `main.tex` and this copy is the
-removal of trailing whitespace on 149 lines; the typeset document is unchanged.
+removal of trailing whitespace on 151 lines; the typeset document is unchanged.
 
 ## Building the PDF
 
@@ -31,4 +31,4 @@ latexmk -pdf main.tex
 
 Requires a TeX distribution with `amsart`, `newtx` and `amsaddr`
 (e.g. Debian/Ubuntu `texlive-latex-extra` and `texlive-fonts-extra`).
-The build gives 53 pages with no undefined references or citations.
+The build gives 54 pages with no undefined references or citations.
