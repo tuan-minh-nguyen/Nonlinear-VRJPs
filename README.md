@@ -9,18 +9,9 @@ Andrea Collevecchio and [Tuan-Minh Nguyen](https://sites.google.com/site/minhbsu
 ## Model
 
 Let $\mathcal G=(V,E)$ be a connected, undirected graph of bounded degree.
-We fix a starting vertex $\rho$. The positive initial local times are
-
-$$
-(\ell_v)_{v\in V}.
-$$
-
-The reinforcement function $w$ is positive and Borel measurable on
-$[\ell_{\ast},\infty)$, where
-
-$$
-\ell_{\ast}=\inf_{v\in V}\ell_v.
-$$
+We fix a starting vertex $\rho$, positive initial local times
+$(\ell_{v})_{v\in V}$ and a positive Borel measurable function $w$ on
+$[\ell_{\ast},\infty)$, where $\ell_{\ast}=\inf_{v\in V}\ell_{v}$.
 
 We consider the vertex-reinforced jump process $X=(X_t)_{t\ge0}$ started at $\rho$.
 At time $t$ the process jumps to each neighbour $v$ of $X_t$ at rate
