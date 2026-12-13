@@ -9,9 +9,18 @@ Andrea Collevecchio and [Tuan-Minh Nguyen](https://sites.google.com/site/minhbsu
 ## Model
 
 Let $\mathcal G=(V,E)$ be a connected, undirected graph of bounded degree.
-We fix a starting vertex $\rho$, positive initial local times $(\ell_v)_{v\in V}$
-and a positive Borel measurable function $w$ on $[\ell_*,\infty)$, where
-$\ell_*=\inf_{v\in V}\ell_v$.
+We fix a starting vertex $\rho$. The positive initial local times are
+
+$$
+(\ell_v)_{v\in V}.
+$$
+
+The reinforcement function $w$ is positive and Borel measurable on
+$[\ell_{\ast},\infty)$, where
+
+$$
+\ell_{\ast}=\inf_{v\in V}\ell_v.
+$$
 
 We consider the vertex-reinforced jump process $X=(X_t)_{t\ge0}$ started at $\rho$.
 At time $t$ the process jumps to each neighbour $v$ of $X_t$ at rate
@@ -29,8 +38,8 @@ $L(U,t)=\sum_{v\in U}L(v,t)$ for $U\subseteq V$.
 Suppose that $\mathcal G$ is infinite, that $w$ is non-decreasing and that
 
 $$
-0<\ell_*\le \sup_{v\in V}\ell_v<\infty,\quad
-\int_{\ell_*}^{\infty}\frac{\mathrm{d}u}{w(u)}<\infty.
+0<\ell_{\ast}\le \sup_{v\in V}\ell_v<\infty,\quad
+\int_{\ell_{\ast}}^{\infty}\frac{\mathrm{d}u}{w(u)}<\infty.
 $$
 
 **(a)** Almost surely, the process visits only finitely many vertices.
@@ -40,7 +49,7 @@ there exist $\beta>1$, $C>0$ and $\lambda_0\in(0,1]$ such that
 
 $$
 w(\lambda t)\le C\lambda^\beta w(t)
-\quad\text{for }0<\lambda\le\lambda_0,\quad \lambda t\ge\ell_*,
+\quad\text{for }0<\lambda\le\lambda_0,\quad \lambda t\ge\ell_{\ast},
 $$
 
 and, for each $c>0$,
@@ -155,7 +164,7 @@ The table covers every theorem, proposition and lemma, including the appendices.
 | [Proposition 5.3 · Tree and forest formulas](paper/main.tex#L982) | **Formalised.** We prove the determinant and every cofactor of the reduced generator with the degree weights in the manuscript. [Generator](NonlinearVRJP/Poisson/GeneratorMinor.lean#L71) · [Determinant](NonlinearVRJP/Poisson/ForestWeight.lean#L56) · [Cofactor](NonlinearVRJP/Poisson/ForestWeight.lean#L64) |
 | [Lemma 5.4 · Bounds for adjacent vertices](paper/main.tex#L996) | **Formalised.** We prove both bounds on $\kappa$ and the derivative bound by the maximum principle. We can take the constants $1$ and $2$ in the two upper bounds. [Values](NonlinearVRJP/Poisson/PotentialBounds.lean#L128) · [Derivative](NonlinearVRJP/Poisson/KappaDerivative.lean#L78) |
 | [Proposition 5.5 · Relative weights at adjacent vertices](paper/main.tex#L1068) | **Formalised.** We prove that the smaller relative weight of two adjacent vertices has limit inferior zero almost surely. [Bracket](NonlinearVRJP/Poisson/PairBracket.lean#L77) · [Proof](NonlinearVRJP/Localisation/Nonconvergence.lean#L89) |
-| [Lemma 5.6 · Bounds at distance two](paper/main.tex#L1291) | **Formalised.** We prove the bounds on $\kappa$, the sum of its absolute values over neighbours and its derivative. For the two upper bounds we can take the common constant $4/w(\ell_*)$. [Values](NonlinearVRJP/Poisson/PotentialBounds.lean#L145) · [Derivative](NonlinearVRJP/Poisson/KappaDerivative.lean#L91) |
+| [Lemma 5.6 · Bounds at distance two](paper/main.tex#L1291) | **Formalised.** We prove the bounds on $\kappa$, the sum of its absolute values over neighbours and its derivative. For the two upper bounds we can take the common constant $4/w(\ell_{\ast})$. [Values](NonlinearVRJP/Poisson/PotentialBounds.lean#L145) · [Derivative](NonlinearVRJP/Poisson/KappaDerivative.lean#L91) |
 | [Proposition 5.7 · Occupation proportions at distance two](paper/main.tex#L1374) | **Formalised.** We prove that the intersection of the positive lower occupation event with the separation event has probability zero. [Separation](NonlinearVRJP/Poisson/SeparationEvent.lean#L82) · [Proof](NonlinearVRJP/Localisation/Nonconvergence.lean#L108) |
 | [Theorem 5.8 · Uniqueness on finite graphs](paper/main.tex#L1605) | **Formalised.** Almost surely exactly one vertex has infinite local time. [Pair alternatives](NonlinearVRJP/Localisation/PairAlternatives.lean#L50) · [Proof](NonlinearVRJP/Localisation/Nonconvergence.lean#L118) |
 | [Proposition 5.9 · Local time relative to the neighbours](paper/main.tex#L1623) | **Formalised.** We prove the lower bound for all sufficiently large real times by comparing incoming and outgoing jumps and summing over successive doublings of neighbourhood local time. [Lean](NonlinearVRJP/Localisation/NeighbourLower.lean#L114) · [Jump counts](NonlinearVRJP/Localisation/OutgoingBalance.lean#L122) · [Increments](NonlinearVRJP/Localisation/WeightedIncrements.lean#L61) |
