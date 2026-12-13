@@ -17,9 +17,9 @@ We consider the vertex-reinforced jump process $X=(X_t)_{t\ge0}$ started at $\rh
 At time $t$ the process jumps to each neighbour $v$ of $X_t$ at rate
 $w(L(v,t))$, where
 
-```math
-L(v,t)=\ell_v+\int_0^t \mathbf 1_{\{X_s=v\}}\,\mathrm ds.
-```
+$$
+L(v,t)=\ell_v+\int_0^t \mathbf{1}_{\{X_s=v\}}\,\mathrm{d}s.
+$$
 
 We write $L(v,\infty)=\lim_{t\to\infty}L(v,t)$ and
 $L(U,t)=\sum_{v\in U}L(v,t)$ for $U\subseteq V$.
@@ -28,26 +28,26 @@ $L(U,t)=\sum_{v\in U}L(v,t)$ for $U\subseteq V$.
 
 Suppose that $\mathcal G$ is infinite, that $w$ is non-decreasing and that
 
-```math
+$$
 0<\ell_*\le \sup_{v\in V}\ell_v<\infty,\quad
-\int_{\ell_*}^{\infty}\frac{\mathrm du}{w(u)}<\infty.
-```
+\int_{\ell_*}^{\infty}\frac{\mathrm{d}u}{w(u)}<\infty.
+$$
 
 **(a)** Almost surely, the process visits only finitely many vertices.
 
 **(b)** Suppose in addition that $w$ is continuously differentiable and that
 there exist $\beta>1$, $C>0$ and $\lambda_0\in(0,1]$ such that
 
-```math
+$$
 w(\lambda t)\le C\lambda^\beta w(t)
 \quad\text{for }0<\lambda\le\lambda_0,\quad \lambda t\ge\ell_*,
-```
+$$
 
 and, for each $c>0$,
 
-```math
+$$
 \liminf_{t\to\infty}\frac{w(ct)}{w(t)}>0.
-```
+$$
 
 Almost surely, there is a unique vertex $v$ with $L(v,\infty)=\infty$.
 Every neighbour of $v$ is visited infinitely often, and every vertex at
@@ -61,33 +61,33 @@ $n\vartheta_v$, where $\vartheta_v>0$ for every $v\in V$. We write
 $\overline L^{(n)}(v,t)=L^{(n)}(v,nt)/n$.
 Let $y=(y_v)_{v\in V}$ solve
 
-```math
+$$
 y_v'(t)=\frac{y_v(t)^\alpha}{\sum_{u\in V}y_u(t)^\alpha},\quad
 y_v(0)=\vartheta_v.
-```
+$$
 
 For each $T>0$,
 
-```math
+$$
 \max_{v\in V}\sup_{0\le t\le T}
 \left|\overline L^{(n)}(v,t)-y_v(t)\right|
 \xrightarrow{\mathbb P}0.
-```
+$$
 
 For a positive vector $z$, let $r_z(u,v)$ be the effective resistance between
 $u$ and $v$ when the conductance of an edge $\{i,j\}$ is $z_i^\alpha z_j^\alpha$.
 Let $\mathcal Z$ be the centred Gaussian process pinned at $\rho$ with covariance
 
-```math
+$$
 \mathbb E[\mathcal Z_u(t)\mathcal Z_v(s)]
 =\int_0^{s\wedge t}
 \frac{r_{y(a)}(u,\rho)+r_{y(a)}(v,\rho)-r_{y(a)}(u,v)}
-{\sum_{j\in V} y_j(a)^\alpha}\,\mathrm da.
-```
+{\sum_{j\in V} y_j(a)^\alpha}\,\mathrm{d}a.
+$$
 
 In $D([0,T],\mathbb R^V)$ with the Skorokhod $J_1$ topology,
 
-```math
+$$
 n^{(\alpha+1)/2}
 \left(\overline L^{(n)}(v,t)-y_v(t)\right)_{v\in V}
 \Longrightarrow
@@ -96,7 +96,7 @@ n^{(\alpha+1)/2}
 \frac{\sum_{u\in V}y_u(t)^\alpha\mathcal Z_u(t)}
 {\sum_{u\in V}y_u(t)^\alpha}
 \right]\right)_{v\in V}.
-```
+$$
 
 ## Corollary 1.4 — Gaussian free field limit
 
@@ -105,20 +105,20 @@ Let $N$ be the number of vertices and let $\psi$ be the Gaussian free field
 on $\mathcal G$ pinned at $\rho$, with unit edge conductances.
 For each fixed $t>0$,
 
-```math
+$$
 n^{(\alpha+1)/2}
 \left(\overline L^{(n)}(v,t)-\theta-\frac{t}{N}\right)_{v\in V}
 \Longrightarrow
 \left(\theta+\frac{t}{N}\right)^\alpha\sigma(t)
 \left(\psi_v-\frac1N\sum_{u\in V}\psi_u\right)_{v\in V},
-```
+$$
 
 where $\sigma(t)\ge0$ and
 
-```math
+$$
 \sigma^2(t)=\frac{2}{3\alpha-1}
 \left[\theta^{1-3\alpha}-\left(\theta+\frac{t}{N}\right)^{1-3\alpha}\right].
-```
+$$
 
 ## Verification
 
