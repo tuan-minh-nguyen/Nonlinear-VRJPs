@@ -1,0 +1,2 @@
+PASS: 2913 determinant/cofactor identities on every loopless digraph with n=1,2,3 (distinct positive integer weights).
+Singleton case PASS: det of the 0x0 deleted matrix = 1 = the unique empty-edge tree weight.
