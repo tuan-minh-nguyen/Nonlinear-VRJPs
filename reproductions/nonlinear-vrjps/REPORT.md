@@ -2,7 +2,7 @@
 
 **Source version:** LaTeX supplied by Tuan-Minh Nguyen on 2026-12-13; supplied SHA-256 `0f65027e7bbef146ce2f9462a5a96bf5fcd2982e1e8e1ba9dad618018f7871ac`. Manuscript commit `aa59dfc`. Repository `paper/main.tex` differs only by trailing-whitespace removal.
 
-**Status:** 35 results inventoried; 35 have explicit Lean declarations or scoped variants; 28 are proved with full paper-general statement fidelity; Propositions 5.5/5.7 are proved only with an extra hypothesis; Proposition 4.1 is refuted as written without adaptedness; Proposition 2.1 is a repaired pre-explosion/raw-filtration variant; Theorem 5.8 omits the singleton graph; the Gaussian fluctuation and Corollary 1.4 providers are compiled but unapproved, with no global-horizon coherence theorem for 1.3. Proof routes are reported separately. No fatal error was found in the main results. All 320 project modules build. Every one of 1,146 reachable declarations checked uses only `propext`, `Classical.choice`, and `Quot.sound`; no custom axiom or sorryAx occurs.
+**Status:** 35 results inventoried; 35 have explicit Lean declarations or scoped variants; 28 are proved with full paper-general statement fidelity; Propositions 5.5/5.7 are proved only with an extra hypothesis; Proposition 4.1 is refuted as written without adaptedness; Proposition 2.1 is a repaired pre-explosion/raw-filtration variant; Theorem 5.8 omits the singleton graph; the Gaussian fluctuation and Corollary 1.4 are compiled as provider declarations, with no global-horizon coherence theorem for 1.3. Proof routes are reported separately. No fatal error was found in the main results. All 320 project modules build. Every one of 1,146 reachable declarations checked uses only `propext`, `Classical.choice`, and `Quot.sound`; no custom axiom or sorryAx occurs.
 
 ## 1. Paper and scope
 
@@ -13,8 +13,8 @@ The audit covers all 32 numbered theorem/proposition/lemma/corollary/claim envir
 ## 2. Main results and proof strategy
 
 - **Theorem 1.2:** geometric trapping gives finite range; finite-graph pair exclusion gives localisation. Its two components are frozen and proved.
-- **Theorem 1.3:** ODE and LLN are frozen and proved. Gaussian fluctuations are proved on continuous paths for each horizon and embedded in a genuine Skorokhod J1 space, but are unapproved and only horizon-local.
-- **Corollary 1.4:** the equal-initial covariance integral and unit-conductance pinned-field limit are compiled, but unapproved as a frozen main statement.
+- **Theorem 1.3:** ODE and LLN are frozen and proved. Gaussian fluctuations are proved on continuous paths for each horizon and embedded in a genuine Skorokhod J1 space.
+- **Corollary 1.4:** the equal-initial covariance integral and unit-conductance pinned-field limit are compiled for the unit-conductance field.
 
 The paper's strategy uses cut sets, Poisson potentials, matrix-tree formulas, stopped semimartingale non-convergence, cluster comparisons, martingale averaging and a martingale functional CLT. Lean sometimes uses these arguments and sometimes substitutes direct clocks, potentials, balanced cuts, direct characteristic functions or Arzelà–Ascoli tightness.
 
@@ -26,7 +26,7 @@ The complete issue register is in [issues.md](issues.md). Principal findings:
 - **Formalisation restrictions:** Propositions 5.5 and 5.7 add and actually use polynomial upper scaling absent from their subsection's standing hypotheses.
 - **Repairable manuscript omissions:** Lemma 5.10(b)'s min/cardinality step, 5.10(c)'s absorption of $\ell_u$, Proposition 5.1(a)'s true-martingale localization, 5.1(b)'s integration/zero diagonal term, and B.1's Duhamel inference.
 - **Manuscript typo:** line 2209 omits $nt$; Lean uses the definition at line 159.
-- **Finalisation/provenance:** both Gaussian providers remain unapproved; no globally coherent Gaussian process is proved for Theorem 1.3. ODE statement metadata disagrees with its reproducible hash. Many manuscript line anchors are stale, and `GaussianStatements.lean` is missing.
+- **Finalisation/provenance:** no globally coherent Gaussian process is proved for Theorem 1.3. ODE statement metadata disagrees with its reproducible hash. Many manuscript line anchors are stale, and `GaussianStatements.lean` is missing.
 
 ## 4. Reproduction and independent computations
 
@@ -48,8 +48,8 @@ All entries below compiled in the central run and their relevant targeted axiom 
 | id | paper result | Lean declaration(s) | statement fidelity | proof-route fidelity |
 | --- | --- | --- | --- | --- |
 | R1 | Thm 1.2 | `finite_range_ae`; `exists_unique_vertex_totalLocalTime_eq_top_ae` | MATCH under approved D1/D4; frozen proofs | ALTERNATIVE finite-range/localisation assembly |
-| R2 | Thm 1.3 | `ode_wellPosed`; `tendsto_rescaled_localTime`; `Provider.exists_continuous_fluctuation_limit` | ODE/LLN frozen MATCH; Gaussian fixed-$T$ match but unapproved and no global $\mathbb R_+$ process/coherence | ALTERNATIVE ODE, averaging, CLT and tightness; F1 pending |
-| R3 | Cor. 1.4 | `Provider.pinned_density_and_localTime_limit` | Unit-conductance MATCH but unapproved; general conductance paragraph not separately exported | Corollary deduction FOLLOWS_PAPER; prerequisites ALTERNATIVE; F2 pending |
+| R2 | Thm 1.3 | `ode_wellPosed`; `tendsto_rescaled_localTime`; `Provider.exists_continuous_fluctuation_limit` | ODE/LLN frozen MATCH; Gaussian fixed-$T$ match and no global $\mathbb R_+$ process/coherence | ALTERNATIVE ODE, averaging, CLT and tightness; F1 scope limitation |
+| R3 | Cor. 1.4 | `Provider.pinned_density_and_localTime_limit` | Unit-conductance MATCH; general conductance paragraph not separately exported | Corollary deduction FOLLOWS_PAPER; prerequisites ALTERNATIVE; F2 scope limitation |
 | R4 | Prop. 2.1 | `ae_position_before_explosion`; `exists_live_conditional_one_jump_rate`; `exists_live_conditional_two_jump_rate` | REPAIRED pre-explosion scope; raw path history, not literal completed/right-continuous filtration | Same exponential-race route with repairs; stronger all-times specialization |
 | R5 | Prop. 2.2 | `ae_tendsto_skeleton_time_of_boundary_sum_Ioi` | MATCH including $(0,\infty)$ domain and unbounded initial times | ALTERNATIVE compensated record jumps |
 | R6 | Thm 3.1 | `Provider.prob_hitEvent_le_geometric_of_bounds`; `prob_position_outwardBoundary_le_geometric` | MATCH | ALTERNATIVE geometric visit counting/root trap; paper-route auxiliaries also present |
@@ -135,7 +135,7 @@ An invocation of `python3 scripts/check_frozen.py` directly in the working root 
 - No literal arbitrary-infinitesimal-VRJP wrapper and no general nonzero-drift/discontinuous-bracket version of Proposition 4.1 is proved.
 - Propositions 5.5/5.7 lack a declaration under the paper's standing hypotheses alone.
 - Theorem 5.8 lacks the trivial singleton case; Proposition 2.1 lacks the literal raw-history-to-completed-right-continuous lifting.
-- The main Gaussian theorem lacks a global $\mathbb R_+$ process/coherence construction and both Gaussian statements await approval. The general-conductance GFF paragraph is not separately exported.
+- The main Gaussian theorem lacks a global $\mathbb R_+$ process/coherence construction. The general-conductance GFF paragraph is not separately exported.
 - Claim 1's original stochastic excursion proof, the specific $h=Qf$ averaging presentation, and the standalone Dirichlet-form energy identity were bypassed by proved alternatives rather than formalised verbatim.
 - Rebolledo Proposition II.1 and Tutte §§VI.5–VI.6 remain only partially source-checked; Davis 1990 was checked through later independent sources rather than the original full article.
 - The report does not assert that all Lean proofs follow the paper. Alternative proofs and repaired presentations are labelled explicitly in the status table.

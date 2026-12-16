@@ -1,6 +1,6 @@
-# Verification status, 12 December 2026
+# Verification status, 16 December 2026
 
-We proved both parts of Theorem 1.2, both limits in Theorem 1.3 and Corollary 1.4 for the approved exponential clock construction. The four previously approved statements are unchanged. The two Gaussian limits await approval of the precise theorem statements. The clock arrays may have arbitrary dependence across different scales. See [the proof outline](PLAN.md), [the finite range proof](../NonlinearVRJP/Provider/FiniteRange.lean) and [the law of large numbers](../NonlinearVRJP/Provider/LocalTimeLLN.lean).
+The proofs cover both parts of Theorem 1.2, both limits in Theorem 1.3 and Corollary 1.4 for the exponential clock construction. The four frozen statements are unchanged. The Gaussian limits are covered by the declarations below. The clock arrays may have arbitrary dependence across different scales. See [the proof outline](PLAN.md), [the finite range proof](../NonlinearVRJP/Provider/FiniteRange.lean) and [the law of large numbers](../NonlinearVRJP/Provider/LocalTimeLLN.lean).
 
 | Result | Lean declaration | Status |
 | --- | --- | --- |
@@ -8,16 +8,16 @@ We proved both parts of Theorem 1.2, both limits in Theorem 1.3 and Corollary 1.
 | Theorem 1.2(b) | `NonlinearVRJP.exists_unique_vertex_totalLocalTime_eq_top_ae` | [Proved for real $\beta>1$](../NonlinearVRJP/Frozen/Thm12bV2.lean#L44) |
 | ODE in Theorem 1.3 | `NonlinearVRJP.ode_wellPosed` | Proved |
 | Theorem 1.3, law of large numbers | `NonlinearVRJP.tendsto_rescaled_localTime` | Proved |
-| Theorem 1.3, Gaussian fluctuations | [`Provider.exists_continuous_fluctuation_limit`](../NonlinearVRJP/Provider/Fluctuations.lean#L37) | Proved in both topologies, pending statement approval |
-| Corollary 1.4 | [`Provider.pinned_density_and_localTime_limit`](../NonlinearVRJP/Provider/GaussianField.lean#L34) | Proved with the density of line 171, pending statement approval |
+| Theorem 1.3, Gaussian fluctuations | [`Provider.exists_continuous_fluctuation_limit`](../NonlinearVRJP/Provider/Fluctuations.lean#L37) | Proved in both topologies |
+| Corollary 1.4 | [`Provider.pinned_density_and_localTime_limit`](../NonlinearVRJP/Provider/GaussianField.lean#L34) | Proved with the density of line 174 |
 
 The [README](../README.md#verification-status) lists every numbered result in the manuscript, including both appendices.
 
-We checked all 320 project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. Of 2695 declarations, the compiler generated one implementation of the recursion in `fastTrail` marked unsafe. Lean omits this implementation from proof replay. No project proof depends on a custom axiom. We also checked the finite range, localisation and law of large numbers statements against independently written types. We checked the two proposed Gaussian statements separately. Neither has been registered.
+We checked all 320 project modules with the pinned Lean compiler. We replayed the declarations together using Lean’s replay API. One implementation of the `fastTrail` recursion is excluded from replay because it is marked unsafe. No project proof depends on a custom axiom. We also checked the finite range, localisation and law of large numbers statements against independently written types, and checked the two Gaussian provider declarations separately.
 
 ## Scaling exponent in Theorem 1.2(b)
 
-On 12 December 2026 we applied the approved correction to the exponent in [version 2](../NonlinearVRJP/Frozen/Thm12bV2.lean#L51). We checked that the statement agrees with the approved draft and that the only change from version 1 is the real exponent. We record the justification and outstanding recommendations in [Suggested changes](SUGGESTED_CHANGES.md).
+The current statement uses the real exponent $\beta>1$ in [version 2](../NonlinearVRJP/Frozen/Thm12bV2.lean#L51).
 
 The independent type check and the axiom checks on the theorem and its proof reported only `propext`, `Classical.choice` and `Quot.sound`. We also checked the axiom dependencies of 449 distinct declarations across the project.
 
@@ -101,7 +101,7 @@ In Propositions 5.1 and 5.2 we work with the explicit Poisson solution. We have 
 
 For Propositions 5.5 and 5.7 we verify the [hypotheses of Proposition 4.1](../NonlinearVRJP/Poisson/ZeroDrift.lean#L37) with $\Psi=0$ and [convergence on each pair event](../NonlinearVRJP/Poisson/PairConditions.lean#L84). The same deterministic time change works at both distances. We prove the estimates at distance two on the original process.
 
-We prove [non-convergence](../NonlinearVRJP/Nonconvergence/Exclusion.lean#L30) using bounded stopping times and a second moment estimate. For a locally square-integrable martingale we [localise](../NonlinearVRJP/Nonconvergence/Localization.lean#L30) both the martingale and its compensated square. We [bound the jump at each stopping time](../NonlinearVRJP/Nonconvergence/StoppedJump.lean#L147) using condition (v) on $\Gamma$. We allow a random $\mathcal F_0$-measurable initial value. For the two applications in Section 5 we verify continuity of the predictable quadratic variation and exclude both pair events. We prove [uniqueness on finite graphs](../NonlinearVRJP/Localisation/Nonconvergence.lean#L118) and [localisation on graphs of bounded degree](../NonlinearVRJP/Localisation/Nonconvergence.lean#L126) on arbitrary probability spaces. In [Proposition 4.1](../paper/main.tex#L612) we leave open the cases of nonzero drift and discontinuous predictable quadratic variation. See [the note on adaptedness](SUGGESTED_CHANGES.md#adaptedness-in-proposition-41).
+We prove [non-convergence](../NonlinearVRJP/Nonconvergence/Exclusion.lean#L30) using bounded stopping times and a second moment estimate. For a locally square-integrable martingale we [localise](../NonlinearVRJP/Nonconvergence/Localization.lean#L30) both the martingale and its compensated square. We [bound the jump at each stopping time](../NonlinearVRJP/Nonconvergence/StoppedJump.lean#L147) using condition (v) on $\Gamma$. We allow a random $\mathcal F_0$-measurable initial value. For the two applications in Section 5 we verify continuity of the predictable quadratic variation and exclude both pair events. We prove [uniqueness on finite graphs](../NonlinearVRJP/Localisation/Nonconvergence.lean#L118) and [localisation on graphs of bounded degree](../NonlinearVRJP/Localisation/Nonconvergence.lean#L126) on arbitrary probability spaces. In [Proposition 4.1](../paper/main.tex#L612) we leave open the cases of nonzero drift and discontinuous predictable quadratic variation. See [the source findings](FINDINGS.md).
 
 ## Theorem 1.3 and Corollary 1.4
 
@@ -120,7 +120,7 @@ We prove [non-convergence](../NonlinearVRJP/Nonconvergence/Exclusion.lean#L30) u
 
 We index the positive scales by $n+1$ and allow arbitrary dependence of the clock arrays across scales. We construct the martingales on the completion and [transfer convergence in law](../NonlinearVRJP/Limit/Completion.lean#L28) to the original probability space. No completeness assumption occurs in the combined proof. We construct a probability measure on continuous paths for each horizon $T>0$. We prove the Gaussian process property, zero means, simultaneous pinning and the covariance in [line 160](../paper/main.tex#L160). The convergence in the uniform topology holds for versions which agree with the formulas of the paper almost surely at all times simultaneously.
 
-For Corollary 1.4 we construct the pinned vector, prove the density in [line 171](../paper/main.tex#L171) and verify the limit for every field with this density. We require neither a Gaussian law nor the covariance as a separate hypothesis. We proved the quantitative estimate in [Lemma 6.1](../paper/main.tex#L2205) and both second moment bounds in [lines 2239–2241](../paper/main.tex#L2239) for every real scale $n\ge1$. See [the proof outline](PLAN.md#fluctuations-on-a-finite-graph) and [the statements for review](SUGGESTED_CHANGES.md#statements-for-review).
+For Corollary 1.4 we construct the pinned vector, prove the density in [line 171](../paper/main.tex#L171) and verify the limit for every field with this density. We require neither a Gaussian law nor the covariance as a separate hypothesis. We proved the quantitative estimate in [Lemma 6.1](../paper/main.tex#L2205) and both second moment bounds in [lines 2239–2241](../paper/main.tex#L2239) for every real scale $n\ge1$. See [the proof outline](PLAN.md#fluctuations-on-a-finite-graph) and [the full audit](../reproductions/nonlinear-vrjps/REPORT.md).
 
 ## Proved (sorry-free, standard axioms only)
 

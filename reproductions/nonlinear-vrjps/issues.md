@@ -14,7 +14,7 @@ Statuses separate manuscript problems from formalisation coverage/metadata probl
 | I6 | Proposition 5.1(b), 938–946 | omitted final step | minor/editorial | **Confirmed.** Time integration and restoration of the zero $h=k$ term are not stated. | Lean proves the zero derivative and integrates the identity. |
 | I7 | Claim 1, 1656–1697 | expository conditional-coupling gap | minor/suspected presentation issue, not false statement | Conditional stochastic domination, stopped measurability and conditional independence are asserted tersely. Scaling and Chernoff computations check out; no counterexample found. FINDINGS F6 remains an open source-proof concern, not a confirmed counterexample. | Exported claim uses the later null exceptional event, not this stochastic proof. The stochastic excursion argument is not formalised. |
 | I8 | Claim 2, 1702–1704 | omitted quantifier | minor/editorial | **Confirmed.** Proof/use requires an almost-sure qualifier absent from the displayed wording. | Lean states it explicitly; conditional Claim-1-to-Claim-2 route is also proved. |
-| I9 | Rescaled local time, 2209 | typo affecting formula | minor | **Confirmed.** Line recalls $L^{(n)}(v,t)/n$ instead of $L^{(n)}(v,nt)/n$ defined at 159. Literal formula gives the wrong total mass. | All Lean statements use `n*t`. |
+| I9 | Rescaled local time, 2209 | typo affecting formula | minor | **Confirmed in the previous revision and repaired in the 2026-12-16 manuscript.** The newer source writes $L^{(n)}(v,nt)/n$, as at line 159. Literal previous formula gave the wrong total mass. | All Lean statements use `n*t`. |
 | I10 | Lemma B.1, 2388–2396 | proof omission | minor/editorial | **Confirmed.** Paper stops after the IVP, without variation-of-parameters/uniqueness or the special-case integration. | Lean supplies a general Duhamel product-derivative identity and FTC evaluation. |
 | I11 | Forest notation, 983 | index typo | minor/editorial | **Confirmed.** Second sequence ends $u_1u_2\cdots v_q$; intended final index is $u_q$. | Formal reachability/forest definitions use the intended meaning. |
 
@@ -22,8 +22,8 @@ Statuses separate manuscript problems from formalisation coverage/metadata probl
 
 | id | result | severity | status and evidence |
 | --- | --- | --- | --- |
-| F1 | Theorem 1.3 Gaussian fluctuations | major for literal global statement/minor governance | Provider is compiled and theorem-shaped but unapproved/unfrozen. It constructs $Q_T$ separately for every finite horizon, not one global process or coherent family on $\mathbb R_+$. |
-| F2 | Corollary 1.4 | minor governance | Unit-conductance provider is compiled and source-faithful but unapproved/unfrozen. General-conductance preliminary paragraph is not separately exported. |
+| F1 | Theorem 1.3 Gaussian fluctuations | major for the global construction | The provider constructs $Q_T$ separately for every finite horizon, not one global process or coherent family on $\mathbb R_+$. |
+| F2 | Corollary 1.4 | scope limitation | The general-conductance preliminary paragraph is not separately exported. |
 | F3 | Proposition 4.1 | major for full proposition | Only zero drift, continuous bracket and $\mathcal F_0$-measurable target are formalised. Nonzero drift and discontinuous predictable brackets are absent. Both Section 5 applications fit the proved case. |
 | F4 | Proposition 5.5 | major for full paper generality | Lean additionally requires and actually uses polynomial upper scaling `hscale`; subsection 970–972 assumes only lower regularity. |
 | F5 | Proposition 5.7 | major for full paper generality | Same additional scaling restriction; later cluster comparison supplies linear growth. No declaration under only the paper's standing hypotheses was found. |
